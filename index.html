@@ -1684,7 +1684,7 @@
           </div>
           <div class="input-group">
             <label>Chave PIX (CPF/CNPJ, Celular, E-mail ou Aleatória)</label>
-            <input type="text" id="ownerPixKeyInput" class="glass-input" placeholder="Ex: 11999998888 ou pix@empresa.com">
+            <input type="text" id="ownerPixKeyInput" class="glass-input" placeholder="Ex: 50131307860">
           </div>
           <div class="input-group">
             <label>Telefone / WhatsApp do Dono</label>
@@ -1832,7 +1832,7 @@
       <div id="recPixSection" class="qr-box" style="display:none;">
         <div style="font-size:11px; font-weight:700;">COBRANÇA VIA PIX (QR CODE)</div>
         <div style="font-size:10px; margin-top:2px;">Recebedor: <span id="recPixOwnerName">DONO</span></div>
-        <div style="font-size:10px; margin-top:2px;">Chave: <span id="recPixKeyText">11999998888</span></div>
+        <div style="font-size:10px; margin-top:2px;">Chave: <span id="recPixKeyText">50131307860</span></div>
         <div style="margin-top:6px; text-align:left; font-size:10px;">
           <label style="font-weight:700; display:block; margin-bottom:2px;">Valor do PIX (R$):</label>
           <input type="number" step="0.01" id="pixQrValueInput" oninput="refreshPixQrCode()" style="width:100%; padding:5px; border:1px solid #333; border-radius:4px; font-family:'JetBrains Mono',monospace; font-weight:700;">
@@ -2091,10 +2091,10 @@
     };
 
     let ownerPix = {
-      key: '',
-      name: '',
+      key: '50131307860',
+      name: 'DONO LAVA RAPIDO',
       phone: '',
-      configured: false,
+      configured: true,
       locked: false
     };
 
@@ -2237,7 +2237,7 @@
         if (Array.isArray(data.patio)) patioVehicles = data.patio;
         if (Array.isArray(data.entregues)) deliveredVehicles = data.entregues;
         if (Array.isArray(data.clientes)) clientDirectory = data.clientes;
-        if (data.pix) {
+        if (data.pix && data.pix.key) {
           ownerPix = data.pix;
           updateShareBannerVisibility();
           syncOwnerPixCardState();
@@ -2976,6 +2976,89 @@
       });
     }
 
+    /* ===================================================================== */
+    /* GERADOR PIX ESTÁTICO EMV / BR CODE COM CRC16 VÁLIDO                   */
+    /* ===================================================================== */
+    function emvField(id, value) {
+      const str = String(value);
+      return id + String(str.length).padStart(2, '0') + str;
+    }
+
+    function sanitizePixText(text, maxLen) {
+      return String(text || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z0-9 ]/g, ' ')
+        .trim()
+        .toUpperCase()
+        .slice(0, maxLen);
+    }
+
+    function sanitizePixKey(rawKey) {
+      const k = String(rawKey || '').trim();
+      const digitsOnly = k.replace(/\D/g, '');
+      if (digitsOnly.length === 11 || digitsOnly.length === 14) {
+        return digitsOnly;
+      }
+      return k;
+    }
+
+    function calcPixCRC16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let bit = 0; bit < 8; bit++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = (crc << 1) ^ 0x1021;
+          } else {
+            crc <<= 1;
+          }
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function buildValidPixCopiaECola({ pixKey, merchantName, merchantCity, amount, txid }) {
+      const cleanKey = sanitizePixKey(pixKey);
+      const name = sanitizePixText(merchantName || 'LAVA RAPIDO', 25) || 'LAVA RAPIDO';
+      const city = sanitizePixText(merchantCity || 'SAO PAULO', 15) || 'SAO PAULO';
+      const cleanTxid = (String(txid || '***').replace(/[^A-Za-z0-9]/g, '').slice(0, 25)) || '***';
+
+      const gui = emvField('00', 'br.gov.bcb.pix');
+      const keyField = emvField('01', cleanKey);
+      const merchantAccountInfo = emvField('26', gui + keyField);
+
+      const payloadFormatIndicator = emvField('00', '01');
+      const merchantCategoryCode = emvField('52', '0000');
+      const transactionCurrency = emvField('53', '986');
+
+      const numVal = Number(amount);
+      const transactionAmount = (!isNaN(numVal) && numVal > 0)
+        ? emvField('54', numVal.toFixed(2))
+        : '';
+
+      const countryCode = emvField('58', 'BR');
+      const merchantNameField = emvField('59', name);
+      const merchantCityField = emvField('60', city);
+      const additionalDataField = emvField('62', emvField('05', cleanTxid));
+
+      const withoutCrc =
+        payloadFormatIndicator +
+        merchantAccountInfo +
+        merchantCategoryCode +
+        transactionCurrency +
+        transactionAmount +
+        countryCode +
+        merchantNameField +
+        merchantCityField +
+        additionalDataField +
+        '6304';
+
+      const crc = calcPixCRC16(withoutCrc);
+      return withoutCrc + crc;
+    }
+
     function openReceiptModal({ ticket, sector, clientName, model, deliveryMode, deliveryAddress, deliveryTime, payMethod, items, total, frontPhoto, showPixQr }) {
       const brand = document.getElementById('brandName').textContent.toUpperCase();
       const now = new Date();
@@ -3011,9 +3094,10 @@
 
       const pixSec = document.getElementById('recPixSection');
       if (showPixQr) {
+        const activeKey = sanitizePixKey(ownerPix.key || '50131307860');
         pixSec.style.display = 'block';
         document.getElementById('recPixOwnerName').textContent = ownerPix.name || brand;
-        document.getElementById('recPixKeyText').textContent = ownerPix.key || 'Chave PIX do Dono';
+        document.getElementById('recPixKeyText').textContent = activeKey;
         document.getElementById('pixQrValueInput').value = Number(total).toFixed(2);
         refreshPixQrCode();
       } else {
@@ -3024,14 +3108,25 @@
     }
 
     function refreshPixQrCode() {
-      const val = parseFloat(document.getElementById('pixQrValueInput').value || 0).toFixed(2);
-      document.getElementById('recTotal').textContent = formatBRL(val);
-      const key = ownerPix.key || 'CHAVE-PIX-NAO-CADASTRADA';
+      const val = parseFloat(document.getElementById('pixQrValueInput').value || 0);
+      const safeVal = isNaN(val) ? 0 : val;
+      document.getElementById('recTotal').textContent = formatBRL(safeVal);
+
+      const key = sanitizePixKey(ownerPix.key || '50131307860');
       const receiver = ownerPix.name || document.getElementById('brandName').textContent.toUpperCase();
-      const copiaCola = `00020126360014BR.GOV.BCB.PIX0114${key}520400005303986540${val.length}${val}5802BR59${String(receiver.length).padStart(2,'0')}${receiver}6009SAOPAULO62070503***6304`;
+      const ticketRaw = document.getElementById('recTicketNumber').textContent.replace('#', '');
+
+      const copiaCola = buildValidPixCopiaECola({
+        pixKey: key,
+        merchantName: receiver,
+        merchantCity: 'SAO PAULO',
+        amount: safeVal,
+        txid: `TKT${ticketRaw}`
+      });
+
       document.getElementById('pixCopyPasteText').textContent = copiaCola;
       document.getElementById('pixQrImage').src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(copiaCola)}`;
+        `https://api.qrserver.com/v1/create-qr-code/?size=200x200&ecc=M&data=${encodeURIComponent(copiaCola)}`;
     }
 
     function copyPixCopyPaste() {
@@ -3052,7 +3147,7 @@
         document.getElementById('adminLockBox').style.display = 'none';
         document.getElementById('adminPanelBox').style.display = 'block';
         document.getElementById('ownerPixNameInput').value = ownerPix.name || '';
-        document.getElementById('ownerPixKeyInput').value = ownerPix.key || '';
+        document.getElementById('ownerPixKeyInput').value = ownerPix.key || '50131307860';
         document.getElementById('ownerPhoneInput').value = ownerPix.phone || '';
         syncOwnerPixCardState();
         const firstTab = document.querySelector('.admin-tab-btn');
@@ -3071,7 +3166,7 @@
         return;
       }
       ownerPix.name = (n || document.getElementById('brandName').textContent).toUpperCase();
-      ownerPix.key = k;
+      ownerPix.key = sanitizePixKey(k);
       ownerPix.phone = p;
       ownerPix.configured = true;
       ownerPix.locked = true;
