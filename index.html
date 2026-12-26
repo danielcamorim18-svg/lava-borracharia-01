@@ -64,6 +64,211 @@
       display: none !important;
     }
 
+    /* Efeito de poça d'água ao tocar em botões / controles */
+    .water-ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .water-puddle-wave {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.15);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(0, 212, 255, 0.48) 38%,
+        rgba(0, 212, 255, 0.14) 68%,
+        transparent 75%
+      );
+      border: 1.5px solid rgba(173, 244, 255, 0.85);
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.45);
+      animation: waterPuddleExpand 0.68s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+      z-index: 25;
+    }
+
+    .water-puddle-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.2);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      animation: waterRingOut 0.78s ease-out forwards;
+      z-index: 24;
+    }
+
+    @keyframes waterPuddleExpand {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.12);
+      }
+      55% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.8);
+      }
+    }
+
+    @keyframes waterRingOut {
+      0% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.5);
+      }
+    }
+
+    /* Overlay do balde de água no meio da tela */
+    .bucket-splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(0, 212, 255, 0.16), rgba(8, 18, 32, 0.48));
+      backdrop-filter: blur(2px);
+    }
+
+    .bucket-splash-overlay.active {
+      display: flex;
+      animation: splashFadeScreen 1.05s ease forwards;
+    }
+
+    @keyframes splashFadeScreen {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .bucket-rig {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .water-bucket-emoji {
+      position: absolute;
+      top: 24px;
+      right: 36px;
+      font-size: 76px;
+      filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.55));
+      transform-origin: 35% 75%;
+      animation: bucketDumpAnim 0.98s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+      z-index: 4;
+    }
+
+    @keyframes bucketDumpAnim {
+      0% {
+        transform: translate(75px, -95px) rotate(-18deg) scale(0.8);
+        opacity: 0;
+      }
+      22% {
+        transform: translate(12px, -18px) rotate(-52deg) scale(1.08);
+        opacity: 1;
+      }
+      55% {
+        transform: translate(-8px, -6px) rotate(-118deg) scale(1.12);
+        opacity: 1;
+      }
+      85% {
+        transform: translate(-16px, 4px) rotate(-128deg) scale(1.05);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-24px, 24px) rotate(-135deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .water-torrent {
+      position: absolute;
+      left: 38px;
+      top: 86px;
+      width: 145px;
+      height: 155px;
+      border-radius: 36% 64% 58% 42% / 22% 38% 62% 78%;
+      background:
+        radial-gradient(circle at 65% 22%, rgba(255, 255, 255, 0.95) 0%, rgba(125, 236, 255, 0.85) 35%, rgba(0, 168, 255, 0.72) 72%, rgba(0, 110, 220, 0.2) 100%);
+      box-shadow: 0 0 36px rgba(0, 212, 255, 0.75);
+      transform-origin: 85% 10%;
+      animation: waterTorrentPour 0.95s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes waterTorrentPour {
+      0% {
+        opacity: 0;
+        transform: scale(0.15, 0.1) rotate(24deg);
+      }
+      28% {
+        opacity: 0.96;
+        transform: scale(1.05, 1.05) rotate(8deg);
+      }
+      65% {
+        opacity: 0.88;
+        transform: scale(1.38, 1.22) rotate(-6deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.85, 1.45) rotate(-14deg);
+      }
+    }
+
+    .water-flood-pool {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 240px;
+      height: 92px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(0, 212, 255, 0.65) 45%, rgba(0, 119, 255, 0.15) 78%, transparent 100%);
+      border: 2px solid rgba(196, 248, 255, 0.9);
+      transform: translateX(-50%) scale(0.2);
+      animation: floodPoolWave 0.98s cubic-bezier(0.14, 0.86, 0.28, 1) forwards;
+      z-index: 2;
+    }
+
+    @keyframes floodPoolWave {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.2); }
+      35% { opacity: 0.95; transform: translateX(-50%) scale(1.05); }
+      100% { opacity: 0; transform: translateX(-50%) scale(2.35); }
+    }
+
+    .water-droplet {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #00d4ff);
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.9);
+      animation: dropletBurst 0.82s ease-out forwards;
+      z-index: 5;
+    }
+
+    @keyframes dropletBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0px), var(--dy, 90px)) scale(1.25);
+      }
+    }
+
     .demo-toolbar {
       background: rgba(20, 25, 36, 0.72);
       backdrop-filter: blur(12px);
@@ -347,7 +552,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 9px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .kpi-card {
@@ -1236,6 +1441,15 @@
 </head>
 <body>
 
+  <!-- Animação do balde de água no meio da tela -->
+  <div id="waterBucketOverlay" class="bucket-splash-overlay" aria-hidden="true">
+    <div class="bucket-rig" id="waterBucketRig">
+      <div class="water-flood-pool"></div>
+      <div class="water-torrent"></div>
+      <div class="water-bucket-emoji">🪣</div>
+    </div>
+  </div>
+
   <div class="demo-toolbar owner-only">
     <select id="brandSelector" style="display:none;" onchange="applyBrandAndBg()">
       <option value="Troom Pit Stop|Lava Rápido & Borracharia|T|https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1080&q=80|light">Troom Pit Stop</option>
@@ -1289,24 +1503,6 @@
 
     <!-- TELA 1: INÍCIO -->
     <section id="screenHome" class="screen active">
-      <div class="kpi-grid owner-only">
-        <div class="kpi-card" onclick="openKpiModal('patio')">
-          <strong id="kpiPatioCount">00</strong>
-          <span>No Pátio</span>
-          <small>Toque p/ ver</small>
-        </div>
-        <div class="kpi-card" onclick="openKpiModal('entregues')">
-          <strong id="kpiDeliveredCount">00</strong>
-          <span>Entregues</span>
-          <small>Toque p/ ver</small>
-        </div>
-        <div class="kpi-card" onclick="openKpiModal('caixa')">
-          <strong style="color: var(--success);" id="kpiCashTotal">R$ 0</strong>
-          <span>Caixa Hoje</span>
-          <small>Toque p/ ver</small>
-        </div>
-      </div>
-
       <div class="main-actions">
         <button class="glass-action-btn btn-wash-glass" onclick="handleWashMainClick()">
           <div class="badge-icon">🚘</div>
@@ -1674,6 +1870,25 @@
       </div>
 
       <div id="adminPanelBox" style="display: none;">
+        <!-- Resumo de veículos e caixa movido para a área do administrador -->
+        <div class="kpi-grid">
+          <div class="kpi-card" onclick="openKpiModal('patio')">
+            <strong id="kpiPatioCount">00</strong>
+            <span>No Pátio</span>
+            <small>Toque p/ ver</small>
+          </div>
+          <div class="kpi-card" onclick="openKpiModal('entregues')">
+            <strong id="kpiDeliveredCount">00</strong>
+            <span>Entregues</span>
+            <small>Toque p/ ver</small>
+          </div>
+          <div class="kpi-card" onclick="openKpiModal('caixa')">
+            <strong style="color: var(--success);" id="kpiCashTotal">R$ 0</strong>
+            <span>Caixa Hoje</span>
+            <small>Toque p/ ver</small>
+          </div>
+        </div>
+
         <div class="form-card" id="ownerPixRegistrationCard">
           <h3>💠 Cadastro do Dono (Nome, Chave PIX e Telefone)</h3>
           <div class="input-group">
@@ -1898,6 +2113,87 @@
     let currentDeliveryFilter = 'TODOS';
     let btDevice = null;
     let btCharacteristic = null;
+    let bucketAnimTimer = null;
+
+    /* Efeito de poça d'água em qualquer clique/toque */
+    function attachWaterRippleEffects() {
+      const selector = 'button, .kpi-card, .glass-action-btn, .big-gate-btn, .check-item, .queue-card-top, .admin-item-box, .single-photo-banner';
+      document.addEventListener('pointerdown', (e) => {
+        const host = e.target.closest(selector);
+        if (!host) return;
+        if (!host.classList.contains('water-ripple-host')) {
+          host.classList.add('water-ripple-host');
+        }
+        const rect = host.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const baseSize = Math.max(44, Math.min(rect.width, rect.height) * 0.65);
+
+        const wave = document.createElement('span');
+        wave.className = 'water-puddle-wave';
+        wave.style.left = `${x}px`;
+        wave.style.top = `${y}px`;
+        wave.style.width = `${baseSize}px`;
+        wave.style.height = `${baseSize}px`;
+
+        const ring = document.createElement('span');
+        ring.className = 'water-puddle-ring';
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        ring.style.width = `${baseSize * 0.8}px`;
+        ring.style.height = `${baseSize * 0.8}px`;
+
+        host.appendChild(ring);
+        host.appendChild(wave);
+
+        setTimeout(() => {
+          wave.remove();
+          ring.remove();
+        }, 820);
+      }, { passive: true });
+    }
+
+    /* Animação do balde de água caindo no meio da tela */
+    function triggerWaterBucketSplash(callback) {
+      const overlay = document.getElementById('waterBucketOverlay');
+      const rig = document.getElementById('waterBucketRig');
+      if (!overlay || !rig) {
+        if (callback) callback();
+        return;
+      }
+
+      rig.querySelectorAll('.water-droplet').forEach(d => d.remove());
+
+      const dropCount = 18;
+      for (let i = 0; i < dropCount; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'water-droplet';
+        const angle = (Math.PI * 2 * i) / dropCount + (Math.random() * 0.4 - 0.2);
+        const dist = 65 + Math.random() * 115;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.abs(Math.sin(angle)) * dist + 35;
+        const size = 7 + Math.random() * 11;
+        drop.style.left = `${110 + (Math.random() * 60 - 30)}px`;
+        drop.style.top = `${120 + (Math.random() * 40 - 20)}px`;
+        drop.style.width = `${size}px`;
+        drop.style.height = `${size}px`;
+        drop.style.setProperty('--dx', `${dx.toFixed(0)}px`);
+        drop.style.setProperty('--dy', `${dy.toFixed(0)}px`);
+        drop.style.animationDelay = `${(Math.random() * 0.22).toFixed(2)}s`;
+        rig.appendChild(drop);
+      }
+
+      overlay.classList.remove('active');
+      void overlay.offsetWidth;
+      overlay.classList.add('active');
+
+      clearTimeout(bucketAnimTimer);
+      bucketAnimTimer = setTimeout(() => {
+        overlay.classList.remove('active');
+        rig.querySelectorAll('.water-droplet').forEach(d => d.remove());
+        if (callback) callback();
+      }, 620);
+    }
 
     function clearAllClientRecordsAndPhotos(syncRemote = true) {
       patioVehicles = [];
@@ -2283,8 +2579,10 @@
     }
 
     function handleWashMainClick() {
-      if (isClientMode) openScreen('screenClientGallery');
-      else openScreen('screenWashHub');
+      triggerWaterBucketSplash(() => {
+        if (isClientMode) openScreen('screenClientGallery');
+        else openScreen('screenWashHub');
+      });
     }
 
     function openScreen(screenId) {
@@ -3060,6 +3358,7 @@
         document.getElementById('ownerPixKeyInput').value = ownerPix.key || '50131307860';
         document.getElementById('ownerPhoneInput').value = ownerPix.phone || '';
         syncOwnerPixCardState();
+        renderDashboard();
         renderAdminList('washed_cars', document.querySelector('.admin-tab-btn'));
       } else {
         document.getElementById('adminPassError').style.display = 'block';
@@ -3230,12 +3529,19 @@
       loadSavedClientProfile();
     }
 
+    attachWaterRippleEffects();
     runAutoResetFor2027();
     applyBrandAndBg(false);
     renderWashServicesByKind('Carro');
     setupDynamicManifest(document.getElementById('brandName').textContent);
     renderDashboard();
     listenFirebaseUpdates();
+
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
