@@ -7,7 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Sistema Automotivo - Lava Rápido & Borracharia</title>
-  <link id="pwaManifestLink" rel="manifest" href="">
+  <link id="faviconLink" rel="icon" type="image/png" href="./Logo_192.png">
+  <link rel="apple-touch-icon" href="./Logo_192.png">
+  <link id="pwaManifestLink" rel="manifest" href="./manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -137,8 +139,8 @@
     }
 
     .logo-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), #0051FF);
       display: flex;
@@ -151,6 +153,15 @@
       font-size: 24px;
       color: #0E131F;
       flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     body.theme-megatron .logo-icon {
@@ -1255,7 +1266,9 @@
 
     <header class="brand-header">
       <div class="logo-box">
-        <div class="logo-icon" id="logoInitial">M</div>
+        <div class="logo-icon" id="logoInitial">
+          <img src="./Logo_192.png" alt="Logo Megatron Pit Stop" onerror="this.remove(); this.parentElement.textContent = window.__brandFallbackInitial || 'M';">
+        </div>
         <div class="brand-title">
           <h1 id="brandName">Megatron Pit Stop</h1>
           <p id="brandSlogan">Lavagem & Pneus</p>
@@ -1274,24 +1287,21 @@
       <button class="btn-share-link" onclick="openShareLinkModal()">🔗 Link Cliente</button>
     </div>
 
-    <!-- ========================================== -->
-    <!-- TELA 1: INÍCIO                             -->
-    <!-- ========================================== -->
+    <!-- TELA 1: INÍCIO -->
     <section id="screenHome" class="screen active">
-
       <div class="kpi-grid owner-only">
         <div class="kpi-card" onclick="openKpiModal('patio')">
-          <strong id="kpiPatioCount">02</strong>
+          <strong id="kpiPatioCount">00</strong>
           <span>No Pátio</span>
           <small>Toque p/ ver</small>
         </div>
         <div class="kpi-card" onclick="openKpiModal('entregues')">
-          <strong id="kpiDeliveredCount">03</strong>
+          <strong id="kpiDeliveredCount">00</strong>
           <span>Entregues</span>
           <small>Toque p/ ver</small>
         </div>
         <div class="kpi-card" onclick="openKpiModal('caixa')">
-          <strong style="color: var(--success);" id="kpiCashTotal">R$ 145</strong>
+          <strong style="color: var(--success);" id="kpiCashTotal">R$ 0</strong>
           <span>Caixa Hoje</span>
           <small>Toque p/ ver</small>
         </div>
@@ -1349,12 +1359,9 @@
       </div>
 
       <div class="queue-list" id="patioQueueList"></div>
-
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 2: HUB LAVA RÁPIDO                    -->
-    <!-- ========================================== -->
+    <!-- TELA 2: HUB LAVA RÁPIDO -->
     <section id="screenWashHub" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
@@ -1400,9 +1407,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 3: ENTRADA LAVA RÁPIDO (SIMPLIFICADA) -->
-    <!-- ========================================== -->
+    <!-- TELA 3: ENTRADA LAVA RÁPIDO -->
     <section id="screenWashEntry" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenWashHub')">←</button>
@@ -1497,9 +1502,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 4: SAÍDA / CONCLUIR & QR PIX         -->
-    <!-- ========================================== -->
+    <!-- TELA 4: SAÍDA / CONCLUIR & QR PIX -->
     <section id="screenWashExit" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenWashHub')">←</button>
@@ -1545,9 +1548,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 5: BORRACHARIA                        -->
-    <!-- ========================================== -->
+    <!-- TELA 5: BORRACHARIA -->
     <section id="screenTire" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
@@ -1652,9 +1653,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 6: ADMINISTRAÇÃO (SENHA 7847)         -->
-    <!-- ========================================== -->
+    <!-- TELA 6: ADMINISTRAÇÃO (SENHA 7847) -->
     <section id="screenAdmin" class="screen owner-only">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
@@ -1675,7 +1674,6 @@
       </div>
 
       <div id="adminPanelBox" style="display: none;">
-
         <div class="form-card" id="ownerPixRegistrationCard">
           <h3>💠 Cadastro do Dono (Nome, Chave PIX e Telefone)</h3>
           <div class="input-group">
@@ -1716,13 +1714,10 @@
           </div>
           <div id="adminListContainer"></div>
         </div>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- TELA 7: PORTAL DO CLIENTE (PAGAMENTO + FOTOS)-->
-    <!-- ========================================== -->
+    <!-- TELA 7: PORTAL DO CLIENTE -->
     <section id="screenClientGallery" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
@@ -1878,17 +1873,85 @@
       console.log('Aviso Firebase:', e);
     }
 
+    const RESET_YEAR_TARGET = 2027;
+    const RESET_STORAGE_KEY = 'auto_reset_done_2027';
+
+    let currentFrontPhotoUrl = './Logo_512.png';
+    let currentWashPhotos = { front: '' };
+
+    let ownerPix = {
+      key: '50131307860',
+      name: 'DONO LAVA RAPIDO',
+      phone: '',
+      configured: true,
+      locked: false
+    };
+
+    let clientDirectory = [];
+    let patioVehicles = [];
+    let deliveredVehicles = [];
+    let extraWashServices = [];
+
+    let exitPaymentMethod = 'PIX';
+    let tirePaymentMethod = 'PIX';
+    let currentStageFilter = 'FILA';
+    let currentDeliveryFilter = 'TODOS';
+    let btDevice = null;
+    let btCharacteristic = null;
+
+    function clearAllClientRecordsAndPhotos(syncRemote = true) {
+      patioVehicles = [];
+      deliveredVehicles = [];
+      clientDirectory = [];
+      extraWashServices = [];
+      currentWashPhotos = { front: '' };
+      currentFrontPhotoUrl = './Logo_512.png';
+
+      localStorage.removeItem('cliente_lava_nome');
+      localStorage.removeItem('cliente_lava_tel');
+
+      const slot = document.getElementById('slot-front');
+      if (slot) {
+        const oldImg = slot.querySelector('img');
+        if (oldImg) oldImg.remove();
+        const oldBadge = slot.querySelector('.photo-badge-ok');
+        if (oldBadge) oldBadge.remove();
+        slot.classList.remove('has-photo');
+      }
+
+      if (syncRemote && rtdb) {
+        rtdb.ref('sistema_automotivo').set({
+          patio: [],
+          entregues: [],
+          clientes: [],
+          pix: ownerPix,
+          brandSelectorValue: document.getElementById('brandSelector').value,
+          resetYear: RESET_YEAR_TARGET,
+          resetAt: new Date().toISOString()
+        }).catch(() => {});
+      }
+    }
+
+    function runAutoResetFor2027() {
+      const nowYear = new Date().getFullYear();
+      if (nowYear >= RESET_YEAR_TARGET && localStorage.getItem(RESET_STORAGE_KEY) !== '1') {
+        localStorage.setItem(RESET_STORAGE_KEY, '1');
+        clearAllClientRecordsAndPhotos(true);
+      }
+    }
+
     function updateAllClocks() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 
-      document.querySelectorAll('.live-clock-time').forEach(el => {
-        el.textContent = timeStr;
-      });
-      document.querySelectorAll('.live-clock-date').forEach(el => {
-        el.textContent = dateStr;
-      });
+      document.querySelectorAll('.live-clock-time').forEach(el => { el.textContent = timeStr; });
+      document.querySelectorAll('.live-clock-date').forEach(el => { el.textContent = dateStr; });
+
+      if (now.getFullYear() >= RESET_YEAR_TARGET && localStorage.getItem(RESET_STORAGE_KEY) !== '1') {
+        runAutoResetFor2027();
+        renderDashboard();
+      }
     }
     setInterval(updateAllClocks, 1000);
     updateAllClocks();
@@ -1944,9 +2007,7 @@
       }
 
       widget.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          onStart(e.touches[0].clientX, e.touches[0].clientY);
-        }
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
 
       window.addEventListener('touchmove', (e) => {
@@ -1957,16 +2018,8 @@
       }, { passive: false });
 
       window.addEventListener('touchend', onEnd);
-
-      widget.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        onStart(e.clientX, e.clientY);
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        onMove(e.clientX, e.clientY);
-      });
-
+      widget.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
       window.addEventListener('mouseup', onEnd);
     })();
 
@@ -2004,8 +2057,6 @@
       }
       return sel;
     }
-
-    let extraWashServices = [];
 
     function renderWashServicesByKind(baseKind) {
       const container = document.getElementById('washServicesContainer');
@@ -2053,8 +2104,7 @@
     }
 
     function generateFourDigitTicket() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return String(num);
+      return String(Math.floor(1000 + Math.random() * 9000));
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -2064,118 +2114,54 @@
     }
 
     function setupDynamicManifest(appName) {
-      const manifest = {
-        name: appName,
-        short_name: appName.slice(0, 14),
-        start_url: window.location.href,
-        display: 'standalone',
-        background_color: '#121620',
-        theme_color: '#121620',
-        icons: [
-          {
-            src: 'https://cdn-icons-png.flaticon.com/512/2962/2962303.png',
-            sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('pwaManifestLink').href = URL.createObjectURL(blob);
+      const manifestEl = document.getElementById('pwaManifestLink');
+      if (!manifestEl) return;
+      if (window.location.protocol === 'file:') {
+        const manifest = {
+          name: appName,
+          short_name: appName.slice(0, 14),
+          start_url: './index.html',
+          display: 'standalone',
+          background_color: '#121620',
+          theme_color: '#121620',
+          icons: [
+            { src: './Logo_192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: './Logo_512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        manifestEl.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      } else {
+        manifestEl.href = './manifest.json';
+      }
     }
 
-    let btDevice = null;
-    let btCharacteristic = null;
-    let currentFrontPhotoUrl = 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=400&q=70';
-    let currentWashPhotos = {
-      front: currentFrontPhotoUrl
-    };
-
-    let ownerPix = {
-      key: '50131307860',
-      name: 'DONO LAVA RAPIDO',
-      phone: '',
-      configured: true,
-      locked: false
-    };
-
-    let clientDirectory = [
-      { name: 'Carlos Silva', phone: '11999998888' },
-      { name: 'Rafael Santos', phone: '11988887777' }
-    ];
-
-    let exitPaymentMethod = 'PIX';
-    let tirePaymentMethod = 'PIX';
-    let currentStageFilter = 'FILA';
-    let currentDeliveryFilter = 'TODOS';
-
-    let patioVehicles = [
-      {
-        id: 1,
-        ticket: '4102',
-        kind: 'Carro',
-        clientName: 'Carlos Silva',
-        clientPhone: '11999998888',
-        deliveryMode: 'ENTREGAR',
-        deliveryAddress: 'Rua das Flores, 120 - Centro',
-        deliveryTime: '15:30',
-        sector: 'LAVA RÁPIDO',
-        stage: 'LAVANDO',
-        paid: false,
-        services: ['Lavagem Completa (Carro)'],
-        amount: 60,
-        payment: 'PIX',
-        photos: { front: currentFrontPhotoUrl }
-      },
-      {
-        id: 2,
-        ticket: '4103',
-        kind: 'Moto',
-        clientName: 'Rafael Santos',
-        clientPhone: '11988887777',
-        deliveryMode: 'RETIRAR',
-        deliveryAddress: '',
-        deliveryTime: '',
-        sector: 'LAVA RÁPIDO',
-        stage: 'FILA',
-        paid: false,
-        services: ['Ducha Simples (Moto)'],
-        amount: 20,
-        payment: 'DINHEIRO',
-        photos: { front: currentFrontPhotoUrl }
+    function syncBrandLogo(initial) {
+      window.__brandFallbackInitial = initial || 'M';
+      const logoBox = document.getElementById('logoInitial');
+      if (!logoBox) return;
+      let img = logoBox.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = 'Logo';
+        img.onerror = function() {
+          this.remove();
+          logoBox.textContent = window.__brandFallbackInitial;
+        };
+        logoBox.textContent = '';
+        logoBox.appendChild(img);
       }
-    ];
-
-    let deliveredVehicles = [
-      {
-        id: 101,
-        ticket: '4098',
-        kind: 'Carro',
-        clientName: 'Carlos Silva',
-        clientPhone: '11999998888',
-        deliveryMode: 'RETIRAR',
-        deliveryAddress: '',
-        deliveryTime: '',
-        sector: 'LAVA RÁPIDO',
-        stage: 'CONCLUIDO',
-        paid: true,
-        services: ['Lavagem Completa (Carro)'],
-        amount: 60,
-        payment: 'PIX',
-        photos: { front: currentFrontPhotoUrl }
-      }
-    ];
+      img.src = './Logo_192.png';
+      const fav = document.getElementById('faviconLink');
+      if (fav) fav.href = './Logo_192.png';
+    }
 
     function lookupExistingClientData() {
       const typed = document.getElementById('washClientName').value.trim().toLowerCase();
       const hint = document.getElementById('clientSyncedHint');
-      if (!typed) {
-        hint.style.display = 'none';
-        return;
-      }
+      if (!typed) { hint.style.display = 'none'; return; }
       const fromDir = clientDirectory.find(c => c.name.toLowerCase() === typed || c.name.toLowerCase().includes(typed));
       const fromOrders = [...patioVehicles, ...deliveredVehicles].find(v => (v.clientName || '').toLowerCase() === typed);
       const foundPhone = (fromDir && fromDir.phone) || (fromOrders && fromOrders.clientPhone) || '';
-
       if (foundPhone) {
         hint.style.display = 'block';
         hint.textContent = `✅ Cliente encontrado! Telefone sincronizado: ${foundPhone}`;
@@ -2234,6 +2220,13 @@
       rtdb.ref('sistema_automotivo').on('value', (snap) => {
         const data = snap.val();
         if (!data) return;
+
+        if (new Date().getFullYear() >= RESET_YEAR_TARGET && data.resetYear !== RESET_YEAR_TARGET) {
+          clearAllClientRecordsAndPhotos(true);
+          renderDashboard();
+          return;
+        }
+
         if (Array.isArray(data.patio)) patioVehicles = data.patio;
         if (Array.isArray(data.entregues)) deliveredVehicles = data.entregues;
         if (Array.isArray(data.clientes)) clientDirectory = data.clientes;
@@ -2275,7 +2268,7 @@
 
       document.getElementById('brandName').textContent = name;
       document.getElementById('brandSlogan').textContent = slogan;
-      document.getElementById('logoInitial').textContent = initial;
+      syncBrandLogo(initial);
       document.title = `${name} - ${slogan}`;
       document.documentElement.style.setProperty('--current-bg-url', `url('${bgUrl}')`);
       setupDynamicManifest(name);
@@ -2290,11 +2283,8 @@
     }
 
     function handleWashMainClick() {
-      if (isClientMode) {
-        openScreen('screenClientGallery');
-      } else {
-        openScreen('screenWashHub');
-      }
+      if (isClientMode) openScreen('screenClientGallery');
+      else openScreen('screenWashHub');
     }
 
     function openScreen(screenId) {
@@ -2308,20 +2298,11 @@
       if (screenId === 'screenTire') document.getElementById('navTire').classList.add('active');
       if (screenId === 'screenAdmin') document.getElementById('navAdmin').classList.add('active');
 
-      if (screenId === 'screenTire') {
-        document.body.classList.add('bg-tire');
-      } else {
-        document.body.classList.remove('bg-tire');
-      }
+      if (screenId === 'screenTire') document.body.classList.add('bg-tire');
+      else document.body.classList.remove('bg-tire');
 
-      if (screenId === 'screenWashEntry') {
-        onWashKindChange();
-      }
-
-      if (screenId === 'screenWashExit') {
-        populateExitSelect();
-      }
-
+      if (screenId === 'screenWashEntry') onWashKindChange();
+      if (screenId === 'screenWashExit') populateExitSelect();
       if (screenId === 'screenClientGallery') {
         loadSavedClientProfile();
         renderClientSyncedVehicles();
@@ -2339,15 +2320,11 @@
 
       if (name) {
         const idx = clientDirectory.findIndex(c => c.name.toLowerCase() === name.toLowerCase());
-        if (idx >= 0) {
-          clientDirectory[idx].phone = phone || clientDirectory[idx].phone;
-        } else {
-          clientDirectory.push({ name, phone });
-        }
+        if (idx >= 0) clientDirectory[idx].phone = phone || clientDirectory[idx].phone;
+        else clientDirectory.push({ name, phone });
+
         patioVehicles.forEach(v => {
-          if ((v.clientName || '').toLowerCase() === name.toLowerCase() && phone) {
-            v.clientPhone = phone;
-          }
+          if ((v.clientName || '').toLowerCase() === name.toLowerCase() && phone) v.clientPhone = phone;
         });
         syncToFirebase();
       }
@@ -2419,9 +2396,7 @@
         if (!cName && !cPhone) return true;
         const vName = (v.clientName || '').toLowerCase();
         const vPhone = (v.clientPhone || '').replace(/\D/g, '');
-        const matchN = cName && vName.includes(cName);
-        const matchP = cPhone && vPhone && vPhone.includes(cPhone);
-        return matchN || matchP;
+        return (cName && vName.includes(cName)) || (cPhone && vPhone && vPhone.includes(cPhone));
       });
 
       const container = document.getElementById('clientSyncedVehiclesList');
@@ -2481,20 +2456,10 @@
       document.getElementById('kpiDeliveredCount').textContent = String(deliveredCount).padStart(2, '0');
       document.getElementById('kpiCashTotal').textContent = `R$ ${cashSum.toFixed(0)}`;
 
-      const stageNames = {
-        FILA: 'Fila de Espera',
-        LAVANDO: 'Lavando / Limpando',
-        CONCLUIDO: 'Concluído'
-      };
-      const delivNames = {
-        TODOS: 'Todos',
-        ENTREGAR: 'Para Entrega',
-        RETIRAR: 'Retirar no Local'
-      };
+      const stageNames = { FILA: 'Fila de Espera', LAVANDO: 'Lavando / Limpando', CONCLUIDO: 'Concluído' };
+      const delivNames = { TODOS: 'Todos', ENTREGAR: 'Para Entrega', RETIRAR: 'Retirar no Local' };
       const headingEl = document.getElementById('homeListHeading');
-      if (headingEl) {
-        headingEl.textContent = `${stageNames[currentStageFilter] || 'Fila'} • ${delivNames[currentDeliveryFilter] || 'Todos'}`;
-      }
+      if (headingEl) headingEl.textContent = `${stageNames[currentStageFilter] || 'Fila'} • ${delivNames[currentDeliveryFilter] || 'Todos'}`;
 
       const listEl = document.getElementById('patioQueueList');
       listEl.innerHTML = '';
@@ -2504,9 +2469,8 @@
         const cPhone = (localStorage.getItem('cliente_lava_tel') || '').replace(/\D/g, '');
         const rows = [...patioVehicles, ...deliveredVehicles].filter(v => {
           if (!cName && !cPhone) return true;
-          const nOk = cName && (v.clientName || '').toLowerCase().includes(cName);
-          const pOk = cPhone && (v.clientPhone || '').replace(/\D/g, '').includes(cPhone);
-          return nOk || pOk;
+          return (cName && (v.clientName || '').toLowerCase().includes(cName)) ||
+                 (cPhone && (v.clientPhone || '').replace(/\D/g, '').includes(cPhone));
         });
         if (!rows.length) {
           listEl.innerHTML = `<div class="form-card"><p style="font-size:13px;color:var(--text-muted);text-align:center;">Cadastre seu nome acima para ver seu veículo.</p></div>`;
@@ -2535,21 +2499,14 @@
       }
 
       let pool = [];
-      if (currentStageFilter === 'FILA') {
-        pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'FILA');
-      } else if (currentStageFilter === 'LAVANDO') {
-        pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'LAVANDO');
-      } else {
-        pool = [...deliveredVehicles, ...patioVehicles.filter(v => v.stage === 'CONCLUIDO')];
-      }
+      if (currentStageFilter === 'FILA') pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'FILA');
+      else if (currentStageFilter === 'LAVANDO') pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'LAVANDO');
+      else pool = [...deliveredVehicles, ...patioVehicles.filter(v => v.stage === 'CONCLUIDO')];
 
-      if (currentDeliveryFilter === 'ENTREGAR') {
-        pool = pool.filter(v => v.deliveryMode === 'ENTREGAR');
-      } else if (currentDeliveryFilter === 'RETIRAR') {
-        pool = pool.filter(v => v.deliveryMode !== 'ENTREGAR');
-      }
+      if (currentDeliveryFilter === 'ENTREGAR') pool = pool.filter(v => v.deliveryMode === 'ENTREGAR');
+      else if (currentDeliveryFilter === 'RETIRAR') pool = pool.filter(v => v.deliveryMode !== 'ENTREGAR');
 
-      if (pool.length === 0) {
+      if (!pool.length) {
         listEl.innerHTML = `<div class="form-card"><p style="font-size:13px;color:var(--text-muted);text-align:center;">Nenhum veículo nesta etapa/filtro agora.</p></div>`;
         return;
       }
@@ -2563,11 +2520,9 @@
         const nextStageBtn = (v.stage || 'FILA') === 'FILA'
           ? `<button class="mini-action-btn" onclick="event.stopPropagation(); moveVehicleStage(${v.id}, 'LAVANDO')">🧼 Iniciar Lavagem</button>`
           : '';
-
         const deliveryBtn = isDelivery
           ? `<button class="mini-action-btn delivery-alert" onclick="event.stopPropagation(); openDeliveryInfoModal(${v.id})">🚚 Ver Entrega / Endereço</button>`
           : '';
-
         const finishBtn = (v.stage || 'FILA') !== 'CONCLUIDO'
           ? `<button class="mini-action-btn finish-btn" onclick="event.stopPropagation(); quickConcludeWithPix(${v.id})">✅ Concluir & PIX</button>`
           : `<button class="mini-action-btn finish-btn" onclick="event.stopPropagation(); quickConcludeWithPix(${v.id})">💠 Ver QR PIX</button>`;
@@ -2596,16 +2551,11 @@
 
     function moveVehicleStage(id, newStage) {
       const v = patioVehicles.find(x => x.id === id);
-      if (v) {
-        v.stage = newStage;
-        syncToFirebase();
-        renderDashboard();
-      }
+      if (v) { v.stage = newStage; syncToFirebase(); renderDashboard(); }
     }
 
     function openDeliveryInfoModal(id) {
-      const all = [...patioVehicles, ...deliveredVehicles];
-      const v = all.find(x => x.id === id);
+      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
       if (!v) return;
       document.getElementById('detailModalTitle').textContent = `🚚 Entrega — ${v.clientName || 'Cliente'}`;
       document.getElementById('detailModalBody').innerHTML = `
@@ -2650,25 +2600,20 @@
     }
 
     function openVehicleDetailModal(id) {
-      const all = [...patioVehicles, ...deliveredVehicles];
-      const v = all.find(item => item.id === id);
+      const v = [...patioVehicles, ...deliveredVehicles].find(item => item.id === id);
       if (!v) return;
 
       document.getElementById('detailModalTitle').textContent = `${v.clientName || 'Cliente'} — ${v.kind}`;
-
-      let photosHtml = '';
-      if (v.photos && v.photos.front) {
-        photosHtml = `
-          <p style="font-size:11px;color:#67E8FF;font-weight:700;margin-top:8px;">📷 FOTO DA FRENTE (COM PLACA):</p>
-          <div class="detail-photos-grid" style="grid-template-columns:1fr;">
-            <div class="detail-photo-box">
-              <img src="${v.photos.front}" alt="Frente com placa">
-              <button class="btn-del-photo-lock" onclick="deletePhotoWithAdminPass(${v.id}, 'front')">🗑️ Apagar</button>
-              <span>Frente / Placa</span>
-            </div>
+      const photosHtml = (v.photos && v.photos.front) ? `
+        <p style="font-size:11px;color:#67E8FF;font-weight:700;margin-top:8px;">📷 FOTO DA FRENTE (COM PLACA):</p>
+        <div class="detail-photos-grid" style="grid-template-columns:1fr;">
+          <div class="detail-photo-box">
+            <img src="${v.photos.front}" alt="Frente com placa">
+            <button class="btn-del-photo-lock" onclick="deletePhotoWithAdminPass(${v.id}, 'front')">🗑️ Apagar</button>
+            <span>Frente / Placa</span>
           </div>
-        `;
-      }
+        </div>
+      ` : '';
 
       document.getElementById('detailModalBody').innerHTML = `
         <p style="font-size:13px;color:var(--text-muted);">Ticket: <strong style="color:#fff;">#${v.ticket || '0000'}</strong> • Etapa: <strong style="color:#67E8FF;">${v.stage || 'FILA'}</strong></p>
@@ -2679,7 +2624,6 @@
           ✅ Concluir & Gerar QR PIX
         </button>
       `;
-
       document.getElementById('detailModal').classList.add('open');
     }
 
@@ -2701,7 +2645,6 @@
     function openKpiModal(type) {
       let title = '';
       let body = '';
-
       if (type === 'patio') {
         title = 'Veículos no Pátio';
         body = patioVehicles.length
@@ -2709,7 +2652,9 @@
           : '<p style="font-size:13px;color:var(--text-muted);">Pátio vazio no momento.</p>';
       } else if (type === 'entregues') {
         title = 'Serviços Concluídos / Entregues Hoje';
-        body = deliveredVehicles.map(v => `<div class="admin-item-box"><div><strong>#${v.ticket} • ${v.clientName || 'Cliente'}</strong> (${v.kind})<br><small style="color:var(--text-muted);">${v.sector} • ${v.payment}</small></div><strong style="color:var(--success);">${formatBRL(v.amount)}</strong></div>`).join('');
+        body = deliveredVehicles.length
+          ? deliveredVehicles.map(v => `<div class="admin-item-box"><div><strong>#${v.ticket} • ${v.clientName || 'Cliente'}</strong> (${v.kind})<br><small style="color:var(--text-muted);">${v.sector} • ${v.payment}</small></div><strong style="color:var(--success);">${formatBRL(v.amount)}</strong></div>`).join('')
+          : '<p style="font-size:13px;color:var(--text-muted);">Nenhum serviço concluído ainda.</p>';
       } else {
         const total = deliveredVehicles.reduce((s, x) => s + Number(x.amount || 0), 0);
         const pixTotal = deliveredVehicles.filter(x => x.payment === 'PIX').reduce((s, x) => s + Number(x.amount || 0), 0);
@@ -2721,15 +2666,12 @@
           <div class="admin-item-box"><span>Total em Dinheiro</span><strong style="color:#00E676;">${formatBRL(cashTotal)}</strong></div>
         `;
       }
-
       document.getElementById('detailModalTitle').textContent = title;
       document.getElementById('detailModalBody').innerHTML = body;
       document.getElementById('detailModal').classList.add('open');
     }
 
-    function closeDetailModal() {
-      document.getElementById('detailModal').classList.remove('open');
-    }
+    function closeDetailModal() { document.getElementById('detailModal').classList.remove('open'); }
 
     function previewSingleFrontPhoto(input) {
       if (input.files && input.files[0]) {
@@ -2779,14 +2721,12 @@
 
       const existingClient = clientDirectory.find(c => c.name.toLowerCase() === clientName.toLowerCase());
       const syncedPhone = existingClient ? existingClient.phone : '';
-      if (!existingClient) {
-        clientDirectory.push({ name: clientName, phone: '' });
-      }
+      if (!existingClient) clientDirectory.push({ name: clientName, phone: '' });
 
       const total = calcWashTotal();
       const ticket = generateFourDigitTicket();
       const checkedNames = Array.from(document.querySelectorAll('#washServicesContainer input:checked')).map(cb => cb.dataset.name);
-      const frontPhoto = currentWashPhotos.front || currentFrontPhotoUrl;
+      const frontPhoto = currentWashPhotos.front || './Logo_512.png';
 
       patioVehicles.unshift({
         id: Date.now(),
@@ -2885,11 +2825,11 @@
         deliveryTime: '',
         sector: 'LAVA RÁPIDO',
         services: ['Lavagem'],
-        photos: { front: currentFrontPhotoUrl }
+        photos: { front: './Logo_512.png' }
       };
 
       const ticket = vehicle.ticket || generateFourDigitTicket();
-      const frontPhoto = (vehicle.photos && vehicle.photos.front) ? vehicle.photos.front : currentFrontPhotoUrl;
+      const frontPhoto = (vehicle.photos && vehicle.photos.front) ? vehicle.photos.front : './Logo_512.png';
 
       vehicle.ticket = ticket;
       vehicle.amount = amount;
@@ -2911,7 +2851,7 @@
         deliveryTime: vehicle.deliveryTime || '',
         payMethod: exitPaymentMethod,
         items: vehicle.services.map(s => ({ name: s, price: '' })),
-        total: amount,
+        total,
         frontPhoto,
         showPixQr: exitPaymentMethod === 'PIX'
       });
@@ -2971,14 +2911,11 @@
         payMethod: tirePaymentMethod,
         items: checkedNames.map(n => ({ name: n, price: '' })),
         total,
-        frontPhoto: currentFrontPhotoUrl,
+        frontPhoto: './Logo_512.png',
         showPixQr: tirePaymentMethod === 'PIX'
       });
     }
 
-    /* ===================================================================== */
-    /* GERADOR PIX ESTÁTICO EMV / BR CODE COM CRC16 VÁLIDO                   */
-    /* ===================================================================== */
     function emvField(id, value) {
       const str = String(value);
       return id + String(str.length).padStart(2, '0') + str;
@@ -2997,9 +2934,7 @@
     function sanitizePixKey(rawKey) {
       const k = String(rawKey || '').trim();
       const digitsOnly = k.replace(/\D/g, '');
-      if (digitsOnly.length === 11 || digitsOnly.length === 14) {
-        return digitsOnly;
-      }
+      if (digitsOnly.length === 11 || digitsOnly.length === 14) return digitsOnly;
       return k;
     }
 
@@ -3008,11 +2943,7 @@
       for (let i = 0; i < payload.length; i++) {
         crc ^= payload.charCodeAt(i) << 8;
         for (let bit = 0; bit < 8; bit++) {
-          if ((crc & 0x8000) !== 0) {
-            crc = (crc << 1) ^ 0x1021;
-          } else {
-            crc <<= 1;
-          }
+          crc = (crc & 0x8000) !== 0 ? (crc << 1) ^ 0x1021 : crc << 1;
           crc &= 0xFFFF;
         }
       }
@@ -3025,38 +2956,23 @@
       const city = sanitizePixText(merchantCity || 'SAO PAULO', 15) || 'SAO PAULO';
       const cleanTxid = (String(txid || '***').replace(/[^A-Za-z0-9]/g, '').slice(0, 25)) || '***';
 
-      const gui = emvField('00', 'br.gov.bcb.pix');
-      const keyField = emvField('01', cleanKey);
-      const merchantAccountInfo = emvField('26', gui + keyField);
-
-      const payloadFormatIndicator = emvField('00', '01');
-      const merchantCategoryCode = emvField('52', '0000');
-      const transactionCurrency = emvField('53', '986');
-
+      const merchantAccountInfo = emvField('26', emvField('00', 'br.gov.bcb.pix') + emvField('01', cleanKey));
       const numVal = Number(amount);
-      const transactionAmount = (!isNaN(numVal) && numVal > 0)
-        ? emvField('54', numVal.toFixed(2))
-        : '';
-
-      const countryCode = emvField('58', 'BR');
-      const merchantNameField = emvField('59', name);
-      const merchantCityField = emvField('60', city);
-      const additionalDataField = emvField('62', emvField('05', cleanTxid));
+      const transactionAmount = (!isNaN(numVal) && numVal > 0) ? emvField('54', numVal.toFixed(2)) : '';
 
       const withoutCrc =
-        payloadFormatIndicator +
+        emvField('00', '01') +
         merchantAccountInfo +
-        merchantCategoryCode +
-        transactionCurrency +
+        emvField('52', '0000') +
+        emvField('53', '986') +
         transactionAmount +
-        countryCode +
-        merchantNameField +
-        merchantCityField +
-        additionalDataField +
+        emvField('58', 'BR') +
+        emvField('59', name) +
+        emvField('60', city) +
+        emvField('62', emvField('05', cleanTxid)) +
         '6304';
 
-      const crc = calcPixCRC16(withoutCrc);
-      return withoutCrc + crc;
+      return withoutCrc + calcPixCRC16(withoutCrc);
     }
 
     function openReceiptModal({ ticket, sector, clientName, model, deliveryMode, deliveryAddress, deliveryTime, payMethod, items, total, frontPhoto, showPixQr }) {
@@ -3083,14 +2999,9 @@
 
       document.getElementById('recPayMethod').textContent = payMethod;
       document.getElementById('recTotal').textContent = formatBRL(total);
-
-      const photoSrc = frontPhoto || currentFrontPhotoUrl;
-      document.getElementById('recFrontPhotoImg').src = photoSrc;
+      document.getElementById('recFrontPhotoImg').src = frontPhoto || './Logo_512.png';
       document.getElementById('recFrontPhotoPlate').textContent = (clientName || 'CLIENTE').toUpperCase();
-
-      document.getElementById('recItems').innerHTML = items.map(it =>
-        `<div class="receipt-line"><span>- ${it.name}</span><span>${it.price}</span></div>`
-      ).join('');
+      document.getElementById('recItems').innerHTML = items.map(it => `<div class="receipt-line"><span>- ${it.name}</span><span>${it.price}</span></div>`).join('');
 
       const pixSec = document.getElementById('recPixSection');
       if (showPixQr) {
@@ -3130,8 +3041,7 @@
     }
 
     function copyPixCopyPaste() {
-      const txt = document.getElementById('pixCopyPasteText').textContent;
-      navigator.clipboard.writeText(txt);
+      navigator.clipboard.writeText(document.getElementById('pixCopyPasteText').textContent);
       alert('PIX Copia e Cola copiado!');
     }
 
@@ -3150,8 +3060,7 @@
         document.getElementById('ownerPixKeyInput').value = ownerPix.key || '50131307860';
         document.getElementById('ownerPhoneInput').value = ownerPix.phone || '';
         syncOwnerPixCardState();
-        const firstTab = document.querySelector('.admin-tab-btn');
-        renderAdminList('washed_cars', firstTab);
+        renderAdminList('washed_cars', document.querySelector('.admin-tab-btn'));
       } else {
         document.getElementById('adminPassError').style.display = 'block';
       }
@@ -3161,10 +3070,7 @@
       const n = document.getElementById('ownerPixNameInput').value.trim();
       const k = document.getElementById('ownerPixKeyInput').value.trim();
       const p = document.getElementById('ownerPhoneInput').value.trim();
-      if (!k) {
-        alert('Digite a Chave PIX antes de salvar.');
-        return;
-      }
+      if (!k) { alert('Digite a Chave PIX antes de salvar.'); return; }
       ownerPix.name = (n || document.getElementById('brandName').textContent).toUpperCase();
       ownerPix.key = sanitizePixKey(k);
       ownerPix.phone = p;
@@ -3187,9 +3093,7 @@
       document.getElementById('shareLinkModal').classList.add('open');
     }
 
-    function closeShareLinkModal() {
-      document.getElementById('shareLinkModal').classList.remove('open');
-    }
+    function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.remove('open'); }
 
     function copyClientLink() {
       const input = document.getElementById('clientShareUrlBox');
@@ -3200,8 +3104,7 @@
 
     function sendClientLinkWhatsApp() {
       const brand = document.getElementById('brandName').textContent;
-      const link = getClientShareUrl();
-      const msg = `Olá! Cadastre seu nome/telefone, acompanhe seu serviço e pague pelo link da *${brand}*:\n${link}`;
+      const msg = `Olá! Cadastre seu nome/telefone, acompanhe seu serviço e pague pelo link da *${brand}*:\n${getClientShareUrl()}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -3210,24 +3113,17 @@
         document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
         btnEl.classList.add('active');
       }
-
       let rows = [];
-      if (filterType === 'washed_cars') {
-        rows = deliveredVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
-      } else if (filterType === 'washing_cars') {
-        rows = patioVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
-      } else if (filterType === 'fixed_cars') {
-        rows = deliveredVehicles.filter(v => v.sector === 'BORRACHARIA' && v.kind === 'Carro');
-      } else if (filterType === 'motos_all') {
-        rows = [...patioVehicles, ...deliveredVehicles].filter(v => v.kind === 'Moto');
-      }
+      if (filterType === 'washed_cars') rows = deliveredVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
+      else if (filterType === 'washing_cars') rows = patioVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
+      else if (filterType === 'fixed_cars') rows = deliveredVehicles.filter(v => v.sector === 'BORRACHARIA' && v.kind === 'Carro');
+      else if (filterType === 'motos_all') rows = [...patioVehicles, ...deliveredVehicles].filter(v => v.kind === 'Moto');
 
       const container = document.getElementById('adminListContainer');
       if (!rows.length) {
         container.innerHTML = `<p style="font-size:12px;color:var(--text-muted);padding:8px 0;">Nenhum registro nesta categoria ainda.</p>`;
         return;
       }
-
       container.innerHTML = rows.map(r => `
         <div class="admin-item-box">
           <div>
@@ -3252,19 +3148,14 @@
         const server = await btDevice.gatt.connect();
         const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
         btCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
-        const btn = document.getElementById('btBtn');
-        btn.classList.add('connected');
+        document.getElementById('btBtn').classList.add('connected');
         document.getElementById('btLabel').textContent = 'BT OK';
-      } catch (e) {
-        console.log(e);
-      }
+      } catch (e) { console.log(e); }
     }
 
     function buildEscPosRasterFromImage(imgElement, targetWidth = 256) {
       const canvas = document.createElement('canvas');
-      const ratio = imgElement.naturalHeight && imgElement.naturalWidth
-        ? imgElement.naturalHeight / imgElement.naturalWidth
-        : 0.65;
+      const ratio = imgElement.naturalHeight && imgElement.naturalWidth ? imgElement.naturalHeight / imgElement.naturalWidth : 0.65;
       const width = targetWidth - (targetWidth % 8);
       const height = Math.max(24, Math.round(width * ratio));
       canvas.width = width;
@@ -3283,17 +3174,12 @@
         for (let x = 0; x < width; x++) {
           const idx = (y * width + x) * 4;
           const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-          if (lum < 140) {
-            raster[y * bytesPerRow + (x >> 3)] |= (0x80 >> (x & 7));
-          }
+          if (lum < 140) raster[y * bytesPerRow + (x >> 3)] |= (0x80 >> (x & 7));
         }
       }
 
-      const xL = bytesPerRow & 0xff;
-      const xH = (bytesPerRow >> 8) & 0xff;
-      const yL = height & 0xff;
-      const yH = (height >> 8) & 0xff;
-
+      const xL = bytesPerRow & 0xff, xH = (bytesPerRow >> 8) & 0xff;
+      const yL = height & 0xff, yH = (height >> 8) & 0xff;
       const header = new Uint8Array([0x1d, 0x76, 0x30, 0x00, xL, xH, yL, yH]);
       const combined = new Uint8Array(header.length + raster.length);
       combined.set(header, 0);
@@ -3312,23 +3198,11 @@
         const hrEnt = document.getElementById('recDeliveryTime').textContent;
         const pay = document.getElementById('recPayMethod').textContent;
         const total = document.getElementById('recTotal').textContent;
-
-        const extraEntrega = dest === 'ENTREGAR'
-          ? `END: ${end}\nHORA ENT: ${hrEnt}\n`
-          : '';
+        const extraEntrega = dest === 'ENTREGAR' ? `END: ${end}\nHORA ENT: ${hrEnt}\n` : '';
 
         const text =
-          `\x1B\x40` +
-          `\x1B\x61\x01${brand}\n` +
-          `TICKET: ${ticket}\n` +
-          `--------------------------------\n` +
-          `\x1B\x61\x00CLIENTE: ${client}\n` +
-          `TIPO: ${model}\n` +
-          `DESTINO: ${dest}\n` +
-          extraEntrega +
-          `PGTO: ${pay}\n` +
-          `TOTAL: ${total}\n` +
-          `--------------------------------\n`;
+          `\x1B\x40\x1B\x61\x01${brand}\nTICKET: ${ticket}\n--------------------------------\n` +
+          `\x1B\x61\x00CLIENTE: ${client}\nTIPO: ${model}\nDESTINO: ${dest}\n${extraEntrega}PGTO: ${pay}\nTOTAL: ${total}\n--------------------------------\n`;
 
         const encoder = new TextEncoder();
         await btCharacteristic.writeValue(encoder.encode(text));
@@ -3337,15 +3211,12 @@
           const frontImg = document.getElementById('recFrontPhotoImg');
           if (frontImg && frontImg.complete && frontImg.naturalWidth > 0) {
             const imgCmd = buildEscPosRasterFromImage(frontImg, 256);
-            const chunkSize = 180;
-            for (let i = 0; i < imgCmd.length; i += chunkSize) {
-              await btCharacteristic.writeValue(imgCmd.slice(i, i + chunkSize));
+            for (let i = 0; i < imgCmd.length; i += 180) {
+              await btCharacteristic.writeValue(imgCmd.slice(i, i + 180));
             }
           }
           await btCharacteristic.writeValue(encoder.encode(`\n\n\n`));
-        } catch (imgErr) {
-          console.log('Foto BT ignorada/não suportada pelo modelo:', imgErr);
-        }
+        } catch (imgErr) { console.log(imgErr); }
 
         alert(`Ticket ${ticket} enviado para impressora térmica Bluetooth!`);
       } else {
@@ -3359,12 +3230,12 @@
       loadSavedClientProfile();
     }
 
+    runAutoResetFor2027();
     applyBrandAndBg(false);
     renderWashServicesByKind('Carro');
     setupDynamicManifest(document.getElementById('brandName').textContent);
     renderDashboard();
     listenFirebaseUpdates();
   </script>
-
 </body>
 </html>
