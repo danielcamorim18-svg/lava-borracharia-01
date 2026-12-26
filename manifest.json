@@ -1,0 +1,25 @@
+{
+  "name": "Megatron Pit Stop",
+  "short_name": "Megatron Pit",
+  "description": "Sistema Automotivo - Lava Rápido & Borracharia",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121620",
+  "theme_color": "#121620",
+  "icons": [
+    {
+      "src": "./Logo_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./Logo_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
