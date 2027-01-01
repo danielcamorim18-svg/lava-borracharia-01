@@ -354,6 +354,8 @@
         <button class="carousel-side" onclick="stepUnitCarousel(1)"><img id="sideNextUnitImg" src="" alt=""></button>
       </div>
 
+      <div id="unitInfoLine" style="font-size:11px; color:var(--text-muted); margin:0 2px 10px; display:none;"></div>
+
       <div class="qr-unit-bar">
         <img id="unitQrCodeImg" src="" alt="QR Code da Unidade">
         <div>
@@ -750,7 +752,261 @@
       pix: { key: '50131307860', name: 'MEGATRON PIT STOP', phone: '' }
     }];
 
+
+    // Lava-rápidos reais de Itaquaquecetuba (pesquisa 01/01/2027). Coordenada = centro da cidade (distância aproximada).
+    const ITAQUA_UNITS = [
+      {
+            "id": "lava-rapido-pit-stop",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Pit Stop",
+            "address": "R. Assis Chateaubriand, 205, Itaquaquecetuba-SP, 08575-050",
+            "info": "Ter–Sáb 8h–18h; Dom 8h–14h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO PIT STOP",
+                  "phone": "5511948440447"
+            }
+      },
+      {
+            "id": "lava-rapido-ponto-certo",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Ponto Certo",
+            "address": "Av. Ver. João Fernandes da Silva, 1389, Itaquaquecetuba-SP, 08576-000",
+            "info": "Seg–Sáb 8h–18h; Dom 8h–13h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO PONTO CERTO",
+                  "phone": "5511952264437"
+            }
+      },
+      {
+            "id": "lava-rapido-popular",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Popular",
+            "address": "R. Rancho Alegre, 185, Itaquaquecetuba-SP, 08575-734",
+            "info": "Todos os dias 8h–18h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO POPULAR",
+                  "phone": "5511969953234"
+            }
+      },
+      {
+            "id": "lava-rapido-alvarenga",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Alvarenga",
+            "address": "R. Taquarí, 61, Itaquaquecetuba-SP, 08573-690",
+            "info": "Ter–Sáb 9h–17h; Dom 9h–15h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO ALVARENGA",
+                  "phone": "5511940314355"
+            }
+      },
+      {
+            "id": "lava-rapido-brilhante",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Brilhante",
+            "address": "Av. Ver. João Fernandes da Silva, 609, Itaquaquecetuba-SP, 08576-000",
+            "info": "Todos os dias 8h–17h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO BRILHANTE",
+                  "phone": "551146475652"
+            }
+      },
+      {
+            "id": "lava-rapido-sba",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido SBA",
+            "address": "R. Rio de Janeiro, 252, Itaquaquecetuba-SP, 08572-610",
+            "info": "Seg–Sáb 9h–19h; Dom 9h–16h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO SBA",
+                  "phone": "551147531615"
+            }
+      },
+      {
+            "id": "lava-rapido-diamante",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava-rápido Diamante",
+            "address": "Estr. de Santa Isabel, 1380, Itaquaquecetuba-SP, 08576-015",
+            "info": "Seg–Sáb 8h–17h; Dom 8h–18h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1542362567-8919db92c5b2?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA-RÁPIDO DIAMANTE",
+                  "phone": "551146443787"
+            }
+      },
+      {
+            "id": "lava-rapido-esteticar",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Esteticar",
+            "address": "R. Cambará Orli, 867, Itaquaquecetuba-SP, 08574-150",
+            "info": "Seg–Sáb 8h–17h; Dom 8h–13h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO ESTETICAR",
+                  "phone": "5511951737425"
+            }
+      },
+      {
+            "id": "lava-rapido-costacar",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Costacar",
+            "address": "R. Umuarama, 220, Itaquaquecetuba-SP, 08575-640",
+            "info": "Ter–Dom 9h–17h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO COSTACAR",
+                  "phone": "551146404035"
+            }
+      },
+      {
+            "id": "lava-rapido-di-quebrada",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Di Quebrada",
+            "address": "R. Sorocaba, 155A, Itaquaquecetuba-SP, 08577-760",
+            "info": "Sáb–Dom 8h–18h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO DI QUEBRADA",
+                  "phone": "5511946654709"
+            }
+      },
+      {
+            "id": "lava-rapido-estetica-ao-ar-livre",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Estética ao Ar Livre",
+            "address": "Rua Nossa Senhora da Ajuda, 143, Itaquaquecetuba-SP, 08599-030",
+            "info": "Horário não informado • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO ESTÉTICA AO AR LIVRE",
+                  "phone": "5511978102400"
+            }
+      },
+      {
+            "id": "lava-rapido-do-dantao",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido do Dantão",
+            "address": "R. Diamantina, 453, Itaquaquecetuba-SP, 08573-080",
+            "info": "Horário não informado • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO DO DANTÃO",
+                  "phone": "551138524115"
+            }
+      },
+      {
+            "id": "lava-jato-expresso-truck",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Jato Expresso Truck",
+            "address": "Rua Nossa Senhora D'Ajuda, 310, Itaquaquecetuba-SP, 08599-030",
+            "info": "Seg–Sex 8h–17h; Sáb 8h–18h • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA JATO EXPRESSO TRUCK",
+                  "phone": "5511995719113"
+            }
+      },
+      {
+            "id": "parada-obrigatoria-lava-rapido-e-bar",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Parada Obrigatória – Lava Rápido & Bar",
+            "address": "R. Olímpia, 76, Jardim Santa Helena, Itaquaquecetuba-SP",
+            "info": "Horário não informado • Ducha carro pequeno R$25; grande R$40; Completa pequeno R$40; grande R$60; Moto R$25",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "PARADA OBRIGATÓRIA – LAVA RÁPIDO & BAR",
+                  "phone": "5511948138621"
+            }
+      },
+      {
+            "id": "lava-rapido-automotive",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido Automotive",
+            "address": "Estr. do Pinheirinho Novo, 3155, Itaquaquecetuba-SP",
+            "info": "Horário não informado • preço não informado • leva e traz",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO AUTOMOTIVE",
+                  "phone": "5511952055602"
+            }
+      },
+      {
+            "id": "lava-rapido-do-flavinho",
+            "brandOptionValue": "Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega",
+            "name": "Lava Rápido do Flavinho",
+            "address": "Rua 20 de Novembro, 540, Itaquaquecetuba-SP",
+            "info": "Horário não informado • preço não informado",
+            "lat": -23.4865,
+            "lng": -46.3484,
+            "photo": "https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=900&q=80",
+            "pix": {
+                  "key": "",
+                  "name": "LAVA RÁPIDO DO FLAVINHO",
+                  "phone": "97758-3038"
+            }
+      }
+];
+
+    function mergeItaquaUnits() {
+      let added = 0;
+      ITAQUA_UNITS.forEach(u => {
+        if (!unitsCatalog.some(x => x.id === u.id)) { unitsCatalog.push(JSON.parse(JSON.stringify(u))); added++; }
+      });
+      return added;
+    }
+
     let unitsCatalog = JSON.parse(localStorage.getItem('univ_units_v2') || 'null') || DEFAULT_UNIT_SEED;
+    mergeItaquaUnits();
     let activeUnitIdx = 0;
     let uploadedUnitPhoto = '';
 
@@ -828,6 +1084,8 @@
       document.getElementById('sideNextUnitImg').src = next.photo;
       document.getElementById('unitDistanceChip').textContent = `📍 ${calcDistanceLabel(u)}`;
       document.getElementById('unitAddressChip').textContent = u.address;
+      const infoLine = document.getElementById('unitInfoLine');
+      if (infoLine) { infoLine.textContent = u.info ? ('🕒 ' + u.info + (u.pix && u.pix.phone ? ' • 📞 ' + u.pix.phone : '')) : ''; infoLine.style.display = u.info ? 'block' : 'none'; }
       document.getElementById('unitQrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(getUnitShareUrl(u.id))}`;
       if (u.pix && u.pix.key) ownerPix = { ...ownerPix, ...u.pix };
       applyBrandAndBg(false);
@@ -1138,6 +1396,7 @@
       rtdb.ref('vitrine_universal_sistema').on('value', s => {
         const d = s.val(); if (!d) return;
         if (Array.isArray(d.unitsCatalog) && d.unitsCatalog.length) unitsCatalog = d.unitsCatalog;
+        if (mergeItaquaUnits() > 0) syncToFirebase();
         if (Array.isArray(d.patioVehicles)) patioVehicles = d.patioVehicles;
         if (Array.isArray(d.deliveredVehicles)) deliveredVehicles = d.deliveredVehicles;
         if (lojaParam) { const idx = unitsCatalog.findIndex(x => x.id === lojaParam); if (idx >= 0) activeUnitIdx = idx; }
@@ -1151,6 +1410,7 @@
     applyActiveUnit();
     renderWashServicesByKind('Carro');
     renderDashboard();
+    syncToFirebase();
     listenFirebase();
 
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
