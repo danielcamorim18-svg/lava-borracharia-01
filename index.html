@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#121620">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Sistema Automotivo - Lava Rápido & Borracharia</title>
+  <title>Sistema Automotivo Universal - Lava Rápido & Borracharia</title>
   <link id="faviconLink" rel="icon" type="image/png" href="./Logo_192.png">
   <link rel="apple-touch-icon" href="./Logo_192.png">
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json">
@@ -15,17 +15,18 @@
     :root {
       --primary: #00D4FF;
       --primary-glow: rgba(0, 212, 255, 0.35);
+      --accent: #F5B700;
       --tire-color: #FF6B00;
       --tire-glow: rgba(255, 107, 0, 0.35);
       --success: #00E676;
-      --glass-bg: rgba(24, 29, 41, 0.56);
-      --glass-card: rgba(32, 39, 54, 0.54);
+      --glass-bg: rgba(24, 29, 41, 0.62);
+      --glass-card: rgba(32, 39, 54, 0.60);
       --glass-border: rgba(255, 255, 255, 0.18);
       --text-main: #FFFFFF;
       --text-muted: #D2DAE6;
-      --bg-overlay-top: rgba(18, 22, 32, 0.42);
-      --bg-overlay-mid: rgba(18, 22, 32, 0.58);
-      --bg-overlay-bot: rgba(22, 27, 38, 0.72);
+      --bg-overlay-top: rgba(18, 22, 32, 0.46);
+      --bg-overlay-mid: rgba(18, 22, 32, 0.62);
+      --bg-overlay-bot: rgba(22, 27, 38, 0.78);
     }
 
     body.theme-megatron {
@@ -47,7 +48,7 @@
       background-color: #1A1F2C;
       background-image:
         linear-gradient(180deg, var(--bg-overlay-top) 0%, var(--bg-overlay-mid) 55%, var(--bg-overlay-bot) 100%),
-        var(--current-bg-url, url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1080&q=80'));
+        var(--current-bg-url, url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80'));
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -65,1375 +66,272 @@
     }
 
     /* Efeito de poça d'água ao tocar em botões / controles */
-    .water-ripple-host {
-      position: relative;
-      overflow: hidden;
-    }
-
+    .water-ripple-host { position: relative; overflow: hidden; }
     .water-puddle-wave {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
+      position: absolute; border-radius: 50%; pointer-events: none;
       transform: translate(-50%, -50%) scale(0.15);
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(0, 212, 255, 0.48) 38%,
-        rgba(0, 212, 255, 0.14) 68%,
-        transparent 75%
-      );
-      border: 1.5px solid rgba(173, 244, 255, 0.85);
-      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.45);
-      animation: waterPuddleExpand 0.68s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+      background: radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(0,212,255,0.48) 38%, rgba(0,212,255,0.14) 68%, transparent 75%);
+      border: 1.5px solid rgba(173,244,255,0.85);
+      animation: waterPuddleExpand 0.68s cubic-bezier(0.16,0.85,0.3,1) forwards;
       z-index: 25;
     }
-
     .water-puddle-ring {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
+      position: absolute; border-radius: 50%; pointer-events: none;
       transform: translate(-50%, -50%) scale(0.2);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255,255,255,0.65);
       animation: waterRingOut 0.78s ease-out forwards;
       z-index: 24;
     }
-
     @keyframes waterPuddleExpand {
-      0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.12);
-      }
-      55% {
-        opacity: 0.65;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(2.8);
-      }
+      0% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.12); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); }
     }
-
     @keyframes waterRingOut {
-      0% {
-        opacity: 0.85;
-        transform: translate(-50%, -50%) scale(0.2);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(3.5);
-      }
+      0% { opacity: 0.85; transform: translate(-50%,-50%) scale(0.2); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(3.5); }
     }
 
-    /* Overlay do balde de água no meio da tela */
+    /* Balde de água no meio da tela */
     .bucket-splash-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 400;
-      pointer-events: none;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: radial-gradient(circle at center, rgba(0, 212, 255, 0.16), rgba(8, 18, 32, 0.48));
+      position: fixed; inset: 0; z-index: 400; pointer-events: none;
+      display: none; align-items: center; justify-content: center; overflow: hidden;
+      background: radial-gradient(circle at center, rgba(0,212,255,0.16), rgba(8,18,32,0.48));
       backdrop-filter: blur(2px);
     }
-
-    .bucket-splash-overlay.active {
-      display: flex;
-      animation: splashFadeScreen 1.05s ease forwards;
-    }
-
-    @keyframes splashFadeScreen {
-      0% { opacity: 0; }
-      15% { opacity: 1; }
-      75% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    .bucket-rig {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .bucket-splash-overlay.active { display: flex; animation: splashFadeScreen 1.05s ease forwards; }
+    @keyframes splashFadeScreen { 0%{opacity:0} 15%{opacity:1} 75%{opacity:1} 100%{opacity:0} }
+    .bucket-rig { position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
     .water-bucket-emoji {
-      position: absolute;
-      top: 24px;
-      right: 36px;
-      font-size: 76px;
-      filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.55));
-      transform-origin: 35% 75%;
-      animation: bucketDumpAnim 0.98s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
-      z-index: 4;
+      position: absolute; top: 24px; right: 36px; font-size: 76px; z-index: 4;
+      animation: bucketDumpAnim 0.98s cubic-bezier(0.22,0.9,0.3,1) forwards;
     }
-
     @keyframes bucketDumpAnim {
-      0% {
-        transform: translate(75px, -95px) rotate(-18deg) scale(0.8);
-        opacity: 0;
-      }
-      22% {
-        transform: translate(12px, -18px) rotate(-52deg) scale(1.08);
-        opacity: 1;
-      }
-      55% {
-        transform: translate(-8px, -6px) rotate(-118deg) scale(1.12);
-        opacity: 1;
-      }
-      85% {
-        transform: translate(-16px, 4px) rotate(-128deg) scale(1.05);
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate(-24px, 24px) rotate(-135deg) scale(0.95);
-        opacity: 0;
-      }
+      0% { transform: translate(75px,-95px) rotate(-18deg) scale(0.8); opacity: 0; }
+      25% { transform: translate(12px,-18px) rotate(-52deg) scale(1.08); opacity: 1; }
+      60% { transform: translate(-8px,-6px) rotate(-118deg) scale(1.12); opacity: 1; }
+      100% { transform: translate(-24px,24px) rotate(-135deg) scale(0.95); opacity: 0; }
     }
-
     .water-torrent {
-      position: absolute;
-      left: 38px;
-      top: 86px;
-      width: 145px;
-      height: 155px;
-      border-radius: 36% 64% 58% 42% / 22% 38% 62% 78%;
-      background:
-        radial-gradient(circle at 65% 22%, rgba(255, 255, 255, 0.95) 0%, rgba(125, 236, 255, 0.85) 35%, rgba(0, 168, 255, 0.72) 72%, rgba(0, 110, 220, 0.2) 100%);
-      box-shadow: 0 0 36px rgba(0, 212, 255, 0.75);
-      transform-origin: 85% 10%;
-      animation: waterTorrentPour 0.95s ease-out forwards;
-      z-index: 3;
+      position: absolute; left: 38px; top: 86px; width: 145px; height: 155px;
+      border-radius: 36% 64% 58% 42%;
+      background: radial-gradient(circle at 65% 22%, rgba(255,255,255,0.95) 0%, rgba(125,236,255,0.85) 35%, rgba(0,168,255,0.72) 72%, transparent 100%);
+      animation: waterTorrentPour 0.95s ease-out forwards; z-index: 3;
     }
-
     @keyframes waterTorrentPour {
-      0% {
-        opacity: 0;
-        transform: scale(0.15, 0.1) rotate(24deg);
-      }
-      28% {
-        opacity: 0.96;
-        transform: scale(1.05, 1.05) rotate(8deg);
-      }
-      65% {
-        opacity: 0.88;
-        transform: scale(1.38, 1.22) rotate(-6deg);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.85, 1.45) rotate(-14deg);
-      }
+      0% { opacity: 0; transform: scale(0.15,0.1) rotate(24deg); }
+      35% { opacity: 0.96; transform: scale(1.12,1.12) rotate(6deg); }
+      100% { opacity: 0; transform: scale(1.85,1.45) rotate(-14deg); }
     }
-
     .water-flood-pool {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      width: 240px;
-      height: 92px;
-      border-radius: 50%;
-      background:
-        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(0, 212, 255, 0.65) 45%, rgba(0, 119, 255, 0.15) 78%, transparent 100%);
-      border: 2px solid rgba(196, 248, 255, 0.9);
-      transform: translateX(-50%) scale(0.2);
-      animation: floodPoolWave 0.98s cubic-bezier(0.14, 0.86, 0.28, 1) forwards;
-      z-index: 2;
+      position: absolute; bottom: 24px; left: 50%; width: 240px; height: 92px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(0,212,255,0.65) 45%, transparent 100%);
+      transform: translateX(-50%) scale(0.2); animation: floodPoolWave 0.98s ease-out forwards; z-index: 2;
     }
-
     @keyframes floodPoolWave {
       0% { opacity: 0; transform: translateX(-50%) scale(0.2); }
       35% { opacity: 0.95; transform: translateX(-50%) scale(1.05); }
       100% { opacity: 0; transform: translateX(-50%) scale(2.35); }
     }
-
     .water-droplet {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff, #00d4ff);
-      box-shadow: 0 0 10px rgba(0, 212, 255, 0.9);
-      animation: dropletBurst 0.82s ease-out forwards;
-      z-index: 5;
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #00d4ff);
+      animation: dropletBurst 0.82s ease-out forwards; z-index: 5;
     }
-
     @keyframes dropletBurst {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.6);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx, 0px), var(--dy, 90px)) scale(1.25);
-      }
+      0% { opacity: 1; transform: translate(0,0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx,0px), var(--dy,90px)) scale(1.25); }
     }
 
     .demo-toolbar {
-      background: rgba(20, 25, 36, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 10px 12px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      justify-content: flex-end;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      flex-wrap: wrap;
+      background: rgba(20, 25, 36, 0.78); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border); padding: 9px 12px;
+      display: flex; gap: 6px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
     }
+    .demo-toolbar button {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid var(--glass-border);
+      padding: 7px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .demo-toolbar button.gold { background: rgba(245,183,0,0.2); border-color: var(--accent); color: #FFE082; }
+    .demo-toolbar button.bt-status { background: rgba(0,212,255,0.18); border-color: rgba(0,212,255,0.45); color: #67E8FF; }
+    .demo-toolbar button.bt-status.connected { background: rgba(0,230,118,0.22); border-color: #00E676; color: #00E676; }
 
-    .demo-toolbar select, .demo-toolbar button {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid var(--glass-border);
-      padding: 7px 9px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .demo-toolbar select option {
-      background: #1B2130;
-      color: #fff;
-    }
-
-    .demo-toolbar button.bt-status {
-      background: rgba(0, 212, 255, 0.18);
-      border-color: rgba(0, 212, 255, 0.45);
-      color: #67E8FF;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .demo-toolbar button.bt-status.connected {
-      background: rgba(0, 230, 118, 0.22);
-      border-color: #00E676;
-      color: #00E676;
-    }
-
-    .app-container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px 15px 95px;
-    }
+    .app-container { max-width: 480px; margin: 0 auto; padding: 14px 14px 96px; }
 
     .brand-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      padding: 13px 14px;
-      border-radius: 16px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+      background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+      padding: 12px 14px; border-radius: 16px; gap: 8px;
     }
-
-    .logo-box {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
+    .logo-box { display: flex; align-items: center; gap: 11px; }
     .logo-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 46px; height: 46px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), #0051FF);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 18px var(--primary-glow);
-      font-family: 'Exo 2', sans-serif;
-      font-weight: 900;
-      font-style: italic;
-      font-size: 24px;
-      color: #0E131F;
-      flex-shrink: 0;
-      overflow: hidden;
-      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 22px; color: #0E131F; overflow: hidden;
     }
+    .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+    body.theme-megatron .logo-icon { background: linear-gradient(135deg, #FF6B00, #FFB800); }
+    .brand-title h1 { font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
+    .brand-title p { font-size: 11px; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
 
-    .logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Vitrine carrossel (inspirada em 24593.jpg) */
+    .showcase-card {
+      background: linear-gradient(180deg, rgba(22,26,37,0.88), rgba(14,18,27,0.94));
+      border: 1.5px solid rgba(245,183,0,0.55); border-radius: 20px; padding: 12px; margin-bottom: 12px;
     }
-
-    body.theme-megatron .logo-icon {
-      background: linear-gradient(135deg, #FF6B00, #FFB800);
+    .carousel-stage { position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .carousel-side { width: 52px; height: 165px; border-radius: 12px; overflow: hidden; opacity: 0.45; border: 1px solid var(--glass-border); cursor: pointer; flex-shrink: 0; }
+    .carousel-side img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-center { position: relative; flex: 1; height: 200px; border-radius: 16px; overflow: hidden; border: 2px solid var(--accent); }
+    .carousel-center img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+      padding: 16px 10px 8px; display: flex; justify-content: space-between; align-items: center;
     }
-
-    .brand-title h1 {
-      font-family: 'Exo 2', sans-serif;
-      font-weight: 900;
-      font-style: italic;
-      font-size: 20px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    .dist-chip { background: var(--accent); color: #111; font-weight: 900; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; }
+    .carousel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(10,14,22,0.72); color: #fff; font-size: 18px; font-weight: 900; cursor: pointer;
     }
-
-    .brand-title p {
-      font-size: 11px;
-      color: var(--primary);
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      margin-top: 3px;
+    .carousel-arrow.prev { left: 6px; }
+    .carousel-arrow.next { right: 6px; }
+    .qr-unit-bar {
+      display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); border-radius: 12px; padding: 8px;
     }
+    .qr-unit-bar img { width: 76px; height: 76px; border-radius: 8px; background: #fff; padding: 3px; }
 
+    /* Relógio flutuante arrastável */
     .draggable-clock-widget {
-      position: fixed;
-      right: 14px;
-      bottom: 72px;
-      z-index: 95;
-      width: auto;
-      max-width: 175px;
-      padding: 8px 11px;
-      border-radius: 14px;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-      transition: box-shadow 0.15s, border-color 0.2s;
+      position: fixed; right: 14px; bottom: 72px; z-index: 95; max-width: 175px; padding: 8px 11px;
+      border-radius: 14px; cursor: grab; user-select: none; touch-action: none; backdrop-filter: blur(14px);
+      background: linear-gradient(135deg, rgba(20,26,40,0.72), rgba(0,212,255,0.2));
+      border: 1px solid rgba(0,212,255,0.55); color: #fff;
     }
+    .draggable-clock-widget .clock-digits { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; }
+    .draggable-clock-widget .clock-date { font-size: 10px; color: #67E8FF; font-weight: 700; }
 
-    .draggable-clock-widget:active {
-      cursor: grabbing;
-      box-shadow: 0 12px 28px rgba(0, 212, 255, 0.28);
-    }
+    .screen { display: none; animation: fadeIn 0.22s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .draggable-clock-widget .clock-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 1px;
-    }
-
-    .draggable-clock-widget .drag-grip {
-      font-size: 9.5px;
-      opacity: 0.75;
-      letter-spacing: 1px;
-    }
-
-    .draggable-clock-widget .clock-digits {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: 0.4px;
-    }
-
-    .draggable-clock-widget .clock-date {
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 2px;
-      opacity: 0.92;
-    }
-
-    .draggable-clock-widget.style-home {
-      background: linear-gradient(135deg, rgba(20, 26, 40, 0.72), rgba(0, 212, 255, 0.2));
-      border: 1px solid rgba(0, 212, 255, 0.55);
-      color: #FFFFFF;
-    }
-    .draggable-clock-widget.style-home .clock-date { color: #67E8FF; }
-
-    .draggable-clock-widget.style-hub {
-      background: rgba(18, 25, 38, 0.72);
-      border: 1px solid rgba(0, 212, 255, 0.45);
-      border-left: 3px solid #00D4FF;
-      color: #67E8FF;
-    }
-    .draggable-clock-widget.style-hub .clock-date { color: #D2DAE6; }
-
-    .draggable-clock-widget.style-entry {
-      background: rgba(22, 30, 46, 0.72);
-      border: 1px dashed rgba(0, 212, 255, 0.65);
-      color: #FFFFFF;
-    }
-    .draggable-clock-widget.style-entry .clock-date { color: #67E8FF; }
-
-    .draggable-clock-widget.style-exit {
-      background: linear-gradient(135deg, rgba(18, 32, 28, 0.74), rgba(0, 230, 118, 0.2));
-      border: 1px solid rgba(0, 230, 118, 0.55);
-      color: #00E676;
-    }
-    .draggable-clock-widget.style-exit .clock-date { color: #D2DAE6; }
-
-    .draggable-clock-widget.style-tire {
-      background: linear-gradient(135deg, rgba(32, 22, 16, 0.74), rgba(255, 107, 0, 0.24));
-      border: 1px solid rgba(255, 107, 0, 0.6);
-      color: #FFB800;
-    }
-    .draggable-clock-widget.style-tire .clock-date { color: #FFD28A; }
-
-    .draggable-clock-widget.style-admin {
-      background: rgba(16, 20, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: var(--primary);
-    }
-    .draggable-clock-widget.style-admin .clock-date { color: #D2DAE6; }
-
-    .draggable-clock-widget.style-gallery {
-      background: rgba(24, 30, 44, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
-    }
-    .draggable-clock-widget.style-gallery .clock-date { color: #67E8FF; }
-
-    .share-client-banner {
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.22), rgba(0, 212, 255, 0.18));
-      backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(0, 230, 118, 0.55);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .share-client-banner strong {
-      display: block;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 14px;
-      text-transform: uppercase;
-      color: #00E676;
-    }
-
-    .share-client-banner span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .btn-share-link {
-      background: #00E676;
-      color: #0B121C;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .screen {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
     .kpi-card {
-      background: var(--glass-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      padding: 12px 7px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.14s, border-color 0.2s, background 0.2s;
+      background: var(--glass-card); backdrop-filter: blur(12px); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 11px 7px; text-align: center; cursor: pointer;
     }
+    .kpi-card strong { display: block; font-family: 'Exo 2', sans-serif; font-size: 19px; font-weight: 800; }
+    .kpi-card span { font-size: 11px; color: var(--text-muted); }
 
-    .kpi-card:hover {
-      border-color: var(--primary);
-      background: rgba(38, 46, 64, 0.72);
-    }
-
-    .kpi-card:active {
-      transform: scale(0.97);
-    }
-
-    .kpi-card strong {
-      display: block;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .kpi-card span {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .kpi-card small {
-      font-size: 9.5px;
-      color: var(--primary);
-      font-weight: 700;
-      margin-top: 3px;
-      display: inline-block;
-    }
-
-    .main-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 16px;
-    }
-
+    .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .glass-action-btn {
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      padding: 18px 13px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 9px;
-      cursor: pointer;
-      text-align: left;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: transform 0.15s;
-    }
-
-    .glass-action-btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-wash-glass {
-      background: linear-gradient(145deg, rgba(0, 212, 255, 0.24), rgba(22, 29, 44, 0.52));
-      border: 1px solid rgba(0, 212, 255, 0.5);
-      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.14);
-      color: #fff;
-    }
-
-    .btn-tire-glass {
-      background: linear-gradient(145deg, rgba(255, 107, 0, 0.25), rgba(34, 25, 20, 0.52));
-      border: 1px solid rgba(255, 107, 0, 0.5);
-      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.14);
-      color: #fff;
-    }
-
-    .glass-action-btn .badge-icon {
-      font-size: 26px;
-      background: rgba(255, 255, 255, 0.14);
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .glass-action-btn strong {
-      font-family: 'Exo 2', sans-serif;
-      font-size: 16.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .glass-action-btn small {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .stage-filter-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .stage-pill-btn {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-card);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .stage-pill-btn.active {
-      background: rgba(0, 212, 255, 0.22);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .delivery-filter-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .deliv-pill-btn {
-      padding: 7px 6px;
-      border-radius: 9px;
-      border: 1px solid var(--glass-border);
-      background: rgba(15, 20, 30, 0.45);
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .deliv-pill-btn.active {
-      background: rgba(255, 107, 0, 0.24);
-      border-color: #FF6B00;
-      color: #FFD28A;
-    }
-
-    .big-gate-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .big-gate-btn {
-      width: 100%;
-      padding: 22px 18px;
-      border-radius: 20px;
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s, border-color 0.2s;
-      color: #fff;
-    }
-
-    .big-gate-btn:active {
-      transform: scale(0.98);
-    }
-
-    .big-gate-entry {
-      background: linear-gradient(135deg, rgba(0, 212, 255, 0.26), rgba(20, 28, 42, 0.58));
-      border: 1.5px solid rgba(0, 212, 255, 0.6);
-      box-shadow: 0 10px 28px rgba(0, 212, 255, 0.16);
-    }
-
-    .big-gate-exit {
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.24), rgba(20, 34, 28, 0.58));
-      border: 1.5px solid rgba(0, 230, 118, 0.6);
-      box-shadow: 0 10px 28px rgba(0, 230, 118, 0.14);
-    }
-
-    .big-gate-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .big-gate-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .big-gate-btn strong {
-      display: block;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 20px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .big-gate-btn small {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .sub-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .btn-back {
-      background: var(--glass-card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sub-header h2 {
-      font-family: 'Exo 2', sans-serif;
-      font-size: 19px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .form-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-
-    .form-card h3 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      margin-bottom: 11px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .form-card.tire-accent h3 {
-      color: var(--tire-color);
-    }
-
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .input-group {
-      margin-bottom: 10px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .glass-input {
-      width: 100%;
-      background: rgba(15, 20, 30, 0.55);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .glass-input:focus {
-      border-color: var(--primary);
-    }
-
-    .plate-input {
-      font-family: 'Exo 2', sans-serif;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      text-align: center;
-      font-size: 16px;
-    }
-
-    .delivery-box-highlight {
-      background: rgba(0, 212, 255, 0.08);
-      border: 1px solid rgba(0, 212, 255, 0.32);
-      border-radius: 12px;
-      padding: 11px;
-      margin-top: 8px;
-    }
-
-    .hero-single-photo-card {
-      background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(16, 24, 38, 0.72));
-      border: 2px solid #00D4FF;
-      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.22);
-    }
-
-    .single-photo-banner {
-      position: relative;
-      min-height: 138px;
-      background: rgba(10, 15, 26, 0.65);
-      border: 2px dashed #00D4FF;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .single-photo-banner input[type="file"] {
-      display: none;
-    }
-
-    .single-photo-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-    }
-
-    .single-photo-banner.has-photo {
-      border-style: solid;
-      border-color: var(--success);
-    }
-
-    .photo-badge-ok {
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: var(--success);
-      color: #000;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      z-index: 3;
-    }
-
-    .service-checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--glass-border);
-      padding: 12px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .check-item:has(input:checked) {
-      background: rgba(0, 212, 255, 0.18);
-      border-color: var(--primary);
-    }
-
-    .tire-accent .check-item:has(input:checked) {
-      background: rgba(255, 107, 0, 0.2);
-      border-color: var(--tire-color);
-    }
-
-    .check-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .check-left input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .tire-accent .check-left input[type="checkbox"] {
-      accent-color: var(--tire-color);
-    }
-
-    .check-price {
-      font-family: 'Exo 2', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--success);
-    }
-
-    .payment-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pay-option-btn {
-      padding: 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--glass-border);
-      background: rgba(15, 20, 30, 0.45);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .pay-option-btn.selected-pix {
-      background: rgba(0, 212, 255, 0.24);
-      border-color: #00D4FF;
-      color: #67E8FF;
-    }
-
-    .pay-option-btn.selected-cash {
-      background: rgba(0, 230, 118, 0.22);
-      border-color: #00E676;
-      color: #00E676;
-    }
-
-    .checkout-bar {
-      background: rgba(18, 23, 35, 0.78);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-top: 14px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .total-row strong {
-      font-family: 'Exo 2', sans-serif;
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--success);
-    }
-
-    .btn-submit-print {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary), #0077FF);
-      color: #080B10;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 20px var(--primary-glow);
-    }
-
-    .btn-secondary-no-print {
-      width: 100%;
-      margin-top: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      padding: 13px;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-submit-print.tire-btn {
-      background: linear-gradient(135deg, #FF6B00, #FF9E00);
-      box-shadow: 0 6px 20px var(--tire-glow);
-    }
-
-    .section-title {
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .queue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .queue-card {
-      background: var(--glass-card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-left: 4px solid #00D4FF;
-      border-radius: 12px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: transform 0.14s, border-color 0.2s, background 0.2s;
-    }
-
-    .queue-card.tire {
-      border-left-color: #FF6B00;
-    }
-
-    .queue-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .queue-card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .mini-action-btn {
-      padding: 6px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.11);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-action-btn.delivery-alert {
-      background: rgba(255, 107, 0, 0.24);
-      border-color: #FF6B00;
-      color: #FFD28A;
-    }
-
-    .mini-action-btn.finish-btn {
-      background: rgba(0, 230, 118, 0.22);
-      border-color: #00E676;
-      color: #00E676;
-    }
-
-    .plate-badge {
-      background: rgba(15, 20, 30, 0.65);
-      border: 1px solid var(--glass-border);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: 'Exo 2', sans-serif;
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 0.6px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    .admin-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .admin-tab-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-card);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-tab-btn.active {
-      background: rgba(0, 212, 255, 0.24);
-      border-color: var(--primary);
-      color: #67E8FF;
-    }
-
-    .admin-item-box {
-      background: rgba(15, 20, 30, 0.55);
-      border: 1px solid var(--glass-border);
-      border-radius: 11px;
-      padding: 11px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 14, 22, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      z-index: 200;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .glass-modal-card {
-      background: rgba(24, 30, 44, 0.94);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 18px;
-      width: 100%;
-      max-width: 430px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .detail-photos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .detail-photo-box {
-      position: relative;
-      background: rgba(0,0,0,0.35);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .detail-photo-box img {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .detail-photo-box span {
-      display: block;
-      font-size: 10px;
-      padding: 4px;
-      color: var(--text-muted);
-    }
-
-    .btn-del-photo-lock {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      background: rgba(220, 38, 38, 0.88);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .receipt-paper {
-      background: #FFFDF7;
-      color: #111;
-      width: 100%;
-      max-width: 330px;
-      padding: 18px 16px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .receipt-paper h4 {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .receipt-center {
-      text-align: center;
-      font-size: 11px;
-      margin-bottom: 8px;
-    }
-
-    .receipt-divider {
-      border-top: 1px dashed #444;
-      margin: 8px 0;
-    }
-
-    .receipt-line {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .receipt-front-photo-box {
-      border: 1px solid #222;
-      border-radius: 6px;
-      padding: 6px;
-      text-align: center;
-      margin: 8px 0;
-      background: #fff;
-    }
-
-    .receipt-front-photo-box img {
-      width: 100%;
-      max-height: 125px;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .qr-box {
-      background: #fff;
-      border: 1px solid #222;
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    .qr-box img {
-      width: 150px;
-      height: 150px;
-      margin: 6px auto;
-      display: block;
-    }
-
-    .pix-copy-box {
-      background: #F1F5F9;
-      border: 1px dashed #334155;
-      border-radius: 6px;
-      padding: 6px;
-      font-size: 10px;
-      word-break: break-all;
-      margin-top: 6px;
-      text-align: left;
-    }
-
-    .receipt-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .receipt-actions button {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-bt-print {
-      background: #111;
-      color: #fff;
-    }
-
-    .btn-close-modal {
-      background: #E2E8F0;
-      color: #111;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: rgba(20, 25, 36, 0.82);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--glass-border);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
-      z-index: 90;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-    }
+      border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      cursor: pointer; text-align: left; backdrop-filter: blur(14px); color: #fff;
+    }
+    .btn-wash-glass { background: linear-gradient(145deg, rgba(0,212,255,0.24), rgba(22,29,44,0.56)); border: 1px solid rgba(0,212,255,0.5); }
+    .btn-tire-glass { background: linear-gradient(145deg, rgba(255,107,0,0.25), rgba(34,25,20,0.56)); border: 1px solid rgba(255,107,0,0.5); }
+    .glass-action-btn .badge-icon { font-size: 24px; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; }
+    .glass-action-btn strong { font-family: 'Exo 2', sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase; }
+    .glass-action-btn small { font-size: 11px; color: var(--text-muted); }
+
+    .stage-filter-row, .delivery-filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .stage-pill-btn, .deliv-pill-btn { padding: 8px 6px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-card); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .stage-pill-btn.active { background: rgba(0,212,255,0.22); border-color: var(--primary); color: #fff; }
+    .deliv-pill-btn.active { background: rgba(255,107,0,0.24); border-color: #FF6B00; color: #FFD28A; }
+
+    .big-gate-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .big-gate-btn { width: 100%; padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; color: #fff; }
+    .big-gate-entry { background: linear-gradient(135deg, rgba(0,212,255,0.26), rgba(20,28,42,0.62)); border: 1.5px solid rgba(0,212,255,0.6); }
+    .big-gate-exit { background: linear-gradient(135deg, rgba(0,230,118,0.24), rgba(20,34,28,0.62)); border: 1.5px solid rgba(0,230,118,0.6); }
+    .big-gate-left { display: flex; align-items: center; gap: 12px; }
+    .big-gate-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+
+    .sub-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .btn-back { background: var(--glass-card); border: 1px solid var(--glass-border); color: #fff; width: 40px; height: 40px; border-radius: 12px; font-size: 18px; cursor: pointer; }
+    .sub-header h2 { font-family: 'Exo 2', sans-serif; font-size: 19px; font-weight: 800; text-transform: uppercase; }
+
+    .form-card { background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .form-card h3 { font-size: 13px; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+    .form-card.tire-accent h3 { color: var(--tire-color); }
+    .input-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-bottom: 10px; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .glass-input { width: 100%; background: rgba(15,20,30,0.62); border: 1px solid var(--glass-border); border-radius: 10px; padding: 11px 12px; color: #fff; font-size: 14px; outline: none; }
+    .plate-input { font-family: 'Exo 2', sans-serif; font-weight: 800; text-transform: uppercase; text-align: center; font-size: 16px; }
+    .delivery-box-highlight { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.32); border-radius: 12px; padding: 11px; margin-top: 8px; }
+
+    .hero-single-photo-card { background: linear-gradient(135deg, rgba(0,212,255,0.22), rgba(16,24,38,0.72)); border: 2px solid #00D4FF; }
+    .single-photo-banner { position: relative; min-height: 134px; background: rgba(10,15,26,0.65); border: 2px dashed #00D4FF; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; cursor: pointer; overflow: hidden; }
+    .single-photo-banner input[type="file"] { display: none; }
+    .single-photo-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+    .photo-badge-ok { position: absolute; bottom: 6px; right: 6px; background: var(--success); color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; z-index: 3; }
+
+    .service-checklist { display: flex; flex-direction: column; gap: 8px; }
+    .check-item { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border); padding: 11px 12px; border-radius: 12px; cursor: pointer; }
+    .check-left { display: flex; align-items: center; gap: 10px; }
+    .check-price { font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 14px; color: var(--success); }
+
+    .payment-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .pay-option-btn { padding: 11px; border-radius: 12px; border: 1.5px solid var(--glass-border); background: rgba(15,20,30,0.45); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .pay-option-btn.selected-pix { background: rgba(0,212,255,0.24); border-color: #00D4FF; color: #67E8FF; }
+    .pay-option-btn.selected-cash { background: rgba(0,230,118,0.22); border-color: #00E676; color: #00E676; }
+
+    .checkout-bar { background: rgba(18,23,35,0.82); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-top: 12px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .total-row strong { font-family: 'Exo 2', sans-serif; font-size: 24px; font-weight: 900; color: var(--success); }
+    .btn-submit-print { width: 100%; background: linear-gradient(135deg, var(--primary), #0077FF); color: #080B10; border: none; border-radius: 12px; padding: 13px; font-family: 'Exo 2', sans-serif; font-size: 14.5px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
+    .btn-submit-print.tire-btn { background: linear-gradient(135deg, #FF6B00, #FF9E00); }
+    .btn-secondary-no-print { width: 100%; margin-top: 8px; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px; font-family: 'Exo 2', sans-serif; font-size: 13.5px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+
+    .queue-list { display: flex; flex-direction: column; gap: 10px; }
+    .queue-card { background: var(--glass-card); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-left: 4px solid #00D4FF; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .queue-card.tire { border-left-color: #FF6B00; }
+    .queue-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .queue-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-action-btn { padding: 6px 9px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.11); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .mini-action-btn.delivery-alert { background: rgba(255,107,0,0.24); border-color: #FF6B00; color: #FFD28A; }
+    .mini-action-btn.finish-btn { background: rgba(0,230,118,0.22); border-color: #00E676; color: #00E676; }
+    .plate-badge { background: rgba(15,20,30,0.65); border: 1px solid var(--glass-border); padding: 2px 7px; border-radius: 5px; font-family: 'Exo 2', sans-serif; font-weight: 800; font-size: 11px; display: inline-block; margin-bottom: 4px; }
+
+    .admin-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .admin-tab-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-card); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .admin-tab-btn.active { background: rgba(0,212,255,0.24); border-color: var(--primary); color: #67E8FF; }
+    .admin-item-box { background: rgba(15,20,30,0.55); border: 1px solid var(--glass-border); border-radius: 11px; padding: 11px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(10,14,22,0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 15px; z-index: 200; overflow-y: auto; }
+    .modal-overlay.open { display: flex; }
+    .glass-modal-card { background: rgba(24,30,44,0.96); border: 1px solid var(--glass-border); border-radius: 18px; padding: 18px; width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto; }
+    .detail-photos-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+    .detail-photo-box { position: relative; background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden; text-align: center; }
+    .detail-photo-box img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .btn-del-photo-lock { position: absolute; top: 6px; right: 6px; background: rgba(220,38,38,0.9); color: #fff; border: none; border-radius: 6px; padding: 4px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+    .receipt-paper { background: #FFFDF7; color: #111; width: 100%; max-width: 330px; padding: 18px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; max-height: 90vh; overflow-y: auto; }
+    .receipt-paper h4 { text-align: center; font-size: 15px; font-weight: 700; }
+    .receipt-center { text-align: center; font-size: 11px; margin-bottom: 8px; }
+    .receipt-divider { border-top: 1px dashed #444; margin: 8px 0; }
+    .receipt-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .receipt-front-photo-box { border: 1px solid #222; border-radius: 6px; padding: 6px; text-align: center; margin: 8px 0; background: #fff; }
+    .receipt-front-photo-box img { width: 100%; max-height: 125px; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 4px; }
+    .qr-box { background: #fff; border: 1px solid #222; border-radius: 8px; padding: 10px; text-align: center; margin-top: 8px; }
+    .qr-box img { width: 150px; height: 150px; margin: 6px auto; display: block; }
+    .pix-copy-box { background: #F1F5F9; border: 1px dashed #334155; border-radius: 6px; padding: 6px; font-size: 10px; word-break: break-all; margin-top: 6px; text-align: left; }
+    .receipt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .receipt-actions button { padding: 10px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn-bt-print { background: #111; color: #fff; }
+    .btn-close-modal { background: #E2E8F0; color: #111; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: rgba(20,25,36,0.88); backdrop-filter: blur(14px); border-top: 1px solid var(--glass-border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 90; }
+    .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-btn.active { color: var(--primary); }
 
     @media print {
       body * { visibility: hidden; }
       #receiptModal, #receiptModal * { visibility: visible; }
-      #receiptModal {
-        position: absolute;
-        left: 0;
-        top: 0;
-        background: #fff;
-        padding: 0;
-      }
+      #receiptModal { position: absolute; left: 0; top: 0; background: #fff; padding: 0; }
       .receipt-actions { display: none; }
       .receipt-paper { box-shadow: none; max-width: 58mm; width: 58mm; }
     }
@@ -1441,7 +339,6 @@
 </head>
 <body>
 
-  <!-- Animação do balde de água no meio da tela -->
   <div id="waterBucketOverlay" class="bucket-splash-overlay" aria-hidden="true">
     <div class="bucket-rig" id="waterBucketRig">
       <div class="water-flood-pool"></div>
@@ -1462,43 +359,67 @@
       <option value="MegaTroom Pit|Parada Rápida Automotiva|M|https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1080&q=80|mega">MegaTroom Pit</option>
     </select>
 
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="gold" onclick="openRegisterUnitModal()">+ Cadastrar Lava-Rápido</button>
+      <button onclick="requestUserGeo()">📍 Perto</button>
+    </div>
+
     <button class="bt-status" id="btBtn" onclick="connectBluetoothPrinter()">
       🖨️ <span id="btLabel">BT</span>
     </button>
   </div>
 
-  <div id="draggableClockWidget" class="draggable-clock-widget style-home" title="Arraste para cima, baixo ou cantinho">
-    <div class="clock-top-row">
-      <span style="font-size:9px; font-weight:800; opacity:0.85;">🕒 HORA</span>
-      <span class="drag-grip">⋮⋮</span>
+  <div id="draggableClockWidget" class="draggable-clock-widget" title="Arraste para cima, baixo ou cantinho">
+    <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:800; opacity:0.85;">
+      <span>🕒 HORA</span><span>⋮⋮</span>
     </div>
     <div class="clock-digits live-clock-time">--:--:--</div>
     <div class="clock-date live-clock-date">Carregando data...</div>
   </div>
 
   <div class="app-container">
-
     <header class="brand-header">
       <div class="logo-box">
         <div class="logo-icon" id="logoInitial">
-          <img src="./Logo_192.png" alt="Logo Megatron Pit Stop" onerror="this.remove(); this.parentElement.textContent = window.__brandFallbackInitial || 'M';">
+          <img src="./Logo_192.png" alt="Logo" onerror="this.remove(); this.parentElement.textContent = window.__brandFallbackInitial || 'M';">
         </div>
         <div class="brand-title">
           <h1 id="brandName">Megatron Pit Stop</h1>
           <p id="brandSlogan">Lavagem & Pneus</p>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-        <span style="font-size: 10px; color: var(--success); font-weight: 700;" id="dbSyncBadge">● FIREBASE</span>
-      </div>
+      <span style="font-size: 10px; color: var(--success); font-weight: 700;" id="dbSyncBadge">● FIREBASE</span>
     </header>
 
-    <div id="shareClientBanner" class="share-client-banner owner-only" style="display:none;">
-      <div>
-        <strong>✅ Sistema Pronto p/ Clientes</strong>
-        <span>Envie o link sem exibir ajustes nem cadastro de chave PIX</span>
+    <!-- VITRINE EM CARROSSEL (BASE 24593.jpg) -->
+    <div class="showcase-card">
+      <div class="carousel-stage">
+        <button class="carousel-side" onclick="stepUnitCarousel(-1)"><img id="sidePrevUnitImg" src="" alt=""></button>
+        <div class="carousel-center">
+          <button class="carousel-arrow prev" onclick="stepUnitCarousel(-1)">‹</button>
+          <img id="centerUnitFrontImg" src="" alt="Frente do Lava-Rápido">
+          <button class="carousel-arrow next" onclick="stepUnitCarousel(1)">›</button>
+          <div class="carousel-overlay">
+            <span class="dist-chip" id="unitDistanceChip">📍 Perto</span>
+            <span style="font-size:11.5px; font-weight:800; color:#FFD54F;" id="unitAddressChip">Centro • Itaquá</span>
+          </div>
+        </div>
+        <button class="carousel-side" onclick="stepUnitCarousel(1)"><img id="sideNextUnitImg" src="" alt=""></button>
       </div>
-      <button class="btn-share-link" onclick="openShareLinkModal()">🔗 Link Cliente</button>
+
+      <div class="qr-unit-bar">
+        <img id="unitQrCodeImg" src="" alt="QR Code da Unidade">
+        <div>
+          <strong style="font-size:12px; color:var(--accent); display:block;">QR Code da Unidade</strong>
+          <span style="font-size:10.5px; color:var(--text-muted); display:block; margin:2px 0 6px;">
+            Cliente escaneia, pede retirar ou leva-e-traz e paga em PIX.
+          </span>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-action-btn" onclick="copyCurrentUnitQrLink()">📋 Copiar Link</button>
+            <button class="mini-action-btn finish-btn" onclick="shareCurrentUnitWhatsApp()">💬 WhatsApp</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- TELA 1: INÍCIO -->
@@ -1507,7 +428,7 @@
         <button class="glass-action-btn btn-wash-glass" onclick="handleWashMainClick()">
           <div class="badge-icon">🚘</div>
           <strong>Lava Rápido</strong>
-          <small id="washBtnSubtext">Entrada, etapas, entrega e PIX</small>
+          <small id="washBtnSubtext">Entrada, foto placa, leva/traz e PIX</small>
         </button>
 
         <button class="glass-action-btn btn-tire-glass" onclick="openScreen('screenTire')">
@@ -1532,9 +453,6 @@
         <button class="btn-submit-print" style="margin-top:10px; padding:11px; font-size:13px;" onclick="saveClientProfile()">
           💾 Salvar Cadastro & Ver Meu Serviço
         </button>
-        <p id="clientProfileSavedMsg" style="color:var(--success); font-size:11.5px; margin-top:6px; display:none;">
-          Cadastro salvo! Veja seu serviço e opção de pagamento abaixo.
-        </p>
       </div>
 
       <div class="stage-filter-row owner-only">
@@ -1545,13 +463,8 @@
 
       <div class="delivery-filter-row owner-only">
         <button type="button" class="deliv-pill-btn active" id="delivBtnAll" onclick="setDeliveryFilter('TODOS', this)">Todos</button>
-        <button type="button" class="deliv-pill-btn" id="delivBtnEntregar" onclick="setDeliveryFilter('ENTREGAR', this)">🚚 Para Entrega</button>
+        <button type="button" class="deliv-pill-btn" id="delivBtnEntregar" onclick="setDeliveryFilter('ENTREGAR', this)">🔄 Leva e Traz</button>
         <button type="button" class="deliv-pill-btn" id="delivBtnRetirar" onclick="setDeliveryFilter('RETIRAR', this)">🏢 Retirar no Local</button>
-      </div>
-
-      <div class="section-title">
-        <span id="homeListHeading">Fila de Espera • Todos</span>
-        <span style="color: var(--primary);">Toque p/ detalhes</span>
       </div>
 
       <div class="queue-list" id="patioQueueList"></div>
@@ -1561,105 +474,73 @@
     <section id="screenWashHub" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
-        <div>
-          <h2 style="color: #00D4FF;">Lava Rápido</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Escolha entrada rápida, saída ou link do cliente</p>
-        </div>
+        <div><h2 style="color:#00D4FF;">Lava Rápido</h2><p style="font-size:11px;color:var(--text-muted);">Entrada com foto, saída ou link do cliente</p></div>
       </div>
-
       <div class="big-gate-stack">
         <button class="big-gate-btn big-gate-entry" onclick="openScreen('screenWashEntry')">
-          <div class="big-gate-left">
-            <div class="big-gate-icon">📥</div>
-            <div>
-              <strong>Dar Entrada Rápida</strong>
-              <small>Foto da frente com placa + nome, tipo e serviços</small>
-            </div>
-          </div>
-          <span style="font-size: 22px;">›</span>
+          <div class="big-gate-left"><div class="big-gate-icon">📥</div><div><strong>Dar Entrada Rápida</strong><small>Foto da frente com placa + nome, tipo e leva/traz</small></div></div>
+          <span>›</span>
         </button>
-
         <button class="big-gate-btn big-gate-exit" onclick="openScreen('screenWashExit')">
-          <div class="big-gate-left">
-            <div class="big-gate-icon">📤</div>
-            <div>
-              <strong>Concluir / Cobrar (QR PIX)</strong>
-              <small>Finaliza lavagem, gera QR Code e PIX Copia e Cola</small>
-            </div>
-          </div>
-          <span style="font-size: 22px;">›</span>
+          <div class="big-gate-left"><div class="big-gate-icon">📤</div><div><strong>Concluir / Cobrar (QR PIX)</strong><small>Finaliza lavagem, gera QR Code e PIX Copia e Cola</small></div></div>
+          <span>›</span>
         </button>
-
         <button class="big-gate-btn big-gate-entry owner-only" onclick="openShareLinkModal()">
-          <div class="big-gate-left">
-            <div class="big-gate-icon">📲</div>
-            <div>
-              <strong>Compartilhar Link Cliente</strong>
-              <small>Cliente cadastra nome/telefone, vê fotos e paga</small>
-            </div>
-          </div>
-          <span style="font-size: 22px;">›</span>
+          <div class="big-gate-left"><div class="big-gate-icon">📲</div><div><strong>Compartilhar Link Cliente</strong><small>Link exclusivo da unidade para acompanhar e pagar</small></div></div>
+          <span>›</span>
         </button>
       </div>
     </section>
 
-    <!-- TELA 3: ENTRADA LAVA RÁPIDO -->
+    <!-- TELA 3: ENTRADA LAVA RÁPIDO (COM FOTO DA FRENTE/PLACA) -->
     <section id="screenWashEntry" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenWashHub')">←</button>
-        <div>
-          <h2 style="color: #00D4FF;">Entrada Rápida</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Simples e rápido para o lavador</p>
-        </div>
+        <div><h2 style="color:#00D4FF;">Entrada Rápida</h2><p style="font-size:11px;color:var(--text-muted);">Foto da frente com placa + opção de retirar ou leva/traz</p></div>
       </div>
 
       <div class="form-card hero-single-photo-card">
         <h3>📸 1. Foto da Frente do Veículo com a Placa</h3>
         <label class="single-photo-banner" id="slot-front">
           <input type="file" accept="image/*" capture="environment" onchange="previewSingleFrontPhoto(this)">
-          <span style="font-size: 32px; margin-bottom: 6px;">📷</span>
-          <strong style="font-size: 14px; color: #67E8FF;">TOQUE AQUI PARA TIRAR FOTO DA FRENTE (COM PLACA)</strong>
-          <small style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">Apenas 1 foto rápida para registrar</small>
+          <span style="font-size:30px; margin-bottom:5px;">📷</span>
+          <strong style="font-size:13.5px; color:#67E8FF;">TOQUE AQUI PARA TIRAR FOTO DA FRENTE (COM PLACA)</strong>
+          <small style="font-size:11px; color:var(--text-muted);">Obrigatória/recomendada na entrada do pátio</small>
         </label>
       </div>
 
       <div class="form-card">
-        <h3>2. Cliente, Tipo e Retirada / Entrega</h3>
-
+        <h3>2. Cliente, Tipo e Retirada / Leva & Traz</h3>
         <div class="input-group">
-          <label>Nome do Cliente * (puxa telefone/dados se já existir)</label>
+          <label>Nome do Cliente *</label>
           <input type="text" id="washClientName" class="glass-input" placeholder="Ex: Carlos Silva" oninput="lookupExistingClientData()">
           <small id="clientSyncedHint" style="display:none; color:var(--success); font-size:11px; margin-top:4px;"></small>
         </div>
-
         <div class="input-group">
           <label>Tipo de Veículo</label>
           <select id="washVehicleKind" class="glass-input" onchange="onWashKindChange()">
             <option value="Carro">🚗 Carro</option>
             <option value="Moto">🏍️ Moto</option>
-            <option value="OUTRO">✏️ Outro (escrever: bicicleta, triciclo...)</option>
+            <option value="OUTRO">✏️ Outro (escrever)</option>
           </select>
         </div>
-
         <div class="input-group" id="washCustomKindBox" style="display:none;">
-          <label>Escreva qual é o veículo (ex: Bicicleta, Triciclo, Quadriciclo)</label>
+          <label>Qual veículo?</label>
           <input type="text" id="washCustomKindInput" class="glass-input" placeholder="Ex: Bicicleta elétrica / Triciclo">
         </div>
-
-        <div class="input-group" style="margin-bottom: 0;">
-          <label>Retirada no Local ou Para Entregar?</label>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Retirada, Levar ou Leva e Traz?</label>
           <select id="washDeliveryMode" class="glass-input" onchange="toggleDeliveryFields()">
             <option value="RETIRAR">🏢 Cliente vai retirar no local</option>
-            <option value="ENTREGAR">🚚 Para entregar (levar até o cliente)</option>
+            <option value="ENTREGAR">🔄 Leva e Traz (buscar / entregar)</option>
           </select>
-
           <div id="washDeliveryDetails" class="delivery-box-highlight" style="display:none;">
             <div class="input-group">
-              <label>Endereço da Entrega *</label>
-              <input type="text" id="washDeliveryAddress" class="glass-input" placeholder="Rua, número, bairro, referência">
+              <label>Endereço para Buscar / Entregar *</label>
+              <input type="text" id="washDeliveryAddress" class="glass-input" placeholder="Rua, número, bairro">
             </div>
             <div class="input-group" style="margin-bottom:0;">
-              <label>Horário da Entrega *</label>
+              <label>Horário *</label>
               <input type="time" id="washDeliveryTime" class="glass-input">
             </div>
           </div>
@@ -1669,78 +550,44 @@
       <div class="form-card">
         <h3>3. Serviços a Fazer</h3>
         <div class="service-checklist" id="washServicesContainer"></div>
-
-        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--glass-border);">
-          <label style="display:block; font-size:11px; color:#67E8FF; font-weight:700; margin-bottom:6px;">
-            ➕ Adicionar outro tipo de lavagem / serviço
-          </label>
-          <div style="display:grid; grid-template-columns: 1.5fr 0.8fr auto; gap:6px;">
-            <input type="text" id="extraWashServiceName" class="glass-input" placeholder="Ex: Pretinho / Limpeza" style="padding:9px; font-size:12.5px;">
-            <input type="number" step="0.01" id="extraWashServicePrice" class="glass-input" placeholder="R$" style="padding:9px; font-size:12.5px;">
-            <button type="button" onclick="addCustomWashService()" style="background:var(--primary); color:#080B10; border:none; border-radius:10px; padding:0 12px; font-weight:800; font-size:12px; cursor:pointer;">+ Add</button>
-          </div>
+        <div style="margin-top:10px; display:grid; grid-template-columns:1.5fr 0.8fr auto; gap:6px;">
+          <input type="text" id="extraWashServiceName" class="glass-input" placeholder="Outro serviço" style="padding:9px; font-size:12.5px;">
+          <input type="number" step="0.01" id="extraWashServicePrice" class="glass-input" placeholder="R$" style="padding:9px; font-size:12.5px;">
+          <button type="button" onclick="addCustomWashService()" style="background:var(--primary); color:#080B10; border:none; border-radius:10px; padding:0 12px; font-weight:800; font-size:12px; cursor:pointer;">+ Add</button>
         </div>
       </div>
 
       <div class="checkout-bar">
-        <div class="total-row">
-          <span>Total do Serviço</span>
-          <strong id="washTotalDisplay">R$ 60,00</strong>
-        </div>
-
-        <button class="btn-submit-print" onclick="registerWashEntry(true)">
-          🖨️ Imprimir Ticket BT & Dar Entrada
-        </button>
-
-        <button type="button" class="btn-secondary-no-print" onclick="registerWashEntry(false)">
-          ⚡ Dar Entrada Sem Imprimir (Ir p/ Pátio)
-        </button>
+        <div class="total-row"><span>Total do Serviço</span><strong id="washTotalDisplay">R$ 60,00</strong></div>
+        <button class="btn-submit-print" onclick="registerWashEntry(true)">🖨️ Imprimir Ticket BT & Dar Entrada</button>
+        <button type="button" class="btn-secondary-no-print" onclick="registerWashEntry(false)">⚡ Dar Entrada Sem Imprimir</button>
       </div>
     </section>
 
-    <!-- TELA 4: SAÍDA / CONCLUIR & QR PIX -->
+    <!-- TELA 4: SAÍDA / CONCLUIR & PIX -->
     <section id="screenWashExit" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenWashHub')">←</button>
-        <div>
-          <h2 style="color: #00E676;">Concluir Serviço & PIX</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Gera QR Code e PIX Copia e Cola do dono</p>
-        </div>
+        <div><h2 style="color:#00E676;">Concluir Serviço & PIX</h2></div>
       </div>
-
       <div class="form-card">
         <h3>1. Selecionar Veículo</h3>
-        <div class="input-group" style="margin-bottom:0;">
-          <label>Veículo na Fila ou Lavando</label>
-          <select id="exitVehicleSelect" class="glass-input" onchange="syncExitValueFromVehicle()"></select>
-        </div>
+        <select id="exitVehicleSelect" class="glass-input" onchange="syncExitValueFromVehicle()"></select>
       </div>
-
       <div class="form-card">
         <h3>2. Forma de Pagamento</h3>
         <div class="payment-toggle">
-          <button type="button" class="pay-option-btn selected-pix" id="btnPayPix" onclick="selectPayMethod('PIX')">
-            💠 PIX (QR + Copia e Cola)
-          </button>
-          <button type="button" class="pay-option-btn" id="btnPayCash" onclick="selectPayMethod('DINHEIRO')">
-            💵 Dinheiro
-          </button>
+          <button type="button" class="pay-option-btn selected-pix" id="btnPayPix" onclick="selectPayMethod('PIX')">💠 PIX</button>
+          <button type="button" class="pay-option-btn" id="btnPayCash" onclick="selectPayMethod('DINHEIRO')">💵 Dinheiro</button>
         </div>
-
-        <div class="input-group" style="margin-bottom: 0;">
+        <div class="input-group" style="margin-bottom:0;">
           <label>Valor Final (R$)</label>
           <input type="number" step="0.01" id="exitAmountInput" class="glass-input" value="60.00" oninput="updateExitTotalLabel()">
         </div>
       </div>
-
       <div class="checkout-bar">
-        <div class="total-row">
-          <span>Pagamento em <b id="exitMethodLabel">PIX</b></span>
-          <strong id="exitTotalDisplay">R$ 60,00</strong>
-        </div>
-        <button class="btn-submit-print" onclick="finalizeExitOrder()">
-          ✅ Concluir Serviço & Gerar QR PIX
-        </button>
+        <div class="total-row"><span>Pagamento em <b id="exitMethodLabel">PIX</b></span><strong id="exitTotalDisplay">R$ 60,00</strong></div>
+        <button class="btn-submit-print" onclick="finalizeExitOrder()">✅ Concluir Serviço & Gerar QR PIX</button>
       </div>
     </section>
 
@@ -1748,184 +595,74 @@
     <section id="screenTire" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
-        <div>
-          <h2 style="color: #FF6B00;">Borracharia</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Conserto de carro e moto + PIX ou Dinheiro</p>
-        </div>
+        <div><h2 style="color:#FF6B00;">Borracharia</h2></div>
       </div>
-
       <div class="form-card tire-accent">
         <h3>1. Dados do Veículo</h3>
         <div class="input-row">
-          <div class="input-group">
-            <label>Placa *</label>
-            <input type="text" id="tirePlate" class="glass-input plate-input" placeholder="XYZ9K88" maxlength="7">
-          </div>
-          <div class="input-group">
-            <label>Modelo / Aro *</label>
-            <input type="text" id="tireModel" class="glass-input" placeholder="Ex: Titan 160 / Aro 16">
-          </div>
+          <div class="input-group"><label>Placa *</label><input type="text" id="tirePlate" class="glass-input plate-input" placeholder="XYZ9K88" maxlength="7"></div>
+          <div class="input-group"><label>Modelo / Aro *</label><input type="text" id="tireModel" class="glass-input" placeholder="Titan 160 / Aro 16"></div>
         </div>
-        <div class="input-row" style="grid-template-columns: 1.2fr 1fr; margin-bottom:0;">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Nome do Cliente</label>
-            <input type="text" id="tireClientName" class="glass-input" placeholder="Ex: João">
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Tipo</label>
-            <select id="tireVehicleKind" class="glass-input">
-              <option value="Moto">Moto</option>
-              <option value="Carro">Carro</option>
-            </select>
-          </div>
+        <div class="input-row" style="grid-template-columns:1.2fr 1fr; margin-bottom:0;">
+          <div class="input-group" style="margin-bottom:0;"><label>Cliente</label><input type="text" id="tireClientName" class="glass-input" placeholder="Ex: João"></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Tipo</label><select id="tireVehicleKind" class="glass-input"><option value="Moto">Moto</option><option value="Carro">Carro</option></select></div>
         </div>
       </div>
-
       <div class="form-card tire-accent">
         <h3>2. Serviços de Borracharia</h3>
         <div class="service-checklist" id="tireServices">
-          <label class="check-item">
-            <div class="check-left">
-              <input type="checkbox" value="25" data-name="Conserto de Furo" onchange="calcTireTotal()" checked>
-              <span>Conserto de Furo</span>
-            </div>
-            <span class="check-price">R$ 25</span>
-          </label>
-
-          <label class="check-item">
-            <div class="check-left">
-              <input type="checkbox" value="45" data-name="Vulcanização" onchange="calcTireTotal()">
-              <span>Vulcanização</span>
-            </div>
-            <span class="check-price">R$ 45</span>
-          </label>
-
-          <label class="check-item">
-            <div class="check-left">
-              <input type="checkbox" value="30" data-name="Troca de Pneu" onchange="calcTireTotal()">
-              <span>Troca de Pneu</span>
-            </div>
-            <span class="check-price">R$ 30</span>
-          </label>
-
-          <label class="check-item">
-            <div class="check-left">
-              <input type="checkbox" value="15" data-name="Troca de Bico" onchange="calcTireTotal()">
-              <span>Troca de Bico</span>
-            </div>
-            <span class="check-price">R$ 15</span>
-          </label>
-
-          <label class="check-item">
-            <div class="check-left">
-              <input type="checkbox" value="40" data-name="Balanceamento" onchange="calcTireTotal()">
-              <span>Balanceamento</span>
-            </div>
-            <span class="check-price">R$ 40</span>
-          </label>
+          <label class="check-item"><div class="check-left"><input type="checkbox" value="25" data-name="Conserto de Furo" onchange="calcTireTotal()" checked><span>Conserto de Furo</span></div><span class="check-price">R$ 25</span></label>
+          <label class="check-item"><div class="check-left"><input type="checkbox" value="45" data-name="Vulcanização" onchange="calcTireTotal()"><span>Vulcanização</span></div><span class="check-price">R$ 45</span></label>
+          <label class="check-item"><div class="check-left"><input type="checkbox" value="30" data-name="Troca de Pneu" onchange="calcTireTotal()"><span>Troca de Pneu</span></div><span class="check-price">R$ 30</span></label>
+          <label class="check-item"><div class="check-left"><input type="checkbox" value="15" data-name="Troca de Bico" onchange="calcTireTotal()"><span>Troca de Bico</span></div><span class="check-price">R$ 15</span></label>
+          <label class="check-item"><div class="check-left"><input type="checkbox" value="40" data-name="Balanceamento" onchange="calcTireTotal()"><span>Balanceamento</span></div><span class="check-price">R$ 40</span></label>
         </div>
       </div>
-
       <div class="form-card tire-accent">
         <h3>3. Pagamento</h3>
-        <div class="payment-toggle" style="margin-bottom: 0;">
-          <button type="button" class="pay-option-btn selected-pix" id="btnTirePayPix" onclick="selectTirePayMethod('PIX')">
-            💠 PIX (QR Code)
-          </button>
-          <button type="button" class="pay-option-btn" id="btnTirePayCash" onclick="selectTirePayMethod('DINHEIRO')">
-            💵 Dinheiro
-          </button>
+        <div class="payment-toggle" style="margin-bottom:0;">
+          <button type="button" class="pay-option-btn selected-pix" id="btnTirePayPix" onclick="selectTirePayMethod('PIX')">💠 PIX</button>
+          <button type="button" class="pay-option-btn" id="btnTirePayCash" onclick="selectTirePayMethod('DINHEIRO')">💵 Dinheiro</button>
         </div>
       </div>
-
       <div class="checkout-bar">
-        <div class="total-row">
-          <span>Total (<b id="tirePayLabel">PIX</b>)</span>
-          <strong id="tireTotalDisplay">R$ 25,00</strong>
-        </div>
-        <button class="btn-submit-print tire-btn" onclick="registerTireOrder()">
-          🖨️ Finalizar & Imprimir Cupom BT
-        </button>
+        <div class="total-row"><span>Total (<b id="tirePayLabel">PIX</b>)</span><strong id="tireTotalDisplay">R$ 25,00</strong></div>
+        <button class="btn-submit-print tire-btn" onclick="registerTireOrder()">🖨️ Finalizar & Imprimir Cupom BT</button>
       </div>
     </section>
 
-    <!-- TELA 6: ADMINISTRAÇÃO (SENHA 7847) -->
+    <!-- TELA 6: ADMIN (7847) -->
     <section id="screenAdmin" class="screen owner-only">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
-        <div>
-          <h2 style="color: var(--primary);">Administração</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Relatórios gerais, histórico e dados PIX do dono</p>
-        </div>
+        <div><h2 style="color:var(--primary);">Administração</h2></div>
       </div>
-
       <div id="adminLockBox" class="form-card">
-        <h3>🔐 Acesso Restrito do Administrador</h3>
-        <div class="input-group">
-          <label>Digite a senha de acesso</label>
-          <input type="password" id="adminPassInput" class="glass-input" placeholder="••••" maxlength="6" inputmode="numeric">
-        </div>
-        <button class="btn-submit-print" onclick="checkAdminPassword()">Entrar na Administração</button>
-        <p id="adminPassError" style="color: #FF5252; font-size: 12px; margin-top: 8px; display: none;">Senha incorreta. Tente novamente.</p>
+        <h3>🔐 Acesso Restrito (Senha: 7847)</h3>
+        <div class="input-group"><input type="password" id="adminPassInput" class="glass-input" placeholder="7847" inputmode="numeric"></div>
+        <button class="btn-submit-print" onclick="checkAdminPassword()">Entrar</button>
+        <p id="adminPassError" style="color:#FF5252; font-size:12px; margin-top:8px; display:none;">Senha incorreta.</p>
       </div>
-
-      <div id="adminPanelBox" style="display: none;">
-        <!-- Resumo de veículos e caixa movido para a área do administrador -->
+      <div id="adminPanelBox" style="display:none;">
         <div class="kpi-grid">
-          <div class="kpi-card" onclick="openKpiModal('patio')">
-            <strong id="kpiPatioCount">00</strong>
-            <span>No Pátio</span>
-            <small>Toque p/ ver</small>
-          </div>
-          <div class="kpi-card" onclick="openKpiModal('entregues')">
-            <strong id="kpiDeliveredCount">00</strong>
-            <span>Entregues</span>
-            <small>Toque p/ ver</small>
-          </div>
-          <div class="kpi-card" onclick="openKpiModal('caixa')">
-            <strong style="color: var(--success);" id="kpiCashTotal">R$ 0</strong>
-            <span>Caixa Hoje</span>
-            <small>Toque p/ ver</small>
-          </div>
+          <div class="kpi-card" onclick="openKpiModal('patio')"><strong id="kpiPatioCount">00</strong><span>No Pátio</span></div>
+          <div class="kpi-card" onclick="openKpiModal('entregues')"><strong id="kpiDeliveredCount">00</strong><span>Entregues</span></div>
+          <div class="kpi-card" onclick="openKpiModal('caixa')"><strong style="color:var(--success);" id="kpiCashTotal">R$ 0</strong><span>Caixa Hoje</span></div>
         </div>
-
-        <div class="form-card" id="ownerPixRegistrationCard">
-          <h3>💠 Cadastro do Dono (Nome, Chave PIX e Telefone)</h3>
-          <div class="input-group">
-            <label>Nome do Dono / Recebedor</label>
-            <input type="text" id="ownerPixNameInput" class="glass-input" placeholder="Ex: Dono Auto Center">
-          </div>
-          <div class="input-group">
-            <label>Chave PIX (CPF/CNPJ, Celular, E-mail ou Aleatória)</label>
-            <input type="text" id="ownerPixKeyInput" class="glass-input" placeholder="Ex: 50131307860">
-          </div>
-          <div class="input-group">
-            <label>Telefone / WhatsApp do Dono</label>
-            <input type="tel" id="ownerPhoneInput" class="glass-input" placeholder="(11) 99999-8888">
-          </div>
-          <button class="btn-submit-print" onclick="saveOwnerPix()">💾 Salvar e Fechar Cadastro</button>
-        </div>
-
-        <div class="form-card" id="ownerPixLockedSummary" style="display:none;">
-          <h3>✅ Dados PIX do Dono Salvos</h3>
-          <p style="font-size:12.5px; color:var(--text-muted);">
-            Nome: <strong style="color:#fff;" id="lockedOwnerName">-</strong><br>
-            Chave PIX: <strong style="color:#67E8FF;" id="lockedOwnerKey">-</strong><br>
-            Telefone: <strong style="color:#00E676;" id="lockedOwnerPhone">-</strong>
-          </p>
-          <button type="button" class="mini-action-btn" style="margin-top:10px;" onclick="unlockOwnerPixEdit()">✏️ Editar Cadastro PIX</button>
-          <p id="pixSavedMsg" style="color: var(--success); font-size: 12px; margin-top: 8px; display: none;">
-            ✅ Salvo e fechado automaticamente após o cadastro!
-          </p>
-        </div>
-
         <div class="form-card">
-          <h3>📊 Controle Geral de Carros e Motos</h3>
+          <h3>💠 Cadastro PIX do Dono da Unidade</h3>
+          <div class="input-group"><label>Nome</label><input type="text" id="ownerPixNameInput" class="glass-input"></div>
+          <div class="input-group"><label>Chave PIX</label><input type="text" id="ownerPixKeyInput" class="glass-input"></div>
+          <div class="input-group"><label>WhatsApp</label><input type="tel" id="ownerPhoneInput" class="glass-input"></div>
+          <button class="btn-submit-print" onclick="saveOwnerPix()">💾 Salvar PIX da Unidade</button>
+        </div>
+        <div class="form-card">
+          <h3>📊 Controle Geral</h3>
           <div class="admin-tabs">
             <button type="button" class="admin-tab-btn active" onclick="renderAdminList('washed_cars', this)">Carros Lavados</button>
             <button type="button" class="admin-tab-btn" onclick="renderAdminList('washing_cars', this)">Ainda Lavando</button>
-            <button type="button" class="admin-tab-btn" onclick="renderAdminList('fixed_cars', this)">Carros Consertados</button>
-            <button type="button" class="admin-tab-btn" onclick="renderAdminList('motos_all', this)">Motos Lavadas/Consertadas</button>
+            <button type="button" class="admin-tab-btn" onclick="renderAdminList('fixed_cars', this)">Consertados</button>
+            <button type="button" class="admin-tab-btn" onclick="renderAdminList('motos_all', this)">Motos</button>
           </div>
           <div id="adminListContainer"></div>
         </div>
@@ -1936,52 +673,49 @@
     <section id="screenClientGallery" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenHome')">←</button>
-        <div>
-          <h2 style="color: #00D4FF;">Meu Veículo & Pagamento</h2>
-          <p style="font-size: 11px; color: var(--text-muted);">Acompanhe as etapas e pague por Dinheiro ou PIX</p>
-        </div>
+        <div><h2 style="color:#00D4FF;">Meu Veículo & Pagamento</h2></div>
       </div>
-
       <div class="form-card">
-        <h3>👤 Seu Cadastro</h3>
-        <div class="input-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Seu Nome</label>
-            <input type="text" id="galleryClientName" class="glass-input" placeholder="Seu nome">
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Seu Telefone</label>
-            <input type="tel" id="galleryClientPhone" class="glass-input" placeholder="Seu telefone">
-          </div>
+        <div class="input-row" style="grid-template-columns:1fr 1fr;">
+          <input type="text" id="galleryClientName" class="glass-input" placeholder="Seu nome">
+          <input type="tel" id="galleryClientPhone" class="glass-input" placeholder="Seu telefone">
         </div>
-        <button class="btn-submit-print" style="margin-top:10px; padding:11px; font-size:13px;" onclick="syncClientGalleryFromInputs()">
-          🔄 Salvar e Buscar Meu Serviço
-        </button>
+        <button class="btn-submit-print" onclick="syncClientGalleryFromInputs()">🔄 Buscar Meu Serviço</button>
       </div>
-
       <div id="clientSyncedVehiclesList"></div>
     </section>
-
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="navHome" onclick="openScreen('screenHome')">
-      <span>🏠</span>
-      <span>Pátio</span>
-    </button>
-    <button class="nav-btn" id="navWash" onclick="handleWashMainClick()">
-      <span>🚘</span>
-      <span>Lava Rápido</span>
-    </button>
-    <button class="nav-btn" id="navTire" onclick="openScreen('screenTire')">
-      <span>🛞</span>
-      <span>Borracharia</span>
-    </button>
-    <button class="nav-btn owner-only" id="navAdmin" onclick="openScreen('screenAdmin')">
-      <span>🛡️</span>
-      <span>Admin</span>
-    </button>
+    <button class="nav-btn active" id="navHome" onclick="openScreen('screenHome')"><span>🏠</span><span>Pátio</span></button>
+    <button class="nav-btn" id="navWash" onclick="handleWashMainClick()"><span>🚘</span><span>Lava Rápido</span></button>
+    <button class="nav-btn" id="navTire" onclick="openScreen('screenTire')"><span>🛞</span><span>Borracharia</span></button>
+    <button class="nav-btn owner-only" id="navAdmin" onclick="openScreen('screenAdmin')"><span>🛡️</span><span>Admin</span></button>
   </nav>
+
+  <!-- Modal Cadastrar Novo Lava-Rápido (com 8 fundos) -->
+  <div class="modal-overlay" id="registerUnitModal">
+    <div class="glass-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-family:'Exo 2',sans-serif; color:var(--accent);">+ Cadastrar Lava-Rápido</h3>
+        <button onclick="closeRegisterUnitModal()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div class="input-group"><label>Nome do Lava-Rápido *</label><input id="newUnitName" class="glass-input" placeholder="Ex: Lava Jato Estrela"></div>
+      <div class="input-group"><label>Endereço / Bairro *</label><input id="newUnitAddress" class="glass-input" placeholder="Rua das Flores, 120"></div>
+      <div class="input-group"><label>Chave PIX</label><input id="newUnitPix" class="glass-input" placeholder="CPF/CNPJ/Email/Tel"></div>
+      <div class="input-group"><label>WhatsApp</label><input id="newUnitPhone" class="glass-input" placeholder="5511999999999"></div>
+      <div class="input-group">
+        <label>Escolha 1 dos 8 Fundos Automotivos</label>
+        <select id="newUnitBgSelect" class="glass-input"></select>
+      </div>
+      <div class="input-group">
+        <label>Foto da Frente (Upload ou URL)</label>
+        <input id="newUnitPhotoUrl" class="glass-input" placeholder="https://...">
+        <input type="file" accept="image/*" style="margin-top:6px; font-size:12px;" onchange="handleNewUnitPhotoFile(this)">
+      </div>
+      <button class="btn-submit-print" onclick="saveNewUnitToShowcase()">💾 Salvar & Gerar QR Code</button>
+    </div>
+  </div>
 
   <div class="modal-overlay" id="detailModal">
     <div class="glass-modal-card">
@@ -1996,16 +730,13 @@
   <div class="modal-overlay" id="shareLinkModal">
     <div class="glass-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="font-family:'Exo 2',sans-serif; font-size:18px; color:#00E676;">🔗 Link Exclusivo do Cliente</h3>
+        <h3 style="font-family:'Exo 2',sans-serif; font-size:18px; color:#00E676;">🔗 Link Exclusivo da Unidade</h3>
         <button onclick="closeShareLinkModal()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-        Envie este link para o cliente cadastrar nome/telefone, acompanhar o serviço e pagar em Dinheiro ou PIX:
-      </p>
       <input type="text" id="clientShareUrlBox" class="glass-input" readonly style="font-size:12px; margin-bottom:12px;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button class="btn-submit-print" style="padding:12px; font-size:13px;" onclick="copyClientLink()">📋 Copiar Link</button>
-        <button class="btn-submit-print" style="padding:12px; font-size:13px; background:linear-gradient(135deg,#00E676,#00B248);" onclick="sendClientLinkWhatsApp()">💬 WhatsApp</button>
+        <button class="btn-submit-print" onclick="copyClientLink()">📋 Copiar Link</button>
+        <button class="btn-submit-print" style="background:linear-gradient(135deg,#00E676,#00B248);" onclick="sendClientLinkWhatsApp()">💬 WhatsApp</button>
       </div>
     </div>
   </div>
@@ -2013,50 +744,35 @@
   <div class="modal-overlay" id="receiptModal">
     <div class="receipt-paper">
       <h4 id="recBrand">MEGATRON PIT STOP</h4>
-      <div class="receipt-center" id="recSub">TICKET: <strong id="recTicketNumber">#0000</strong></div>
+      <div class="receipt-center">TICKET: <strong id="recTicketNumber">#0000</strong></div>
       <div class="receipt-divider"></div>
-      <div class="receipt-line"><span>DATA/HORA:</span><span id="recDate">--/--/----</span></div>
+      <div class="receipt-line"><span>DATA:</span><span id="recDate">--</span></div>
       <div class="receipt-line"><span>SETOR:</span><strong id="recSector">LAVA RÁPIDO</strong></div>
       <div class="receipt-line"><span>CLIENTE:</span><strong id="recClient">Cliente</strong></div>
       <div class="receipt-line"><span>TIPO:</span><span id="recModel">Carro</span></div>
       <div class="receipt-line"><span>DESTINO:</span><strong id="recDeliveryMode">RETIRAR</strong></div>
-      <div id="recDeliveryInfoBox" style="display:none; margin:4px 0; font-size:11px;">
+      <div id="recDeliveryInfoBox" style="display:none; font-size:11px;">
         <div><strong>END.:</strong> <span id="recDeliveryAddress"></span></div>
-        <div><strong>HORA ENT.:</strong> <span id="recDeliveryTime"></span></div>
+        <div><strong>HORA:</strong> <span id="recDeliveryTime"></span></div>
       </div>
       <div class="receipt-line"><span>PAGAMENTO:</span><strong id="recPayMethod">PIX</strong></div>
-
-      <div id="recFrontPhotoBox" class="receipt-front-photo-box">
+      <div class="receipt-front-photo-box">
         <img id="recFrontPhotoImg" src="" alt="Frente com Placa">
         <div style="font-size:10px; font-weight:700;">FRENTE / PLACA • <span id="recFrontPhotoPlate">CLIENTE</span></div>
       </div>
-
       <div class="receipt-divider"></div>
       <div id="recItems"></div>
       <div class="receipt-divider"></div>
-      <div class="receipt-line" style="font-size: 14px;">
-        <strong>TOTAL:</strong>
-        <strong id="recTotal">R$ 0,00</strong>
-      </div>
-
+      <div class="receipt-line" style="font-size:14px;"><strong>TOTAL:</strong><strong id="recTotal">R$ 0,00</strong></div>
       <div id="recPixSection" class="qr-box" style="display:none;">
-        <div style="font-size:11px; font-weight:700;">COBRANÇA VIA PIX (QR CODE)</div>
-        <div style="font-size:10px; margin-top:2px;">Recebedor: <span id="recPixOwnerName">DONO</span></div>
-        <div style="font-size:10px; margin-top:2px;">Chave: <span id="recPixKeyText">50131307860</span></div>
-        <div style="margin-top:6px; text-align:left; font-size:10px;">
-          <label style="font-weight:700; display:block; margin-bottom:2px;">Valor do PIX (R$):</label>
-          <input type="number" step="0.01" id="pixQrValueInput" oninput="refreshPixQrCode()" style="width:100%; padding:5px; border:1px solid #333; border-radius:4px; font-family:'JetBrains Mono',monospace; font-weight:700;">
-        </div>
+        <div style="font-size:11px; font-weight:700;">COBRANÇA PIX (QR CODE)</div>
+        <div style="font-size:10px;">Recebedor: <span id="recPixOwnerName">DONO</span></div>
+        <div style="font-size:10px;">Chave: <span id="recPixKeyText">50131307860</span></div>
+        <input type="number" step="0.01" id="pixQrValueInput" oninput="refreshPixQrCode()" style="width:100%; padding:5px; margin-top:6px;">
         <img id="pixQrImage" src="" alt="QR Code PIX">
-        <div class="pix-copy-box">
-          <strong>PIX COPIA E COLA:</strong>
-          <div id="pixCopyPasteText" style="margin-top:2px;"></div>
-        </div>
-        <button type="button" onclick="copyPixCopyPaste()" style="margin-top:6px; width:100%; padding:6px; background:#0F172A; color:#fff; border:none; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer;">
-          📋 Copiar PIX Copia e Cola
-        </button>
+        <div class="pix-copy-box"><strong>PIX COPIA E COLA:</strong><div id="pixCopyPasteText"></div></div>
+        <button type="button" onclick="copyPixCopyPaste()" style="margin-top:6px; width:100%; padding:6px; background:#0F172A; color:#fff; border:none; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer;">📋 Copiar PIX Copia e Cola</button>
       </div>
-
       <div class="receipt-actions">
         <button class="btn-bt-print" onclick="sendToBluetoothPrinter()">🖨️ Imprimir BT</button>
         <button class="btn-close-modal" onclick="closeReceiptModal()">Concluir</button>
@@ -2066,7 +782,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSy93ZDWjFiJfIKbc2QuRMdwJuDznOLYzoI",
@@ -2080,930 +795,273 @@
     };
 
     let rtdb = null;
-    try {
-      const app = firebase.initializeApp(firebaseConfig);
-      rtdb = firebase.database();
-      document.getElementById('dbSyncBadge').textContent = '● FIREBASE';
-    } catch (e) {
-      console.log('Aviso Firebase:', e);
-    }
+    try { firebase.initializeApp(firebaseConfig); rtdb = firebase.database(); } catch (_) {}
 
-    const RESET_YEAR_TARGET = 2027;
-    const RESET_STORAGE_KEY = 'auto_reset_done_2027';
+    const DEFAULT_UNIT_SEED = [{
+      id: 'megatron-pit-stop',
+      brandOptionValue: 'Megatron Pit Stop|Lavagem & Pneus|M|https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1080&q=80|mega',
+      name: 'Megatron Pit Stop',
+      address: 'Centro • Itaquaquecetuba, SP',
+      lat: -23.4865, lng: -46.3484,
+      photo: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80',
+      pix: { key: '50131307860', name: 'MEGATRON PIT STOP', phone: '' }
+    }];
+
+    let unitsCatalog = JSON.parse(localStorage.getItem('univ_units_v1') || 'null') || DEFAULT_UNIT_SEED;
+    let activeUnitIdx = 0;
+    let uploadedUnitPhoto = '';
 
     let currentFrontPhotoUrl = './Logo_512.png';
     let currentWashPhotos = { front: '' };
-
-    let ownerPix = {
-      key: '50131307860',
-      name: 'DONO LAVA RAPIDO',
-      phone: '',
-      configured: true,
-      locked: false
-    };
-
+    let ownerPix = { key: '50131307860', name: 'MEGATRON PIT STOP', phone: '', configured: true };
     let clientDirectory = [];
     let patioVehicles = [];
     let deliveredVehicles = [];
     let extraWashServices = [];
-
     let exitPaymentMethod = 'PIX';
     let tirePaymentMethod = 'PIX';
     let currentStageFilter = 'FILA';
     let currentDeliveryFilter = 'TODOS';
-    let btDevice = null;
-    let btCharacteristic = null;
-    let bucketAnimTimer = null;
+    let btDevice = null, btCharacteristic = null, bucketAnimTimer = null;
+    let userCoords = null;
 
-    /* Efeito de poça d'água em qualquer clique/toque */
+    const urlParams = new URLSearchParams(window.location.search);
+    const isClientMode = urlParams.get('modo') === 'cliente';
+    const lojaParam = urlParams.get('loja');
+    if (isClientMode) document.body.classList.add('client-mode');
+
+    function populateBgSelect() {
+      const sel = document.getElementById('brandSelector');
+      const target = document.getElementById('newUnitBgSelect');
+      target.innerHTML = Array.from(sel.options).map(o => `<option value="${o.value}">${o.textContent}</option>`).join('');
+    }
+
+    function openRegisterUnitModal() { document.getElementById('registerUnitModal').classList.add('open'); }
+    function closeRegisterUnitModal() { document.getElementById('registerUnitModal').classList.remove('open'); }
+    function handleNewUnitPhotoFile(inp) {
+      if (!inp.files || !inp.files[0]) return;
+      const r = new FileReader();
+      r.onload = e => { uploadedUnitPhoto = e.target.result; };
+      r.readAsDataURL(inp.files[0]);
+    }
+
+    function saveNewUnitToShowcase() {
+      const name = document.getElementById('newUnitName').value.trim();
+      const address = document.getElementById('newUnitAddress').value.trim();
+      if (!name || !address) return alert('Preencha nome e endereço.');
+      const bgVal = document.getElementById('newUnitBgSelect').value;
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + String(Date.now()).slice(-4);
+      const unit = {
+        id,
+        brandOptionValue: bgVal,
+        name,
+        address,
+        lat: userCoords ? userCoords.lat : -23.4865,
+        lng: userCoords ? userCoords.lng : -46.3484,
+        photo: uploadedUnitPhoto || document.getElementById('newUnitPhotoUrl').value.trim() || './Logo_512.png',
+        pix: { key: sanitizePixKey(document.getElementById('newUnitPix').value || '50131307860'), name: name.toUpperCase(), phone: document.getElementById('newUnitPhone').value.trim() }
+      };
+      unitsCatalog.unshift(unit);
+      activeUnitIdx = 0;
+      uploadedUnitPhoto = '';
+      localStorage.setItem('univ_units_v1', JSON.stringify(unitsCatalog));
+      syncToFirebase();
+      applyActiveUnit();
+      closeRegisterUnitModal();
+      alert(`Lava-rápido "${name}" cadastrado! QR Code próprio gerado.`);
+    }
+
+    function getUnitShareUrl(id) {
+      const u = new URL(window.location.href);
+      u.searchParams.set('loja', id);
+      if (isClientMode) u.searchParams.set('modo', 'cliente');
+      return u.toString();
+    }
+
+    function calcDistanceLabel(u) {
+      if (!userCoords || !u.lat || !u.lng) return 'Perto';
+      const R = 6371;
+      const dLat = (u.lat - userCoords.lat) * Math.PI / 180;
+      const dLng = (u.lng - userCoords.lng) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(userCoords.lat*Math.PI/180)*Math.cos(u.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+      return `${(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1)} km`;
+    }
+
+    function applyActiveUnit() {
+      const u = unitsCatalog[activeUnitIdx] || unitsCatalog[0];
+      const prev = unitsCatalog[(activeUnitIdx - 1 + unitsCatalog.length) % unitsCatalog.length];
+      const next = unitsCatalog[(activeUnitIdx + 1) % unitsCatalog.length];
+
+      document.getElementById('brandSelector').value = u.brandOptionValue;
+      document.getElementById('brandName').textContent = u.name;
+      document.getElementById('centerUnitFrontImg').src = u.photo;
+      document.getElementById('sidePrevUnitImg').src = prev.photo;
+      document.getElementById('sideNextUnitImg').src = next.photo;
+      document.getElementById('unitDistanceChip').textContent = `📍 ${calcDistanceLabel(u)}`;
+      document.getElementById('unitAddressChip').textContent = u.address;
+      document.getElementById('unitQrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(getUnitShareUrl(u.id))}`;
+      if (u.pix && u.pix.key) ownerPix = { ...ownerPix, ...u.pix };
+      applyBrandAndBg(false);
+      document.getElementById('brandName').textContent = u.name;
+    }
+
+    function stepUnitCarousel(dir) {
+      activeUnitIdx = (activeUnitIdx + dir + unitsCatalog.length) % unitsCatalog.length;
+      applyActiveUnit();
+    }
+
+    function requestUserGeo() {
+      if (!navigator.geolocation) return alert('GPS indisponível.');
+      navigator.geolocation.getCurrentPosition(p => {
+        userCoords = { lat: p.coords.latitude, lng: p.coords.longitude };
+        applyActiveUnit();
+      }, () => alert('Permita o GPS para calcular a distância.'));
+    }
+
+    function copyCurrentUnitQrLink() {
+      navigator.clipboard.writeText(getUnitShareUrl(unitsCatalog[activeUnitIdx].id));
+      alert('Link do QR Code da unidade copiado!');
+    }
+
+    function shareCurrentUnitWhatsApp() {
+      const u = unitsCatalog[activeUnitIdx];
+      const msg = `Veja o *${u.name}* (${u.address}) — retirar ou leva-e-traz:\n${getUnitShareUrl(u.id)}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     function attachWaterRippleEffects() {
-      const selector = 'button, .kpi-card, .glass-action-btn, .big-gate-btn, .check-item, .queue-card-top, .admin-item-box, .single-photo-banner';
-      document.addEventListener('pointerdown', (e) => {
-        const host = e.target.closest(selector);
+      const sel = 'button, .kpi-card, .glass-action-btn, .big-gate-btn, .check-item, .queue-card-top, .admin-item-box, .single-photo-banner';
+      document.addEventListener('pointerdown', e => {
+        const host = e.target.closest(sel);
         if (!host) return;
-        if (!host.classList.contains('water-ripple-host')) {
-          host.classList.add('water-ripple-host');
-        }
-        const rect = host.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const baseSize = Math.max(44, Math.min(rect.width, rect.height) * 0.65);
-
+        host.classList.add('water-ripple-host');
+        const r = host.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const size = Math.max(44, Math.min(r.width, r.height) * 0.65);
         const wave = document.createElement('span');
         wave.className = 'water-puddle-wave';
-        wave.style.left = `${x}px`;
-        wave.style.top = `${y}px`;
-        wave.style.width = `${baseSize}px`;
-        wave.style.height = `${baseSize}px`;
-
+        wave.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;`;
         const ring = document.createElement('span');
         ring.className = 'water-puddle-ring';
-        ring.style.left = `${x}px`;
-        ring.style.top = `${y}px`;
-        ring.style.width = `${baseSize * 0.8}px`;
-        ring.style.height = `${baseSize * 0.8}px`;
-
-        host.appendChild(ring);
-        host.appendChild(wave);
-
-        setTimeout(() => {
-          wave.remove();
-          ring.remove();
-        }, 820);
+        ring.style.cssText = `left:${x}px;top:${y}px;width:${size*0.8}px;height:${size*0.8}px;`;
+        host.append(ring, wave);
+        setTimeout(() => { wave.remove(); ring.remove(); }, 820);
       }, { passive: true });
     }
 
-    /* Animação do balde de água caindo no meio da tela */
-    function triggerWaterBucketSplash(callback) {
+    function triggerWaterBucketSplash(cb) {
       const overlay = document.getElementById('waterBucketOverlay');
       const rig = document.getElementById('waterBucketRig');
-      if (!overlay || !rig) {
-        if (callback) callback();
-        return;
-      }
-
       rig.querySelectorAll('.water-droplet').forEach(d => d.remove());
-
-      const dropCount = 18;
-      for (let i = 0; i < dropCount; i++) {
+      for (let i = 0; i < 18; i++) {
         const drop = document.createElement('span');
         drop.className = 'water-droplet';
-        const angle = (Math.PI * 2 * i) / dropCount + (Math.random() * 0.4 - 0.2);
-        const dist = 65 + Math.random() * 115;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.abs(Math.sin(angle)) * dist + 35;
-        const size = 7 + Math.random() * 11;
-        drop.style.left = `${110 + (Math.random() * 60 - 30)}px`;
-        drop.style.top = `${120 + (Math.random() * 40 - 20)}px`;
-        drop.style.width = `${size}px`;
-        drop.style.height = `${size}px`;
-        drop.style.setProperty('--dx', `${dx.toFixed(0)}px`);
-        drop.style.setProperty('--dy', `${dy.toFixed(0)}px`);
-        drop.style.animationDelay = `${(Math.random() * 0.22).toFixed(2)}s`;
+        const ang = (Math.PI * 2 * i) / 18;
+        drop.style.left = '120px'; drop.style.top = '120px';
+        drop.style.setProperty('--dx', `${(Math.cos(ang)*110).toFixed(0)}px`);
+        drop.style.setProperty('--dy', `${(Math.abs(Math.sin(ang))*120+35).toFixed(0)}px`);
         rig.appendChild(drop);
       }
-
-      overlay.classList.remove('active');
-      void overlay.offsetWidth;
-      overlay.classList.add('active');
-
+      overlay.classList.remove('active'); void overlay.offsetWidth; overlay.classList.add('active');
       clearTimeout(bucketAnimTimer);
-      bucketAnimTimer = setTimeout(() => {
-        overlay.classList.remove('active');
-        rig.querySelectorAll('.water-droplet').forEach(d => d.remove());
-        if (callback) callback();
-      }, 620);
-    }
-
-    function clearAllClientRecordsAndPhotos(syncRemote = true) {
-      patioVehicles = [];
-      deliveredVehicles = [];
-      clientDirectory = [];
-      extraWashServices = [];
-      currentWashPhotos = { front: '' };
-      currentFrontPhotoUrl = './Logo_512.png';
-
-      localStorage.removeItem('cliente_lava_nome');
-      localStorage.removeItem('cliente_lava_tel');
-
-      const slot = document.getElementById('slot-front');
-      if (slot) {
-        const oldImg = slot.querySelector('img');
-        if (oldImg) oldImg.remove();
-        const oldBadge = slot.querySelector('.photo-badge-ok');
-        if (oldBadge) oldBadge.remove();
-        slot.classList.remove('has-photo');
-      }
-
-      if (syncRemote && rtdb) {
-        rtdb.ref('sistema_automotivo').set({
-          patio: [],
-          entregues: [],
-          clientes: [],
-          pix: ownerPix,
-          brandSelectorValue: document.getElementById('brandSelector').value,
-          resetYear: RESET_YEAR_TARGET,
-          resetAt: new Date().toISOString()
-        }).catch(() => {});
-      }
-    }
-
-    function runAutoResetFor2027() {
-      const nowYear = new Date().getFullYear();
-      if (nowYear >= RESET_YEAR_TARGET && localStorage.getItem(RESET_STORAGE_KEY) !== '1') {
-        localStorage.setItem(RESET_STORAGE_KEY, '1');
-        clearAllClientRecordsAndPhotos(true);
-      }
+      bucketAnimTimer = setTimeout(() => { overlay.classList.remove('active'); if (cb) cb(); }, 620);
     }
 
     function updateAllClocks() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-
-      document.querySelectorAll('.live-clock-time').forEach(el => { el.textContent = timeStr; });
-      document.querySelectorAll('.live-clock-date').forEach(el => { el.textContent = dateStr; });
-
-      if (now.getFullYear() >= RESET_YEAR_TARGET && localStorage.getItem(RESET_STORAGE_KEY) !== '1') {
-        runAutoResetFor2027();
-        renderDashboard();
-      }
+      document.querySelectorAll('.live-clock-time').forEach(el => el.textContent = now.toLocaleTimeString('pt-BR'));
+      document.querySelectorAll('.live-clock-date').forEach(el => el.textContent = now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }));
     }
-    setInterval(updateAllClocks, 1000);
-    updateAllClocks();
-
-    (function initDraggableClock() {
-      const widget = document.getElementById('draggableClockWidget');
-      if (!widget) return;
-
-      const savedPos = JSON.parse(localStorage.getItem('clock_widget_pos') || 'null');
-      if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
-        widget.style.left = savedPos.left + 'px';
-        widget.style.top = savedPos.top + 'px';
-        widget.style.right = 'auto';
-        widget.style.bottom = 'auto';
-      }
-
-      let isDragging = false;
-      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-      function onStart(clientX, clientY) {
-        const rect = widget.getBoundingClientRect();
-        isDragging = true;
-        startX = clientX;
-        startY = clientY;
-        origLeft = rect.left;
-        origTop = rect.top;
-        widget.style.left = origLeft + 'px';
-        widget.style.top = origTop + 'px';
-        widget.style.right = 'auto';
-        widget.style.bottom = 'auto';
-      }
-
-      function onMove(clientX, clientY) {
-        if (!isDragging) return;
-        const dx = clientX - startX;
-        const dy = clientY - startY;
-        const maxX = Math.max(8, window.innerWidth - widget.offsetWidth - 8);
-        const maxY = Math.max(56, window.innerHeight - widget.offsetHeight - 66);
-        const nextLeft = Math.min(maxX, Math.max(8, origLeft + dx));
-        const nextTop = Math.min(maxY, Math.max(56, origTop + dy));
-        widget.style.left = nextLeft + 'px';
-        widget.style.top = nextTop + 'px';
-      }
-
-      function onEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        const rect = widget.getBoundingClientRect();
-        localStorage.setItem('clock_widget_pos', JSON.stringify({
-          left: Math.round(rect.left),
-          top: Math.round(rect.top)
-        }));
-      }
-
-      widget.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-
-      window.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches.length === 1) {
-          e.preventDefault();
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchend', onEnd);
-      widget.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX, e.clientY); });
-      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onEnd);
-    })();
-
-    function updateClockStyleByScreen(screenId) {
-      const widget = document.getElementById('draggableClockWidget');
-      if (!widget) return;
-      widget.classList.remove('style-home', 'style-hub', 'style-entry', 'style-exit', 'style-tire', 'style-admin', 'style-gallery');
-      const map = {
-        screenHome: 'style-home',
-        screenWashHub: 'style-hub',
-        screenWashEntry: 'style-entry',
-        screenWashExit: 'style-exit',
-        screenTire: 'style-tire',
-        screenAdmin: 'style-admin',
-        screenClientGallery: 'style-gallery'
-      };
-      widget.classList.add(map[screenId] || 'style-home');
-    }
-
-    function toggleDeliveryFields() {
-      const mode = document.getElementById('washDeliveryMode').value;
-      document.getElementById('washDeliveryDetails').style.display = mode === 'ENTREGAR' ? 'block' : 'none';
-    }
-
-    function onWashKindChange() {
-      const kind = document.getElementById('washVehicleKind').value;
-      document.getElementById('washCustomKindBox').style.display = kind === 'OUTRO' ? 'block' : 'none';
-      renderWashServicesByKind(kind === 'Moto' ? 'Moto' : 'Carro');
-    }
-
-    function getEffectiveWashKind() {
-      const sel = document.getElementById('washVehicleKind').value;
-      if (sel === 'OUTRO') {
-        return document.getElementById('washCustomKindInput').value.trim() || 'Outro Veículo';
-      }
-      return sel;
-    }
-
-    function renderWashServicesByKind(baseKind) {
-      const container = document.getElementById('washServicesContainer');
-      const items = baseKind === 'Moto'
-        ? [
-            { name: 'Ducha Simples (Moto)', price: 20, checked: true },
-            { name: 'Lavagem Completa (Moto)', price: 30, checked: false },
-            { name: 'Cera Brilho (Moto)', price: 40, checked: false }
-          ]
-        : [
-            { name: 'Ducha Simples (por fora e pretinho)', price: 30, checked: false },
-            { name: 'Lavagem Completa (Carro)', price: 60, checked: true },
-            { name: 'Cera Brilho (+Carro)', price: 40, checked: false },
-            { name: 'Lavagem de Motor (+Carro)', price: 50, checked: false },
-            { name: 'Higienização Interna (Carro)', price: 130, checked: false }
-          ];
-
-      const allItems = [...items, ...extraWashServices];
-
-      container.innerHTML = allItems.map((it) => `
-        <label class="check-item">
-          <div class="check-left">
-            <input type="checkbox" value="${it.price}" data-name="${it.name}" onchange="calcWashTotal()" ${it.checked ? 'checked' : ''}>
-            <span>${it.name}</span>
-          </div>
-          <span class="check-price">R$ ${Number(it.price).toFixed(0)}</span>
-        </label>
-      `).join('');
-
-      calcWashTotal();
-    }
-
-    function addCustomWashService() {
-      const name = document.getElementById('extraWashServiceName').value.trim();
-      const price = parseFloat(document.getElementById('extraWashServicePrice').value);
-      if (!name || isNaN(price) || price < 0) {
-        alert('Digite o nome e o valor do serviço para adicionar.');
-        return;
-      }
-      extraWashServices.push({ name, price, checked: true });
-      document.getElementById('extraWashServiceName').value = '';
-      document.getElementById('extraWashServicePrice').value = '';
-      const kind = document.getElementById('washVehicleKind').value;
-      renderWashServicesByKind(kind === 'Moto' ? 'Moto' : 'Carro');
-    }
-
-    function generateFourDigitTicket() {
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const isClientMode = urlParams.get('modo') === 'cliente';
-    if (isClientMode) {
-      document.body.classList.add('client-mode');
-    }
-
-    function setupDynamicManifest(appName) {
-      const manifestEl = document.getElementById('pwaManifestLink');
-      if (!manifestEl) return;
-      if (window.location.protocol === 'file:') {
-        const manifest = {
-          name: appName,
-          short_name: appName.slice(0, 14),
-          start_url: './index.html',
-          display: 'standalone',
-          background_color: '#121620',
-          theme_color: '#121620',
-          icons: [
-            { src: './Logo_192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: './Logo_512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-        manifestEl.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
-      } else {
-        manifestEl.href = './manifest.json';
-      }
-    }
-
-    function syncBrandLogo(initial) {
-      window.__brandFallbackInitial = initial || 'M';
-      const logoBox = document.getElementById('logoInitial');
-      if (!logoBox) return;
-      let img = logoBox.querySelector('img');
-      if (!img) {
-        img = document.createElement('img');
-        img.alt = 'Logo';
-        img.onerror = function() {
-          this.remove();
-          logoBox.textContent = window.__brandFallbackInitial;
-        };
-        logoBox.textContent = '';
-        logoBox.appendChild(img);
-      }
-      img.src = './Logo_192.png';
-      const fav = document.getElementById('faviconLink');
-      if (fav) fav.href = './Logo_192.png';
-    }
-
-    function lookupExistingClientData() {
-      const typed = document.getElementById('washClientName').value.trim().toLowerCase();
-      const hint = document.getElementById('clientSyncedHint');
-      if (!typed) { hint.style.display = 'none'; return; }
-      const fromDir = clientDirectory.find(c => c.name.toLowerCase() === typed || c.name.toLowerCase().includes(typed));
-      const fromOrders = [...patioVehicles, ...deliveredVehicles].find(v => (v.clientName || '').toLowerCase() === typed);
-      const foundPhone = (fromDir && fromDir.phone) || (fromOrders && fromOrders.clientPhone) || '';
-      if (foundPhone) {
-        hint.style.display = 'block';
-        hint.textContent = `✅ Cliente encontrado! Telefone sincronizado: ${foundPhone}`;
-      } else {
-        hint.style.display = 'none';
-      }
-    }
-
-    function updateShareBannerVisibility() {
-      const banner = document.getElementById('shareClientBanner');
-      if (!isClientMode && ownerPix && ownerPix.configured && ownerPix.key) {
-        banner.style.display = 'flex';
-      } else {
-        banner.style.display = 'none';
-      }
-    }
-
-    function syncOwnerPixCardState() {
-      const regCard = document.getElementById('ownerPixRegistrationCard');
-      const lockSummary = document.getElementById('ownerPixLockedSummary');
-      if (!regCard || !lockSummary) return;
-
-      if (ownerPix.locked && ownerPix.key) {
-        regCard.style.display = 'none';
-        lockSummary.style.display = 'block';
-        document.getElementById('lockedOwnerName').textContent = ownerPix.name || '-';
-        document.getElementById('lockedOwnerKey').textContent = ownerPix.key || '-';
-        document.getElementById('lockedOwnerPhone').textContent = ownerPix.phone || '-';
-      } else {
-        regCard.style.display = 'block';
-        lockSummary.style.display = 'none';
-      }
-    }
-
-    function unlockOwnerPixEdit() {
-      ownerPix.locked = false;
-      document.getElementById('ownerPixNameInput').value = ownerPix.name || '';
-      document.getElementById('ownerPixKeyInput').value = ownerPix.key || '';
-      document.getElementById('ownerPhoneInput').value = ownerPix.phone || '';
-      syncOwnerPixCardState();
-    }
-
-    function syncToFirebase() {
-      if (!rtdb) return;
-      rtdb.ref('sistema_automotivo').set({
-        patio: patioVehicles,
-        entregues: deliveredVehicles,
-        pix: ownerPix,
-        clientes: clientDirectory,
-        brandSelectorValue: document.getElementById('brandSelector').value
-      }).catch(() => {});
-    }
-
-    function listenFirebaseUpdates() {
-      if (!rtdb) return;
-      rtdb.ref('sistema_automotivo').on('value', (snap) => {
-        const data = snap.val();
-        if (!data) return;
-
-        if (new Date().getFullYear() >= RESET_YEAR_TARGET && data.resetYear !== RESET_YEAR_TARGET) {
-          clearAllClientRecordsAndPhotos(true);
-          renderDashboard();
-          return;
-        }
-
-        if (Array.isArray(data.patio)) patioVehicles = data.patio;
-        if (Array.isArray(data.entregues)) deliveredVehicles = data.entregues;
-        if (Array.isArray(data.clientes)) clientDirectory = data.clientes;
-        if (data.pix && data.pix.key) {
-          ownerPix = data.pix;
-          updateShareBannerVisibility();
-          syncOwnerPixCardState();
-        }
-        if (data.brandSelectorValue) {
-          const sel = document.getElementById('brandSelector');
-          if (sel.value !== data.brandSelectorValue) {
-            sel.value = data.brandSelectorValue;
-            applyBrandAndBg(false);
-          }
-        }
-        renderDashboard();
-        if (document.getElementById('screenClientGallery').classList.contains('active')) {
-          renderClientSyncedVehicles();
-        }
-      });
-    }
-
-    function formatBRL(val) {
-      return `R$ ${Number(val || 0).toFixed(2).replace('.', ',')}`;
-    }
-
-    function formatDeliveryBadge(v) {
-      if (v.deliveryMode === 'ENTREGAR') {
-        const hora = v.deliveryTime ? ` às ${v.deliveryTime}` : '';
-        const end = v.deliveryAddress ? ` • ${v.deliveryAddress}` : '';
-        return `🚚 Para Entrega${hora}${end}`;
-      }
-      return '🏢 Retirar no Local';
-    }
+    setInterval(updateAllClocks, 1000); updateAllClocks();
 
     function applyBrandAndBg(shouldSync = true) {
-      const val = document.getElementById('brandSelector').value;
-      const [name, slogan, initial, bgUrl, themeMode] = val.split('|');
-
-      document.getElementById('brandName').textContent = name;
+      const [name, slogan, initial, bgUrl, themeMode] = document.getElementById('brandSelector').value.split('|');
       document.getElementById('brandSlogan').textContent = slogan;
-      syncBrandLogo(initial);
-      document.title = `${name} - ${slogan}`;
+      window.__brandFallbackInitial = initial || 'M';
       document.documentElement.style.setProperty('--current-bg-url', `url('${bgUrl}')`);
-      setupDynamicManifest(name);
-
-      if (themeMode === 'mega' || name.toLowerCase().includes('megatron')) {
-        document.body.classList.add('theme-megatron');
-      } else {
-        document.body.classList.remove('theme-megatron');
-      }
-
+      document.body.classList.toggle('theme-megatron', themeMode === 'mega' || name.toLowerCase().includes('megatron'));
       if (shouldSync) syncToFirebase();
     }
 
     function handleWashMainClick() {
-      triggerWaterBucketSplash(() => {
-        if (isClientMode) openScreen('screenClientGallery');
-        else openScreen('screenWashHub');
-      });
+      triggerWaterBucketSplash(() => openScreen(isClientMode ? 'screenClientGallery' : 'screenWashHub'));
     }
 
-    function openScreen(screenId) {
+    function openScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(screenId).classList.add('active');
-      updateClockStyleByScreen(screenId);
-
+      document.getElementById(id).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (screenId === 'screenHome') document.getElementById('navHome').classList.add('active');
-      if (screenId.startsWith('screenWash') || screenId === 'screenClientGallery') document.getElementById('navWash').classList.add('active');
-      if (screenId === 'screenTire') document.getElementById('navTire').classList.add('active');
-      if (screenId === 'screenAdmin') document.getElementById('navAdmin').classList.add('active');
-
-      if (screenId === 'screenTire') document.body.classList.add('bg-tire');
-      else document.body.classList.remove('bg-tire');
-
-      if (screenId === 'screenWashEntry') onWashKindChange();
-      if (screenId === 'screenWashExit') populateExitSelect();
-      if (screenId === 'screenClientGallery') {
-        loadSavedClientProfile();
-        renderClientSyncedVehicles();
-      }
-
+      if (id === 'screenHome') document.getElementById('navHome').classList.add('active');
+      if (id.startsWith('screenWash') || id === 'screenClientGallery') document.getElementById('navWash').classList.add('active');
+      if (id === 'screenTire') document.getElementById('navTire').classList.add('active');
+      if (id === 'screenAdmin') document.getElementById('navAdmin').classList.add('active');
+      document.body.classList.toggle('bg-tire', id === 'screenTire');
+      if (id === 'screenWashEntry') onWashKindChange();
+      if (id === 'screenWashExit') populateExitSelect();
+      if (id === 'screenClientGallery') renderClientSyncedVehicles();
       renderDashboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function saveClientProfile() {
-      const name = document.getElementById('clientProfileName').value.trim();
-      const phone = document.getElementById('clientProfilePhone').value.trim();
-      localStorage.setItem('cliente_lava_nome', name);
-      localStorage.setItem('cliente_lava_tel', phone);
-
-      if (name) {
-        const idx = clientDirectory.findIndex(c => c.name.toLowerCase() === name.toLowerCase());
-        if (idx >= 0) clientDirectory[idx].phone = phone || clientDirectory[idx].phone;
-        else clientDirectory.push({ name, phone });
-
-        patioVehicles.forEach(v => {
-          if ((v.clientName || '').toLowerCase() === name.toLowerCase() && phone) v.clientPhone = phone;
-        });
-        syncToFirebase();
-      }
-
-      document.getElementById('clientProfileSavedMsg').style.display = 'block';
-      renderDashboard();
-      renderClientSyncedVehicles();
+    function toggleDeliveryFields() {
+      document.getElementById('washDeliveryDetails').style.display = document.getElementById('washDeliveryMode').value === 'ENTREGAR' ? 'block' : 'none';
     }
-
-    function loadSavedClientProfile() {
-      const savedName = localStorage.getItem('cliente_lava_nome') || '';
-      const savedPhone = localStorage.getItem('cliente_lava_tel') || '';
-      if (document.getElementById('clientProfileName')) document.getElementById('clientProfileName').value = savedName;
-      if (document.getElementById('clientProfilePhone')) document.getElementById('clientProfilePhone').value = savedPhone;
-      if (document.getElementById('galleryClientName')) document.getElementById('galleryClientName').value = savedName;
-      if (document.getElementById('galleryClientPhone')) document.getElementById('galleryClientPhone').value = savedPhone;
+    function onWashKindChange() {
+      const k = document.getElementById('washVehicleKind').value;
+      document.getElementById('washCustomKindBox').style.display = k === 'OUTRO' ? 'block' : 'none';
+      renderWashServicesByKind(k === 'Moto' ? 'Moto' : 'Carro');
     }
-
-    function syncClientGalleryFromInputs() {
-      const name = document.getElementById('galleryClientName').value.trim();
-      const phone = document.getElementById('galleryClientPhone').value.trim();
-      localStorage.setItem('cliente_lava_nome', name);
-      localStorage.setItem('cliente_lava_tel', phone);
-      if (name) {
-        const idx = clientDirectory.findIndex(c => c.name.toLowerCase() === name.toLowerCase());
-        if (idx >= 0) clientDirectory[idx].phone = phone || clientDirectory[idx].phone;
-        else clientDirectory.push({ name, phone });
-        syncToFirebase();
-      }
-      renderClientSyncedVehicles();
+    function getEffectiveWashKind() {
+      const k = document.getElementById('washVehicleKind').value;
+      return k === 'OUTRO' ? (document.getElementById('washCustomKindInput').value.trim() || 'Outro Veículo') : k;
     }
-
-    function clientPayOrder(vehicleId, method) {
-      const all = [...patioVehicles, ...deliveredVehicles];
-      const v = all.find(item => item.id === vehicleId);
-      if (!v) return;
-      v.payment = method;
-      v.paid = true;
-      syncToFirebase();
-      renderDashboard();
-      renderClientSyncedVehicles();
-
-      if (method === 'PIX') {
-        openReceiptModal({
-          ticket: v.ticket,
-          sector: v.sector,
-          clientName: v.clientName,
-          model: v.kind,
-          deliveryMode: v.deliveryMode || 'RETIRAR',
-          deliveryAddress: v.deliveryAddress || '',
-          deliveryTime: v.deliveryTime || '',
-          payMethod: 'PIX (PAGO / COPIA E COLA)',
-          items: v.services.map(s => ({ name: s, price: '' })),
-          total: v.amount,
-          frontPhoto: v.photos && v.photos.front ? v.photos.front : currentFrontPhotoUrl,
-          showPixQr: true
-        });
-      } else {
-        alert(`Pagamento em DINHEIRO registrado para ${v.clientName || 'Cliente'} (${formatBRL(v.amount)}).`);
-      }
+    function renderWashServicesByKind(baseKind) {
+      const base = baseKind === 'Moto'
+        ? [{ name: 'Ducha Simples (Moto)', price: 20, checked: true }, { name: 'Completa (Moto)', price: 30, checked: false }]
+        : [{ name: 'Ducha Simples', price: 30, checked: false }, { name: 'Lavagem Completa', price: 60, checked: true }, { name: 'Higienização', price: 130, checked: false }];
+      const all = [...base, ...extraWashServices];
+      document.getElementById('washServicesContainer').innerHTML = all.map(it => `
+        <label class="check-item"><div class="check-left"><input type="checkbox" value="${it.price}" data-name="${it.name}" onchange="calcWashTotal()" ${it.checked ? 'checked' : ''}><span>${it.name}</span></div><span class="check-price">R$ ${Number(it.price).toFixed(0)}</span></label>
+      `).join('');
+      calcWashTotal();
     }
-
-    function renderClientSyncedVehicles() {
-      const cName = (localStorage.getItem('cliente_lava_nome') || '').toLowerCase();
-      const cPhone = (localStorage.getItem('cliente_lava_tel') || '').replace(/\D/g, '');
-      const all = [...patioVehicles, ...deliveredVehicles];
-
-      const matched = all.filter(v => {
-        if (!cName && !cPhone) return true;
-        const vName = (v.clientName || '').toLowerCase();
-        const vPhone = (v.clientPhone || '').replace(/\D/g, '');
-        return (cName && vName.includes(cName)) || (cPhone && vPhone && vPhone.includes(cPhone));
-      });
-
-      const container = document.getElementById('clientSyncedVehiclesList');
-      if (!matched.length) {
-        container.innerHTML = `<div class="form-card"><p style="font-size:12.5px;color:var(--text-muted);text-align:center;">Nenhum veículo encontrado com esse nome/telefone ainda.</p></div>`;
-        return;
-      }
-
-      container.innerHTML = matched.map(v => {
-        const photoHtml = (v.photos && v.photos.front) ? `
-          <div class="detail-photos-grid" style="grid-template-columns:1fr;">
-            <div class="detail-photo-box">
-              <img src="${v.photos.front}" alt="Frente">
-              <span>FOTO DA FRENTE (ENTRADA)</span>
-            </div>
-          </div>
-        ` : '';
-
-        return `
-          <div class="form-card">
-            <h3>Ticket #${v.ticket || '0000'} • ${v.kind} — ${v.stage || 'FILA'}</h3>
-            <p style="font-size:12px; color:var(--text-muted);">Cliente: <strong style="color:#fff;">${v.clientName || 'Cliente'}</strong> • ${formatDeliveryBadge(v)}</p>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Serviços: ${v.services.join(', ')} • Valor: <strong style="color:var(--success);">${formatBRL(v.amount)}</strong></p>
-            <p style="font-size:11.5px; color:${v.paid ? 'var(--success)' : '#FFD28A'}; margin-top:4px; font-weight:700;">
-              ${v.paid ? '✅ Pago (' + v.payment + ')' : '💳 Pagar agora (na entrada, lavagem ou finalização):'}
-            </p>
-            <div class="payment-toggle" style="margin-top:8px; margin-bottom:6px;">
-              <button type="button" class="pay-option-btn selected-pix" onclick="clientPayOrder(${v.id}, 'PIX')">💠 PIX Copia e Cola</button>
-              <button type="button" class="pay-option-btn selected-cash" onclick="clientPayOrder(${v.id}, 'DINHEIRO')">💵 Dinheiro</button>
-            </div>
-            ${photoHtml}
-          </div>
-        `;
-      }).join('');
+    function addCustomWashService() {
+      const name = document.getElementById('extraWashServiceName').value.trim();
+      const price = parseFloat(document.getElementById('extraWashServicePrice').value);
+      if (!name || isNaN(price)) return;
+      extraWashServices.push({ name, price, checked: true });
+      document.getElementById('extraWashServiceName').value = '';
+      document.getElementById('extraWashServicePrice').value = '';
+      onWashKindChange();
     }
-
-    function setStageFilter(stage, btnEl) {
-      currentStageFilter = stage;
-      document.querySelectorAll('.stage-pill-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderDashboard();
-    }
-
-    function setDeliveryFilter(mode, btnEl) {
-      currentDeliveryFilter = mode;
-      document.querySelectorAll('.deliv-pill-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderDashboard();
-    }
-
-    function renderDashboard() {
-      const patioCount = patioVehicles.length;
-      const deliveredCount = deliveredVehicles.length;
-      const cashSum = deliveredVehicles.reduce((acc, item) => acc + Number(item.amount || 0), 0);
-
-      document.getElementById('kpiPatioCount').textContent = String(patioCount).padStart(2, '0');
-      document.getElementById('kpiDeliveredCount').textContent = String(deliveredCount).padStart(2, '0');
-      document.getElementById('kpiCashTotal').textContent = `R$ ${cashSum.toFixed(0)}`;
-
-      const stageNames = { FILA: 'Fila de Espera', LAVANDO: 'Lavando / Limpando', CONCLUIDO: 'Concluído' };
-      const delivNames = { TODOS: 'Todos', ENTREGAR: 'Para Entrega', RETIRAR: 'Retirar no Local' };
-      const headingEl = document.getElementById('homeListHeading');
-      if (headingEl) headingEl.textContent = `${stageNames[currentStageFilter] || 'Fila'} • ${delivNames[currentDeliveryFilter] || 'Todos'}`;
-
-      const listEl = document.getElementById('patioQueueList');
-      listEl.innerHTML = '';
-
-      if (isClientMode) {
-        const cName = (localStorage.getItem('cliente_lava_nome') || '').toLowerCase();
-        const cPhone = (localStorage.getItem('cliente_lava_tel') || '').replace(/\D/g, '');
-        const rows = [...patioVehicles, ...deliveredVehicles].filter(v => {
-          if (!cName && !cPhone) return true;
-          return (cName && (v.clientName || '').toLowerCase().includes(cName)) ||
-                 (cPhone && (v.clientPhone || '').replace(/\D/g, '').includes(cPhone));
-        });
-        if (!rows.length) {
-          listEl.innerHTML = `<div class="form-card"><p style="font-size:13px;color:var(--text-muted);text-align:center;">Cadastre seu nome acima para ver seu veículo.</p></div>`;
-          return;
-        }
-        rows.forEach(v => {
-          const card = document.createElement('div');
-          card.className = 'queue-card';
-          card.innerHTML = `
-            <div class="queue-card-top" onclick="openScreen('screenClientGallery')">
-              <div>
-                <span class="plate-badge">${v.kind} • ${v.stage || 'FILA'}</span>
-                <h4 style="font-size: 15px;">👤 ${v.clientName || 'Cliente'}</h4>
-                <p style="font-size: 12px; color: var(--text-muted);">${v.services.join(', ')} • ${formatDeliveryBadge(v)}</p>
-              </div>
-              <div style="text-align:right;"><strong style="color:var(--success);">${formatBRL(v.amount)}</strong></div>
-            </div>
-            <div class="queue-card-actions">
-              <button class="mini-action-btn finish-btn" onclick="clientPayOrder(${v.id}, 'PIX')">💠 Pagar PIX Copia e Cola</button>
-              <button class="mini-action-btn" onclick="clientPayOrder(${v.id}, 'DINHEIRO')">💵 Pagar Dinheiro</button>
-            </div>
-          `;
-          listEl.appendChild(card);
-        });
-        return;
-      }
-
-      let pool = [];
-      if (currentStageFilter === 'FILA') pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'FILA');
-      else if (currentStageFilter === 'LAVANDO') pool = patioVehicles.filter(v => (v.stage || 'FILA') === 'LAVANDO');
-      else pool = [...deliveredVehicles, ...patioVehicles.filter(v => v.stage === 'CONCLUIDO')];
-
-      if (currentDeliveryFilter === 'ENTREGAR') pool = pool.filter(v => v.deliveryMode === 'ENTREGAR');
-      else if (currentDeliveryFilter === 'RETIRAR') pool = pool.filter(v => v.deliveryMode !== 'ENTREGAR');
-
-      if (!pool.length) {
-        listEl.innerHTML = `<div class="form-card"><p style="font-size:13px;color:var(--text-muted);text-align:center;">Nenhum veículo nesta etapa/filtro agora.</p></div>`;
-        return;
-      }
-
-      pool.forEach(v => {
-        const isTire = v.sector === 'BORRACHARIA';
-        const isDelivery = v.deliveryMode === 'ENTREGAR';
-        const card = document.createElement('div');
-        card.className = `queue-card ${isTire ? 'tire' : ''}`;
-
-        const nextStageBtn = (v.stage || 'FILA') === 'FILA'
-          ? `<button class="mini-action-btn" onclick="event.stopPropagation(); moveVehicleStage(${v.id}, 'LAVANDO')">🧼 Iniciar Lavagem</button>`
-          : '';
-        const deliveryBtn = isDelivery
-          ? `<button class="mini-action-btn delivery-alert" onclick="event.stopPropagation(); openDeliveryInfoModal(${v.id})">🚚 Ver Entrega / Endereço</button>`
-          : '';
-        const finishBtn = (v.stage || 'FILA') !== 'CONCLUIDO'
-          ? `<button class="mini-action-btn finish-btn" onclick="event.stopPropagation(); quickConcludeWithPix(${v.id})">✅ Concluir & PIX</button>`
-          : `<button class="mini-action-btn finish-btn" onclick="event.stopPropagation(); quickConcludeWithPix(${v.id})">💠 Ver QR PIX</button>`;
-
-        card.innerHTML = `
-          <div class="queue-card-top" onclick="openVehicleDetailModal(${v.id})">
-            <div>
-              <span class="plate-badge">#${v.ticket || '0000'} • ${v.kind} • ${v.stage || 'FILA'}</span>
-              <h4 style="font-size: 15px;">👤 ${v.clientName || 'Cliente'}</h4>
-              <p style="font-size: 12px; color: var(--text-muted);">${v.services.join(', ')} • ${isDelivery ? '🚚 Entregar' : '🏢 Retirar'}</p>
-            </div>
-            <div style="text-align: right;">
-              <span style="font-size: 10px; color: ${isTire ? '#FF6B00' : '#00D4FF'}; font-weight: 700; display: block;">${v.sector}</span>
-              <strong style="font-size: 15px;">${formatBRL(v.amount)}</strong>
-            </div>
-          </div>
-          <div class="queue-card-actions">
-            ${nextStageBtn}
-            ${deliveryBtn}
-            ${finishBtn}
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    function moveVehicleStage(id, newStage) {
-      const v = patioVehicles.find(x => x.id === id);
-      if (v) { v.stage = newStage; syncToFirebase(); renderDashboard(); }
-    }
-
-    function openDeliveryInfoModal(id) {
-      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
-      if (!v) return;
-      document.getElementById('detailModalTitle').textContent = `🚚 Entrega — ${v.clientName || 'Cliente'}`;
-      document.getElementById('detailModalBody').innerHTML = `
-        <p style="font-size:13px; color:#fff; margin-bottom:6px;"><strong>Cliente:</strong> ${v.clientName || '-'}</p>
-        <p style="font-size:13px; color:#fff; margin-bottom:6px;"><strong>Telefone:</strong> ${v.clientPhone || 'Não informado'}</p>
-        <p style="font-size:13px; color:#67E8FF; margin-bottom:6px;"><strong>Veículo:</strong> ${v.kind} (${v.services.join(', ')})</p>
-        <p style="font-size:13px; color:#FFD28A; margin-bottom:6px;"><strong>Horário:</strong> ${v.deliveryTime || 'A combinar'}</p>
-        <p style="font-size:13px; color:#fff; background:rgba(255,255,255,0.08); padding:10px; border-radius:10px;"><strong>Endereço:</strong><br>${v.deliveryAddress || 'Endereço não informado'}</p>
-      `;
-      document.getElementById('detailModal').classList.add('open');
-    }
-
-    function quickConcludeWithPix(id) {
-      const idx = patioVehicles.findIndex(x => x.id === id);
-      let v = null;
-      if (idx >= 0) {
-        v = patioVehicles.splice(idx, 1)[0];
-        v.stage = 'CONCLUIDO';
-        v.payment = 'PIX';
-        deliveredVehicles.unshift(v);
-        syncToFirebase();
-        renderDashboard();
-      } else {
-        v = deliveredVehicles.find(x => x.id === id);
-      }
-      if (!v) return;
-
-      openReceiptModal({
-        ticket: v.ticket,
-        sector: 'CONCLUÍDO • ' + v.sector,
-        clientName: v.clientName,
-        model: v.kind,
-        deliveryMode: v.deliveryMode || 'RETIRAR',
-        deliveryAddress: v.deliveryAddress || '',
-        deliveryTime: v.deliveryTime || '',
-        payMethod: 'PIX',
-        items: v.services.map(s => ({ name: s, price: '' })),
-        total: v.amount,
-        frontPhoto: v.photos && v.photos.front ? v.photos.front : currentFrontPhotoUrl,
-        showPixQr: true
-      });
-    }
-
-    function openVehicleDetailModal(id) {
-      const v = [...patioVehicles, ...deliveredVehicles].find(item => item.id === id);
-      if (!v) return;
-
-      document.getElementById('detailModalTitle').textContent = `${v.clientName || 'Cliente'} — ${v.kind}`;
-      const photosHtml = (v.photos && v.photos.front) ? `
-        <p style="font-size:11px;color:#67E8FF;font-weight:700;margin-top:8px;">📷 FOTO DA FRENTE (COM PLACA):</p>
-        <div class="detail-photos-grid" style="grid-template-columns:1fr;">
-          <div class="detail-photo-box">
-            <img src="${v.photos.front}" alt="Frente com placa">
-            <button class="btn-del-photo-lock" onclick="deletePhotoWithAdminPass(${v.id}, 'front')">🗑️ Apagar</button>
-            <span>Frente / Placa</span>
-          </div>
-        </div>
-      ` : '';
-
-      document.getElementById('detailModalBody').innerHTML = `
-        <p style="font-size:13px;color:var(--text-muted);">Ticket: <strong style="color:#fff;">#${v.ticket || '0000'}</strong> • Etapa: <strong style="color:#67E8FF;">${v.stage || 'FILA'}</strong></p>
-        <p style="font-size:12px;color:#FFD28A;margin-top:4px;"><strong>${formatDeliveryBadge(v)}</strong></p>
-        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Serviços: ${v.services.join(', ')} • Valor: <strong style="color:var(--success);">${formatBRL(v.amount)}</strong></p>
-        ${photosHtml}
-        <button class="btn-submit-print" style="margin-top:10px;" onclick="closeDetailModal(); quickConcludeWithPix(${v.id});">
-          ✅ Concluir & Gerar QR PIX
-        </button>
-      `;
-      document.getElementById('detailModal').classList.add('open');
-    }
-
-    function deletePhotoWithAdminPass(vehicleId, photoKey) {
-      const pass = prompt('Digite a senha do Administrador para apagar esta foto:');
-      if (pass !== '7847') {
-        alert('Senha incorreta! Apenas o administrador pode apagar fotos do sistema.');
-        return;
-      }
-      const v = patioVehicles.find(item => item.id === vehicleId);
-      if (v && v.photos && v.photos[photoKey]) {
-        delete v.photos[photoKey];
-        syncToFirebase();
-        renderDashboard();
-        openVehicleDetailModal(vehicleId);
-      }
-    }
-
-    function openKpiModal(type) {
-      let title = '';
-      let body = '';
-      if (type === 'patio') {
-        title = 'Veículos no Pátio';
-        body = patioVehicles.length
-          ? patioVehicles.map(v => `<div class="admin-item-box"><div><strong>#${v.ticket} • ${v.clientName || 'Cliente'}</strong> (${v.kind})<br><small style="color:var(--text-muted);">${v.stage || 'FILA'} • ${formatDeliveryBadge(v)}</small></div><strong>${formatBRL(v.amount)}</strong></div>`).join('')
-          : '<p style="font-size:13px;color:var(--text-muted);">Pátio vazio no momento.</p>';
-      } else if (type === 'entregues') {
-        title = 'Serviços Concluídos / Entregues Hoje';
-        body = deliveredVehicles.length
-          ? deliveredVehicles.map(v => `<div class="admin-item-box"><div><strong>#${v.ticket} • ${v.clientName || 'Cliente'}</strong> (${v.kind})<br><small style="color:var(--text-muted);">${v.sector} • ${v.payment}</small></div><strong style="color:var(--success);">${formatBRL(v.amount)}</strong></div>`).join('')
-          : '<p style="font-size:13px;color:var(--text-muted);">Nenhum serviço concluído ainda.</p>';
-      } else {
-        const total = deliveredVehicles.reduce((s, x) => s + Number(x.amount || 0), 0);
-        const pixTotal = deliveredVehicles.filter(x => x.payment === 'PIX').reduce((s, x) => s + Number(x.amount || 0), 0);
-        const cashTotal = deliveredVehicles.filter(x => x.payment === 'DINHEIRO').reduce((s, x) => s + Number(x.amount || 0), 0);
-        title = 'Resumo do Caixa Hoje';
-        body = `
-          <div class="admin-item-box"><span>Total em Caixa</span><strong style="color:var(--success);">${formatBRL(total)}</strong></div>
-          <div class="admin-item-box"><span>Total Recebido no PIX</span><strong style="color:#67E8FF;">${formatBRL(pixTotal)}</strong></div>
-          <div class="admin-item-box"><span>Total em Dinheiro</span><strong style="color:#00E676;">${formatBRL(cashTotal)}</strong></div>
-        `;
-      }
-      document.getElementById('detailModalTitle').textContent = title;
-      document.getElementById('detailModalBody').innerHTML = body;
-      document.getElementById('detailModal').classList.add('open');
-    }
-
-    function closeDetailModal() { document.getElementById('detailModal').classList.remove('open'); }
-
-    function previewSingleFrontPhoto(input) {
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const slot = document.getElementById('slot-front');
-          const oldImg = slot.querySelector('img');
-          if (oldImg) oldImg.remove();
-
-          const img = document.createElement('img');
-          img.src = e.target.result;
-          slot.appendChild(img);
-
-          currentFrontPhotoUrl = e.target.result;
-          currentWashPhotos.front = e.target.result;
-
-          if (!slot.classList.contains('has-photo')) {
-            slot.classList.add('has-photo');
-            const badge = document.createElement('span');
-            badge.className = 'photo-badge-ok';
-            badge.textContent = 'FOTO OK';
-            slot.appendChild(badge);
-          }
-        };
-        reader.readAsDataURL(input.files[0]);
-      }
-    }
-
     function calcWashTotal() {
-      let total = 0;
-      document.querySelectorAll('#washServicesContainer input:checked').forEach(cb => total += parseFloat(cb.value));
-      document.getElementById('washTotalDisplay').textContent = formatBRL(total);
-      return total;
+      let t = 0;
+      document.querySelectorAll('#washServicesContainer input:checked').forEach(cb => t += parseFloat(cb.value));
+      document.getElementById('washTotalDisplay').textContent = formatBRL(t);
+      return t;
     }
+    function previewSingleFrontPhoto(input) {
+      if (!input.files || !input.files[0]) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const slot = document.getElementById('slot-front');
+        slot.querySelectorAll('img, .photo-badge-ok').forEach(el => el.remove());
+        const img = document.createElement('img'); img.src = e.target.result;
+        const badge = document.createElement('span'); badge.className = 'photo-badge-ok'; badge.textContent = 'FOTO OK';
+        slot.append(img, badge);
+        currentFrontPhotoUrl = e.target.result;
+        currentWashPhotos.front = e.target.result;
+      };
+      r.readAsDataURL(input.files[0]);
+    }
+    function lookupExistingClientData() {
+      const typed = document.getElementById('washClientName').value.trim().toLowerCase();
+      const hint = document.getElementById('clientSyncedHint');
+      const found = clientDirectory.find(c => c.name.toLowerCase().includes(typed));
+      if (typed && found && found.phone) { hint.style.display = 'block'; hint.textContent = `✅ Telefone: ${found.phone}`; }
+      else hint.style.display = 'none';
+    }
+    function formatBRL(v) { return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`; }
 
     function registerWashEntry(shouldPrint) {
       const clientName = document.getElementById('washClientName').value.trim() || 'Cliente';
@@ -3011,531 +1069,226 @@
       const deliveryMode = document.getElementById('washDeliveryMode').value;
       const deliveryAddress = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryAddress').value.trim() : '';
       const deliveryTime = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryTime').value.trim() : '';
-
-      if (deliveryMode === 'ENTREGAR' && (!deliveryAddress || !deliveryTime)) {
-        alert('Como é para entregar, preencha o endereço e o horário da entrega.');
-        return;
-      }
-
-      const existingClient = clientDirectory.find(c => c.name.toLowerCase() === clientName.toLowerCase());
-      const syncedPhone = existingClient ? existingClient.phone : '';
-      if (!existingClient) clientDirectory.push({ name: clientName, phone: '' });
-
+      if (deliveryMode === 'ENTREGAR' && (!deliveryAddress || !deliveryTime)) return alert('Informe endereço e horário para Leva e Traz.');
       const total = calcWashTotal();
-      const ticket = generateFourDigitTicket();
+      const ticket = String(Math.floor(1000 + Math.random() * 9000));
       const checkedNames = Array.from(document.querySelectorAll('#washServicesContainer input:checked')).map(cb => cb.dataset.name);
       const frontPhoto = currentWashPhotos.front || './Logo_512.png';
-
       patioVehicles.unshift({
-        id: Date.now(),
-        ticket,
-        kind,
-        clientName,
-        clientPhone: syncedPhone,
-        deliveryMode,
-        deliveryAddress,
-        deliveryTime,
-        sector: 'LAVA RÁPIDO',
-        stage: 'FILA',
-        paid: false,
-        services: checkedNames.length ? checkedNames : ['Lavagem'],
-        amount: total,
-        payment: 'PIX',
+        id: Date.now(), ticket, kind, clientName, deliveryMode, deliveryAddress, deliveryTime,
+        sector: 'LAVA RÁPIDO', stage: 'FILA', paid: false,
+        services: checkedNames.length ? checkedNames : ['Lavagem'], amount: total, payment: 'PIX',
         photos: { front: frontPhoto }
       });
-
-      currentStageFilter = 'FILA';
-      document.querySelectorAll('.stage-pill-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('stageBtnFila').classList.add('active');
-
-      renderDashboard();
-      syncToFirebase();
-
+      syncToFirebase(); renderDashboard();
       if (shouldPrint) {
-        openReceiptModal({
-          ticket,
-          sector: 'ENTRADA LAVA RÁPIDO',
-          clientName,
-          model: kind,
-          deliveryMode,
-          deliveryAddress,
-          deliveryTime,
-          payMethod: 'AGUARDANDO CONCLUSÃO',
-          items: checkedNames.map(n => ({ name: n, price: '' })),
-          total,
-          frontPhoto,
-          showPixQr: false
-        });
-      } else {
-        openScreen('screenHome');
-        alert(`Entrada registrada para ${clientName} (${kind})! Já está na Fila de Espera.`);
-      }
+        openReceiptModal({ ticket, sector: 'ENTRADA LAVA RÁPIDO', clientName, model: kind, deliveryMode, deliveryAddress, deliveryTime, payMethod: 'AGUARDANDO', items: checkedNames.map(n => ({ name: n, price: '' })), total, frontPhoto, showPixQr: false });
+      } else openScreen('screenHome');
     }
+
+    function setStageFilter(s, btn) { currentStageFilter = s; document.querySelectorAll('.stage-pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderDashboard(); }
+    function setDeliveryFilter(d, btn) { currentDeliveryFilter = d; document.querySelectorAll('.deliv-pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderDashboard(); }
+
+    function renderDashboard() {
+      document.getElementById('kpiPatioCount').textContent = String(patioVehicles.length).padStart(2, '0');
+      document.getElementById('kpiDeliveredCount').textContent = String(deliveredVehicles.length).padStart(2, '0');
+      document.getElementById('kpiCashTotal').textContent = `R$ ${deliveredVehicles.reduce((s, x) => s + Number(x.amount || 0), 0).toFixed(0)}`;
+
+      let pool = currentStageFilter === 'FILA' ? patioVehicles.filter(v => (v.stage || 'FILA') === 'FILA')
+        : currentStageFilter === 'LAVANDO' ? patioVehicles.filter(v => v.stage === 'LAVANDO')
+        : [...deliveredVehicles, ...patioVehicles.filter(v => v.stage === 'CONCLUIDO')];
+      if (currentDeliveryFilter === 'ENTREGAR') pool = pool.filter(v => v.deliveryMode === 'ENTREGAR');
+      if (currentDeliveryFilter === 'RETIRAR') pool = pool.filter(v => v.deliveryMode !== 'ENTREGAR');
+
+      const el = document.getElementById('patioQueueList');
+      el.innerHTML = pool.length ? pool.map(v => `
+        <div class="queue-card ${v.sector === 'BORRACHARIA' ? 'tire' : ''}">
+          <div class="queue-card-top" onclick="openVehicleDetailModal(${v.id})">
+            <div>
+              <span class="plate-badge">#${v.ticket} • ${v.kind} • ${v.stage || 'FILA'}</span>
+              <h4>👤 ${v.clientName}</h4>
+              <p style="font-size:12px;color:var(--text-muted);">${v.services.join(', ')} • ${v.deliveryMode === 'ENTREGAR' ? '🔄 Leva/Traz' : '🏢 Retirar'}</p>
+            </div>
+            <strong>${formatBRL(v.amount)}</strong>
+          </div>
+          <div class="queue-card-actions">
+            <button class="mini-action-btn" onclick="moveVehicleStage(${v.id}, 'LAVANDO')">🧼 Lavando</button>
+            <button class="mini-action-btn delivery-alert" onclick="toggleVehicleDelivery(${v.id})">🔄 Trocar Retirar/Leva</button>
+            <button class="mini-action-btn finish-btn" onclick="quickConcludeWithPix(${v.id})">✅ Concluir & PIX</button>
+          </div>
+        </div>
+      `).join('') : '<div class="form-card"><p style="font-size:12.5px;color:var(--text-muted);text-align:center;">Nenhum veículo neste filtro.</p></div>';
+    }
+
+    function moveVehicleStage(id, st) { const v = patioVehicles.find(x => x.id === id); if (v) { v.stage = st; syncToFirebase(); renderDashboard(); } }
+    function toggleVehicleDelivery(id) {
+      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
+      if (!v) return;
+      v.deliveryMode = v.deliveryMode === 'ENTREGAR' ? 'RETIRAR' : 'ENTREGAR';
+      syncToFirebase(); renderDashboard();
+    }
+    function quickConcludeWithPix(id) {
+      const i = patioVehicles.findIndex(x => x.id === id);
+      let v = i >= 0 ? patioVehicles.splice(i, 1)[0] : deliveredVehicles.find(x => x.id === id);
+      if (!v) return;
+      v.stage = 'CONCLUIDO'; v.payment = 'PIX';
+      if (i >= 0) deliveredVehicles.unshift(v);
+      syncToFirebase(); renderDashboard();
+      openReceiptModal({ ticket: v.ticket, sector: 'CONCLUÍDO', clientName: v.clientName, model: v.kind, deliveryMode: v.deliveryMode, deliveryAddress: v.deliveryAddress, deliveryTime: v.deliveryTime, payMethod: 'PIX', items: v.services.map(s => ({ name: s, price: '' })), total: v.amount, frontPhoto: v.photos?.front || './Logo_512.png', showPixQr: true });
+    }
+    function openVehicleDetailModal(id) {
+      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('detailModalTitle').textContent = `${v.clientName} — ${v.kind}`;
+      document.getElementById('detailModalBody').innerHTML = `
+        <p style="font-size:12.5px;color:var(--text-muted);">Ticket #${v.ticket} • ${v.services.join(', ')} • <strong style="color:var(--success);">${formatBRL(v.amount)}</strong></p>
+        <div class="detail-photos-grid"><div class="detail-photo-box"><img src="${v.photos?.front || './Logo_512.png'}" alt="Frente"></div></div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function closeDetailModal() { document.getElementById('detailModal').classList.remove('open'); }
 
     function populateExitSelect() {
       const sel = document.getElementById('exitVehicleSelect');
-      sel.innerHTML = '';
-      if (!patioVehicles.length) {
-        sel.innerHTML = '<option value="">Nenhum veículo na fila/lavagem</option>';
-        return;
-      }
-      patioVehicles.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = `#${v.ticket} • ${v.clientName || 'Cliente'} (${v.kind}) - ${formatBRL(v.amount)}`;
-        sel.appendChild(opt);
-      });
+      sel.innerHTML = patioVehicles.length ? patioVehicles.map(v => `<option value="${v.id}">#${v.ticket} • ${v.clientName} (${formatBRL(v.amount)})</option>`).join('') : '<option value="">Sem veículos</option>';
       syncExitValueFromVehicle();
     }
-
     function syncExitValueFromVehicle() {
-      const id = Number(document.getElementById('exitVehicleSelect').value);
-      const v = patioVehicles.find(x => x.id === id);
-      if (v) {
-        document.getElementById('exitAmountInput').value = Number(v.amount).toFixed(2);
-        updateExitTotalLabel();
-      }
+      const v = patioVehicles.find(x => x.id === Number(document.getElementById('exitVehicleSelect').value));
+      if (v) { document.getElementById('exitAmountInput').value = Number(v.amount).toFixed(2); updateExitTotalLabel(); }
     }
-
-    function selectPayMethod(method) {
-      exitPaymentMethod = method;
-      document.getElementById('exitMethodLabel').textContent = method;
-      document.getElementById('btnPayPix').classList.toggle('selected-pix', method === 'PIX');
-      document.getElementById('btnPayCash').classList.toggle('selected-cash', method === 'DINHEIRO');
-    }
-
-    function updateExitTotalLabel() {
-      const val = parseFloat(document.getElementById('exitAmountInput').value || 0);
-      document.getElementById('exitTotalDisplay').textContent = formatBRL(val);
-    }
-
+    function selectPayMethod(m) { exitPaymentMethod = m; document.getElementById('exitMethodLabel').textContent = m; }
+    function updateExitTotalLabel() { document.getElementById('exitTotalDisplay').textContent = formatBRL(document.getElementById('exitAmountInput').value || 0); }
     function finalizeExitOrder() {
       const id = Number(document.getElementById('exitVehicleSelect').value);
       const amount = parseFloat(document.getElementById('exitAmountInput').value || 0);
-      const idx = patioVehicles.findIndex(x => x.id === id);
-
-      let vehicle = idx >= 0 ? patioVehicles.splice(idx, 1)[0] : {
-        ticket: generateFourDigitTicket(),
-        kind: 'Carro',
-        clientName: 'Cliente',
-        deliveryMode: 'RETIRAR',
-        deliveryAddress: '',
-        deliveryTime: '',
-        sector: 'LAVA RÁPIDO',
-        services: ['Lavagem'],
-        photos: { front: './Logo_512.png' }
-      };
-
-      const ticket = vehicle.ticket || generateFourDigitTicket();
-      const frontPhoto = (vehicle.photos && vehicle.photos.front) ? vehicle.photos.front : './Logo_512.png';
-
-      vehicle.ticket = ticket;
-      vehicle.amount = amount;
-      vehicle.payment = exitPaymentMethod;
-      vehicle.stage = 'CONCLUIDO';
-      vehicle.paid = true;
-
-      deliveredVehicles.unshift(vehicle);
-      renderDashboard();
-      syncToFirebase();
-
-      openReceiptModal({
-        ticket,
-        sector: 'CONCLUÍDO • LAVA RÁPIDO',
-        clientName: vehicle.clientName || 'Cliente',
-        model: vehicle.kind,
-        deliveryMode: vehicle.deliveryMode || 'RETIRAR',
-        deliveryAddress: vehicle.deliveryAddress || '',
-        deliveryTime: vehicle.deliveryTime || '',
-        payMethod: exitPaymentMethod,
-        items: vehicle.services.map(s => ({ name: s, price: '' })),
-        total,
-        frontPhoto,
-        showPixQr: exitPaymentMethod === 'PIX'
-      });
+      const i = patioVehicles.findIndex(x => x.id === id);
+      const v = i >= 0 ? patioVehicles.splice(i, 1)[0] : { ticket: String(Math.floor(1000+Math.random()*9000)), kind: 'Carro', clientName: 'Cliente', deliveryMode: 'RETIRAR', services: ['Lavagem'], photos: { front: './Logo_512.png' } };
+      v.amount = amount; v.payment = exitPaymentMethod; v.stage = 'CONCLUIDO';
+      deliveredVehicles.unshift(v); syncToFirebase(); renderDashboard();
+      openReceiptModal({ ticket: v.ticket, sector: 'CONCLUÍDO', clientName: v.clientName, model: v.kind, deliveryMode: v.deliveryMode, payMethod: exitPaymentMethod, items: v.services.map(s => ({ name: s, price: '' })), total: amount, frontPhoto: v.photos?.front || './Logo_512.png', showPixQr: exitPaymentMethod === 'PIX' });
     }
-
-    function calcTireTotal() {
-      let total = 0;
-      document.querySelectorAll('#tireServices input:checked').forEach(cb => total += parseFloat(cb.value));
-      document.getElementById('tireTotalDisplay').textContent = formatBRL(total);
-      return total;
-    }
-
-    function selectTirePayMethod(method) {
-      tirePaymentMethod = method;
-      document.getElementById('tirePayLabel').textContent = method;
-      document.getElementById('btnTirePayPix').classList.toggle('selected-pix', method === 'PIX');
-      document.getElementById('btnTirePayCash').classList.toggle('selected-cash', method === 'DINHEIRO');
-    }
-
+    function calcTireTotal() { let t = 0; document.querySelectorAll('#tireServices input:checked').forEach(cb => t += parseFloat(cb.value)); document.getElementById('tireTotalDisplay').textContent = formatBRL(t); return t; }
+    function selectTirePayMethod(m) { tirePaymentMethod = m; document.getElementById('tirePayLabel').textContent = m; }
     function registerTireOrder() {
       const plate = (document.getElementById('tirePlate').value || 'XYZ9K88').toUpperCase();
-      const model = document.getElementById('tireModel').value || 'Veículo Borracharia';
       const clientName = document.getElementById('tireClientName').value.trim() || 'Cliente';
       const kind = document.getElementById('tireVehicleKind').value;
       const total = calcTireTotal();
-      const ticket = generateFourDigitTicket();
-      const checkedNames = Array.from(document.querySelectorAll('#tireServices input:checked')).map(cb => cb.dataset.name);
-
-      deliveredVehicles.unshift({
-        id: Date.now(),
-        ticket,
-        plate,
-        model,
-        kind,
-        clientName,
-        deliveryMode: 'RETIRAR',
-        deliveryAddress: '',
-        deliveryTime: '',
-        sector: 'BORRACHARIA',
-        stage: 'CONCLUIDO',
-        paid: true,
-        services: checkedNames.length ? checkedNames : ['Serviço Borracharia'],
-        amount: total,
-        payment: tirePaymentMethod
-      });
-
-      renderDashboard();
-      syncToFirebase();
-      openReceiptModal({
-        ticket,
-        sector: 'BORRACHARIA',
-        clientName,
-        model: `${kind} (${plate})`,
-        deliveryMode: 'RETIRAR',
-        deliveryAddress: '',
-        deliveryTime: '',
-        payMethod: tirePaymentMethod,
-        items: checkedNames.map(n => ({ name: n, price: '' })),
-        total,
-        frontPhoto: './Logo_512.png',
-        showPixQr: tirePaymentMethod === 'PIX'
-      });
+      const ticket = String(Math.floor(1000+Math.random()*9000));
+      const names = Array.from(document.querySelectorAll('#tireServices input:checked')).map(cb => cb.dataset.name);
+      deliveredVehicles.unshift({ id: Date.now(), ticket, kind, clientName, deliveryMode: 'RETIRAR', sector: 'BORRACHARIA', stage: 'CONCLUIDO', services: names, amount: total, payment: tirePaymentMethod });
+      syncToFirebase(); renderDashboard();
+      openReceiptModal({ ticket, sector: 'BORRACHARIA', clientName, model: `${kind} (${plate})`, deliveryMode: 'RETIRAR', payMethod: tirePaymentMethod, items: names.map(n => ({ name: n, price: '' })), total, frontPhoto: './Logo_512.png', showPixQr: tirePaymentMethod === 'PIX' });
     }
 
-    function emvField(id, value) {
-      const str = String(value);
-      return id + String(str.length).padStart(2, '0') + str;
-    }
-
-    function sanitizePixText(text, maxLen) {
-      return String(text || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^A-Za-z0-9 ]/g, ' ')
-        .trim()
-        .toUpperCase()
-        .slice(0, maxLen);
-    }
-
-    function sanitizePixKey(rawKey) {
-      const k = String(rawKey || '').trim();
-      const digitsOnly = k.replace(/\D/g, '');
-      if (digitsOnly.length === 11 || digitsOnly.length === 14) return digitsOnly;
-      return k;
-    }
-
-    function calcPixCRC16(payload) {
+    function sanitizePixKey(k) { const d = String(k || '').replace(/\D/g, ''); return (d.length === 11 || d.length === 14) ? d : String(k || '50131307860').trim(); }
+    function emvField(id, v) { const s = String(v); return id + String(s.length).padStart(2, '0') + s; }
+    function buildValidPixCopiaECola({ pixKey, merchantName, amount, txid }) {
+      const name = String(merchantName || 'LAVA RAPIDO').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,25) || 'LAVA RAPIDO';
+      const acc = emvField('26', emvField('00', 'br.gov.bcb.pix') + emvField('01', sanitizePixKey(pixKey)));
+      const amt = amount > 0 ? emvField('54', Number(amount).toFixed(2)) : '';
+      const raw = emvField('00','01') + acc + emvField('52','0000') + emvField('53','986') + amt + emvField('58','BR') + emvField('59',name) + emvField('60','SAO PAULO') + emvField('62',emvField('05',(txid||'OS').slice(0,20))) + '6304';
       let crc = 0xFFFF;
-      for (let i = 0; i < payload.length; i++) {
-        crc ^= payload.charCodeAt(i) << 8;
-        for (let bit = 0; bit < 8; bit++) {
-          crc = (crc & 0x8000) !== 0 ? (crc << 1) ^ 0x1021 : crc << 1;
-          crc &= 0xFFFF;
-        }
-      }
-      return crc.toString(16).toUpperCase().padStart(4, '0');
-    }
-
-    function buildValidPixCopiaECola({ pixKey, merchantName, merchantCity, amount, txid }) {
-      const cleanKey = sanitizePixKey(pixKey);
-      const name = sanitizePixText(merchantName || 'LAVA RAPIDO', 25) || 'LAVA RAPIDO';
-      const city = sanitizePixText(merchantCity || 'SAO PAULO', 15) || 'SAO PAULO';
-      const cleanTxid = (String(txid || '***').replace(/[^A-Za-z0-9]/g, '').slice(0, 25)) || '***';
-
-      const merchantAccountInfo = emvField('26', emvField('00', 'br.gov.bcb.pix') + emvField('01', cleanKey));
-      const numVal = Number(amount);
-      const transactionAmount = (!isNaN(numVal) && numVal > 0) ? emvField('54', numVal.toFixed(2)) : '';
-
-      const withoutCrc =
-        emvField('00', '01') +
-        merchantAccountInfo +
-        emvField('52', '0000') +
-        emvField('53', '986') +
-        transactionAmount +
-        emvField('58', 'BR') +
-        emvField('59', name) +
-        emvField('60', city) +
-        emvField('62', emvField('05', cleanTxid)) +
-        '6304';
-
-      return withoutCrc + calcPixCRC16(withoutCrc);
+      for (let i = 0; i < raw.length; i++) { crc ^= raw.charCodeAt(i) << 8; for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF; }
+      return raw + crc.toString(16).toUpperCase().padStart(4, '0');
     }
 
     function openReceiptModal({ ticket, sector, clientName, model, deliveryMode, deliveryAddress, deliveryTime, payMethod, items, total, frontPhoto, showPixQr }) {
-      const brand = document.getElementById('brandName').textContent.toUpperCase();
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-      document.getElementById('recBrand').textContent = brand;
-      document.getElementById('recTicketNumber').textContent = `#${String(ticket || '0000').padStart(4, '0')}`;
-      document.getElementById('recDate').textContent = dateStr;
+      document.getElementById('recBrand').textContent = document.getElementById('brandName').textContent.toUpperCase();
+      document.getElementById('recTicketNumber').textContent = `#${ticket}`;
+      document.getElementById('recDate').textContent = new Date().toLocaleString('pt-BR');
       document.getElementById('recSector').textContent = sector;
-      document.getElementById('recClient').textContent = clientName || 'Cliente';
-      document.getElementById('recModel').textContent = model || 'Veículo';
-      document.getElementById('recDeliveryMode').textContent = deliveryMode === 'ENTREGAR' ? 'ENTREGAR' : 'RETIRAR';
-
-      const infoBox = document.getElementById('recDeliveryInfoBox');
-      if (deliveryMode === 'ENTREGAR') {
-        infoBox.style.display = 'block';
-        document.getElementById('recDeliveryAddress').textContent = deliveryAddress || '-';
-        document.getElementById('recDeliveryTime').textContent = deliveryTime || '-';
-      } else {
-        infoBox.style.display = 'none';
-      }
-
+      document.getElementById('recClient').textContent = clientName;
+      document.getElementById('recModel').textContent = model;
+      document.getElementById('recDeliveryMode').textContent = deliveryMode === 'ENTREGAR' ? 'LEVA/TRAZ' : 'RETIRAR';
       document.getElementById('recPayMethod').textContent = payMethod;
       document.getElementById('recTotal').textContent = formatBRL(total);
       document.getElementById('recFrontPhotoImg').src = frontPhoto || './Logo_512.png';
-      document.getElementById('recFrontPhotoPlate').textContent = (clientName || 'CLIENTE').toUpperCase();
+      document.getElementById('recFrontPhotoPlate').textContent = clientName.toUpperCase();
       document.getElementById('recItems').innerHTML = items.map(it => `<div class="receipt-line"><span>- ${it.name}</span><span>${it.price}</span></div>`).join('');
-
       const pixSec = document.getElementById('recPixSection');
       if (showPixQr) {
-        const activeKey = sanitizePixKey(ownerPix.key || '50131307860');
         pixSec.style.display = 'block';
-        document.getElementById('recPixOwnerName').textContent = ownerPix.name || brand;
-        document.getElementById('recPixKeyText').textContent = activeKey;
+        document.getElementById('recPixOwnerName').textContent = ownerPix.name;
+        document.getElementById('recPixKeyText').textContent = ownerPix.key;
         document.getElementById('pixQrValueInput').value = Number(total).toFixed(2);
         refreshPixQrCode();
-      } else {
-        pixSec.style.display = 'none';
-      }
-
+      } else pixSec.style.display = 'none';
       document.getElementById('receiptModal').classList.add('open');
     }
-
     function refreshPixQrCode() {
       const val = parseFloat(document.getElementById('pixQrValueInput').value || 0);
-      const safeVal = isNaN(val) ? 0 : val;
-      document.getElementById('recTotal').textContent = formatBRL(safeVal);
-
-      const key = sanitizePixKey(ownerPix.key || '50131307860');
-      const receiver = ownerPix.name || document.getElementById('brandName').textContent.toUpperCase();
-      const ticketRaw = document.getElementById('recTicketNumber').textContent.replace('#', '');
-
-      const copiaCola = buildValidPixCopiaECola({
-        pixKey: key,
-        merchantName: receiver,
-        merchantCity: 'SAO PAULO',
-        amount: safeVal,
-        txid: `TKT${ticketRaw}`
-      });
-
-      document.getElementById('pixCopyPasteText').textContent = copiaCola;
-      document.getElementById('pixQrImage').src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=200x200&ecc=M&data=${encodeURIComponent(copiaCola)}`;
+      const code = buildValidPixCopiaECola({ pixKey: ownerPix.key, merchantName: ownerPix.name, amount: val, txid: document.getElementById('recTicketNumber').textContent });
+      document.getElementById('pixCopyPasteText').textContent = code;
+      document.getElementById('pixQrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(code)}`;
     }
-
-    function copyPixCopyPaste() {
-      navigator.clipboard.writeText(document.getElementById('pixCopyPasteText').textContent);
-      alert('PIX Copia e Cola copiado!');
-    }
-
-    function closeReceiptModal() {
-      document.getElementById('receiptModal').classList.remove('open');
-      openScreen('screenHome');
-    }
+    function copyPixCopyPaste() { navigator.clipboard.writeText(document.getElementById('pixCopyPasteText').textContent); alert('PIX copiado!'); }
+    function closeReceiptModal() { document.getElementById('receiptModal').classList.remove('open'); openScreen('screenHome'); }
 
     function checkAdminPassword() {
-      const pass = document.getElementById('adminPassInput').value.trim();
-      if (pass === '7847') {
-        document.getElementById('adminPassError').style.display = 'none';
+      if (document.getElementById('adminPassInput').value.trim() === '7847') {
         document.getElementById('adminLockBox').style.display = 'none';
         document.getElementById('adminPanelBox').style.display = 'block';
-        document.getElementById('ownerPixNameInput').value = ownerPix.name || '';
-        document.getElementById('ownerPixKeyInput').value = ownerPix.key || '50131307860';
-        document.getElementById('ownerPhoneInput').value = ownerPix.phone || '';
-        syncOwnerPixCardState();
-        renderDashboard();
+        document.getElementById('ownerPixNameInput').value = ownerPix.name;
+        document.getElementById('ownerPixKeyInput').value = ownerPix.key;
+        document.getElementById('ownerPhoneInput').value = ownerPix.phone;
         renderAdminList('washed_cars', document.querySelector('.admin-tab-btn'));
-      } else {
-        document.getElementById('adminPassError').style.display = 'block';
-      }
+      } else document.getElementById('adminPassError').style.display = 'block';
     }
-
     function saveOwnerPix() {
-      const n = document.getElementById('ownerPixNameInput').value.trim();
-      const k = document.getElementById('ownerPixKeyInput').value.trim();
-      const p = document.getElementById('ownerPhoneInput').value.trim();
-      if (!k) { alert('Digite a Chave PIX antes de salvar.'); return; }
-      ownerPix.name = (n || document.getElementById('brandName').textContent).toUpperCase();
-      ownerPix.key = sanitizePixKey(k);
-      ownerPix.phone = p;
-      ownerPix.configured = true;
-      ownerPix.locked = true;
-      syncToFirebase();
-      updateShareBannerVisibility();
-      syncOwnerPixCardState();
-      document.getElementById('pixSavedMsg').style.display = 'block';
+      ownerPix = { name: document.getElementById('ownerPixNameInput').value.trim() || 'DONO', key: sanitizePixKey(document.getElementById('ownerPixKeyInput').value), phone: document.getElementById('ownerPhoneInput').value.trim(), configured: true };
+      unitsCatalog[activeUnitIdx].pix = { ...ownerPix };
+      syncToFirebase(); alert('PIX salvo!');
     }
-
-    function getClientShareUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set('modo', 'cliente');
-      return url.toString();
-    }
-
-    function openShareLinkModal() {
-      document.getElementById('clientShareUrlBox').value = getClientShareUrl();
-      document.getElementById('shareLinkModal').classList.add('open');
-    }
-
+    function openShareLinkModal() { document.getElementById('clientShareUrlBox').value = getUnitShareUrl(unitsCatalog[activeUnitIdx].id); document.getElementById('shareLinkModal').classList.add('open'); }
     function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.remove('open'); }
-
-    function copyClientLink() {
-      const input = document.getElementById('clientShareUrlBox');
-      input.select();
-      navigator.clipboard.writeText(input.value);
-      alert('Link do cliente copiado! Agora é só enviar para o cliente.');
+    function copyClientLink() { navigator.clipboard.writeText(document.getElementById('clientShareUrlBox').value); alert('Link copiado!'); }
+    function sendClientLinkWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('clientShareUrlBox').value)}`, '_blank'); }
+    function renderAdminList(type, btn) {
+      if (btn) { document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      const rows = type === 'washing_cars' ? patioVehicles : deliveredVehicles;
+      document.getElementById('adminListContainer').innerHTML = rows.length ? rows.map(r => `<div class="admin-item-box"><div><strong>#${r.ticket} • ${r.clientName}</strong><br><small style="color:var(--text-muted);">${r.sector}</small></div><strong>${formatBRL(r.amount)}</strong></div>`).join('') : '<p style="font-size:12px;color:var(--text-muted);">Sem registros.</p>';
     }
-
-    function sendClientLinkWhatsApp() {
-      const brand = document.getElementById('brandName').textContent;
-      const msg = `Olá! Cadastre seu nome/telefone, acompanhe seu serviço e pague pelo link da *${brand}*:\n${getClientShareUrl()}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    function renderAdminList(filterType, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      let rows = [];
-      if (filterType === 'washed_cars') rows = deliveredVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
-      else if (filterType === 'washing_cars') rows = patioVehicles.filter(v => v.sector === 'LAVA RÁPIDO' && v.kind === 'Carro');
-      else if (filterType === 'fixed_cars') rows = deliveredVehicles.filter(v => v.sector === 'BORRACHARIA' && v.kind === 'Carro');
-      else if (filterType === 'motos_all') rows = [...patioVehicles, ...deliveredVehicles].filter(v => v.kind === 'Moto');
-
-      const container = document.getElementById('adminListContainer');
-      if (!rows.length) {
-        container.innerHTML = `<p style="font-size:12px;color:var(--text-muted);padding:8px 0;">Nenhum registro nesta categoria ainda.</p>`;
-        return;
-      }
-      container.innerHTML = rows.map(r => `
-        <div class="admin-item-box">
-          <div>
-            <strong>#${r.ticket || '0000'} • ${r.clientName || 'Cliente'}</strong> (${r.kind})<br>
-            <small style="color:var(--text-muted);">${r.sector} — ${r.services.join(', ')}</small>
-          </div>
-          <strong style="color:var(--success);">${formatBRL(r.amount)}</strong>
-        </div>
-      `).join('');
-    }
+    function openKpiModal(t) { alert(`Pátio: ${patioVehicles.length} | Entregues: ${deliveredVehicles.length}`); }
 
     async function connectBluetoothPrinter() {
-      if (!navigator.bluetooth) {
-        alert('Use o Chrome no Android para conexão Web Bluetooth direta ou use o botão Imprimir BT.');
-        return;
-      }
-      try {
-        btDevice = await navigator.bluetooth.requestDevice({
-          acceptAllDevices: true,
-          optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb']
-        });
-        const server = await btDevice.gatt.connect();
-        const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
-        btCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
-        document.getElementById('btBtn').classList.add('connected');
-        document.getElementById('btLabel').textContent = 'BT OK';
-      } catch (e) { console.log(e); }
+      if (!navigator.bluetooth) return alert('Use Chrome no Android para Web Bluetooth.');
+      btDevice = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb'] });
+      const server = await btDevice.gatt.connect();
+      const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
+      btCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
+      document.getElementById('btBtn').classList.add('connected'); document.getElementById('btLabel').textContent = 'BT OK';
     }
-
-    function buildEscPosRasterFromImage(imgElement, targetWidth = 256) {
-      const canvas = document.createElement('canvas');
-      const ratio = imgElement.naturalHeight && imgElement.naturalWidth ? imgElement.naturalHeight / imgElement.naturalWidth : 0.65;
-      const width = targetWidth - (targetWidth % 8);
-      const height = Math.max(24, Math.round(width * ratio));
-      canvas.width = width;
-      canvas.height = height;
-
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(imgElement, 0, 0, width, height);
-
-      const imgData = ctx.getImageData(0, 0, width, height).data;
-      const bytesPerRow = width / 8;
-      const raster = new Uint8Array(bytesPerRow * height);
-
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const idx = (y * width + x) * 4;
-          const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-          if (lum < 140) raster[y * bytesPerRow + (x >> 3)] |= (0x80 >> (x & 7));
-        }
-      }
-
-      const xL = bytesPerRow & 0xff, xH = (bytesPerRow >> 8) & 0xff;
-      const yL = height & 0xff, yH = (height >> 8) & 0xff;
-      const header = new Uint8Array([0x1d, 0x76, 0x30, 0x00, xL, xH, yL, yH]);
-      const combined = new Uint8Array(header.length + raster.length);
-      combined.set(header, 0);
-      combined.set(raster, header.length);
-      return combined;
-    }
-
     async function sendToBluetoothPrinter() {
-      if (btCharacteristic) {
-        const brand = document.getElementById('recBrand').textContent;
-        const ticket = document.getElementById('recTicketNumber').textContent;
-        const client = document.getElementById('recClient').textContent;
-        const model = document.getElementById('recModel').textContent;
-        const dest = document.getElementById('recDeliveryMode').textContent;
-        const end = document.getElementById('recDeliveryAddress').textContent;
-        const hrEnt = document.getElementById('recDeliveryTime').textContent;
-        const pay = document.getElementById('recPayMethod').textContent;
-        const total = document.getElementById('recTotal').textContent;
-        const extraEntrega = dest === 'ENTREGAR' ? `END: ${end}\nHORA ENT: ${hrEnt}\n` : '';
-
-        const text =
-          `\x1B\x40\x1B\x61\x01${brand}\nTICKET: ${ticket}\n--------------------------------\n` +
-          `\x1B\x61\x00CLIENTE: ${client}\nTIPO: ${model}\nDESTINO: ${dest}\n${extraEntrega}PGTO: ${pay}\nTOTAL: ${total}\n--------------------------------\n`;
-
-        const encoder = new TextEncoder();
-        await btCharacteristic.writeValue(encoder.encode(text));
-
-        try {
-          const frontImg = document.getElementById('recFrontPhotoImg');
-          if (frontImg && frontImg.complete && frontImg.naturalWidth > 0) {
-            const imgCmd = buildEscPosRasterFromImage(frontImg, 256);
-            for (let i = 0; i < imgCmd.length; i += 180) {
-              await btCharacteristic.writeValue(imgCmd.slice(i, i + 180));
-            }
-          }
-          await btCharacteristic.writeValue(encoder.encode(`\n\n\n`));
-        } catch (imgErr) { console.log(imgErr); }
-
-        alert(`Ticket ${ticket} enviado para impressora térmica Bluetooth!`);
-      } else {
-        window.print();
-      }
+      if (!btCharacteristic) return window.print();
+      const txt = `\x1B\x40${document.getElementById('recBrand').textContent}\nTICKET ${document.getElementById('recTicketNumber').textContent}\nCLIENTE: ${document.getElementById('recClient').textContent}\nTOTAL: ${document.getElementById('recTotal').textContent}\n\n\n`;
+      await btCharacteristic.writeValue(new TextEncoder().encode(txt));
     }
 
-    if (isClientMode) {
-      document.getElementById('clientPortalCard').style.display = 'block';
-      document.getElementById('washBtnSubtext').textContent = 'Ver meu serviço e pagar (PIX / Dinheiro)';
-      loadSavedClientProfile();
+    function syncToFirebase() {
+      localStorage.setItem('univ_units_v1', JSON.stringify(unitsCatalog));
+      if (rtdb) rtdb.ref('vitrine_universal_sistema').set({ unitsCatalog, patioVehicles, deliveredVehicles, ownerPix }).catch(() => {});
+    }
+    function listenFirebase() {
+      if (!rtdb) return;
+      rtdb.ref('vitrine_universal_sistema').on('value', s => {
+        const d = s.val(); if (!d) return;
+        if (Array.isArray(d.unitsCatalog) && d.unitsCatalog.length) unitsCatalog = d.unitsCatalog;
+        if (Array.isArray(d.patioVehicles)) patioVehicles = d.patioVehicles;
+        if (Array.isArray(d.deliveredVehicles)) deliveredVehicles = d.deliveredVehicles;
+        if (lojaParam) { const idx = unitsCatalog.findIndex(x => x.id === lojaParam); if (idx >= 0) activeUnitIdx = idx; }
+        applyActiveUnit(); renderDashboard();
+      });
     }
 
+    if (lojaParam) { const idx = unitsCatalog.findIndex(x => x.id === lojaParam); if (idx >= 0) activeUnitIdx = idx; }
+    populateBgSelect();
     attachWaterRippleEffects();
-    runAutoResetFor2027();
-    applyBrandAndBg(false);
+    applyActiveUnit();
     renderWashServicesByKind('Carro');
-    setupDynamicManifest(document.getElementById('brandName').textContent);
     renderDashboard();
-    listenFirebaseUpdates();
+    listenFirebase();
 
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       window.addEventListener('load', () => {
