@@ -10,6 +10,8 @@
   <link id="faviconLink" rel="icon" type="image/png" href="./Logo_192.png">
   <link rel="apple-touch-icon" href="./Logo_192.png">
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -282,6 +284,26 @@
       .receipt-actions { display: none; }
       .receipt-paper { box-shadow: none; max-width: 58mm; width: 58mm; }
     }
+  
+    .unit-details { background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: 14px; padding: 12px; margin: 0 2px 10px; }
+    .unit-details h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .unit-details .ud-row { font-size: 12.5px; color: var(--text-muted); margin: 3px 0; line-height: 1.45; }
+    .unit-details .ud-dist { display: inline-block; background: rgba(0,230,118,0.18); color: #69F0AE; border: 1px solid rgba(0,230,118,0.45); font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 50px; margin: 4px 0 6px; }
+    .ud-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .ud-btn { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--glass-border); color: #fff; background: rgba(255,255,255,0.08); cursor: pointer; }
+    .ud-btn.whats { background: #1EBE5D; border-color: #1EBE5D; }
+    .ud-btn.call { background: rgba(0,212,255,0.22); border-color: var(--primary); }
+    .ud-btn.route { background: rgba(245,183,0,0.20); border-color: var(--accent); }
+    .ud-btn[hidden] { display: none; }
+    .mini-map-wrap { margin: 0 2px 4px; }
+    .mini-map-wrap h4 { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .mini-map-wrap p { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+    #unitMiniMap { height: 240px; border-radius: 14px; border: 1px solid var(--glass-border); z-index: 1; background: #1A1F2C; }
+    .lava-pin { background: #00D4FF; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); width: 22px; height: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; }
+    .lava-pin span { transform: rotate(45deg); font-size: 11px; }
+    .lava-pin.active { background: #F5B700; width: 30px; height: 30px; }
+    .lava-pin.active span { font-size: 15px; }
+    .leaflet-popup-content { font-size: 12.5px; }
   </style>
 </head>
 <body>
@@ -356,6 +378,20 @@
 
       <div id="unitInfoLine" style="font-size:11px; color:var(--text-muted); margin:0 2px 10px; display:none;"></div>
 
+      <div class="unit-details" id="unitDetailsCard">
+        <h3 id="udName">Lava-rápido</h3>
+        <span class="ud-dist" id="udDistance">📍 Calculando distância…</span>
+        <div class="ud-row" id="udAddress"></div>
+        <div class="ud-row" id="udInfo"></div>
+        <div class="ud-row" id="udPhone"></div>
+        <div class="ud-actions">
+          <a class="ud-btn whats" id="udWhatsBtn" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="ud-btn call" id="udCallBtn">📞 Ligar</a>
+          <a class="ud-btn route" id="udRouteBtn" target="_blank" rel="noopener">🧭 Como chegar</a>
+          <button type="button" class="ud-btn" id="udGeoBtn" onclick="requestUserGeo()">🎯 Minha localização</button>
+        </div>
+      </div>
+
       <div class="qr-unit-bar">
         <img id="unitQrCodeImg" src="" alt="QR Code da Unidade">
         <div>
@@ -368,6 +404,12 @@
             <button class="mini-action-btn finish-btn" onclick="shareCurrentUnitWhatsApp()">💬 WhatsApp</button>
           </div>
         </div>
+      </div>
+
+      <div class="mini-map-wrap">
+        <h4>🗺️ Lava-rápidos de Itaquá no mapa</h4>
+        <p>Toque num pino para ver os detalhes da unidade. Localizações aproximadas por rua/CEP.</p>
+        <div id="unitMiniMap"></div>
       </div>
     </div>
 
@@ -753,7 +795,7 @@
     }];
 
 
-    // Lava-rápidos reais de Itaquaquecetuba (pesquisa 01/01/2027). Coordenada = centro da cidade (distância aproximada).
+    // Lava-rápidos reais de Itaquaquecetuba (pesquisa 01/01/2027). Coordenadas geocodificadas por rua/CEP via OpenStreetMap/Nominatim (aproximadas).
     const ITAQUA_UNITS = [
       {
             "id": "lava-rapido-pit-stop",
@@ -761,8 +803,8 @@
             "name": "Lava Rápido Pit Stop",
             "address": "R. Assis Chateaubriand, 205, Itaquaquecetuba-SP, 08575-050",
             "info": "Ter–Sáb 8h–18h; Dom 8h–14h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.48848,
+            "lng": -46.344642,
             "photo": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -776,8 +818,8 @@
             "name": "Lava Rápido Ponto Certo",
             "address": "Av. Ver. João Fernandes da Silva, 1389, Itaquaquecetuba-SP, 08576-000",
             "info": "Seg–Sáb 8h–18h; Dom 8h–13h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.484472,
+            "lng": -46.352875,
             "photo": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -791,8 +833,8 @@
             "name": "Lava Rápido Popular",
             "address": "R. Rancho Alegre, 185, Itaquaquecetuba-SP, 08575-734",
             "info": "Todos os dias 8h–18h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.501977,
+            "lng": -46.352991,
             "photo": "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -806,8 +848,8 @@
             "name": "Lava Rápido Alvarenga",
             "address": "R. Taquarí, 61, Itaquaquecetuba-SP, 08573-690",
             "info": "Ter–Sáb 9h–17h; Dom 9h–15h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.492808,
+            "lng": -46.345943,
             "photo": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -821,8 +863,8 @@
             "name": "Lava Rápido Brilhante",
             "address": "Av. Ver. João Fernandes da Silva, 609, Itaquaquecetuba-SP, 08576-000",
             "info": "Todos os dias 8h–17h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.484472,
+            "lng": -46.352875,
             "photo": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -836,8 +878,8 @@
             "name": "Lava Rápido SBA",
             "address": "R. Rio de Janeiro, 252, Itaquaquecetuba-SP, 08572-610",
             "info": "Seg–Sáb 9h–19h; Dom 9h–16h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.500922,
+            "lng": -46.339769,
             "photo": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -851,8 +893,8 @@
             "name": "Lava-rápido Diamante",
             "address": "Estr. de Santa Isabel, 1380, Itaquaquecetuba-SP, 08576-015",
             "info": "Seg–Sáb 8h–17h; Dom 8h–18h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.465409,
+            "lng": -46.336992,
             "photo": "https://images.unsplash.com/photo-1542362567-8919db92c5b2?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -866,8 +908,8 @@
             "name": "Lava Rápido Esteticar",
             "address": "R. Cambará Orli, 867, Itaquaquecetuba-SP, 08574-150",
             "info": "Seg–Sáb 8h–17h; Dom 8h–13h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.505177,
+            "lng": -46.357039,
             "photo": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -881,8 +923,8 @@
             "name": "Lava Rápido Costacar",
             "address": "R. Umuarama, 220, Itaquaquecetuba-SP, 08575-640",
             "info": "Ter–Dom 9h–17h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.498309,
+            "lng": -46.355883,
             "photo": "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -896,8 +938,8 @@
             "name": "Lava Rápido Di Quebrada",
             "address": "R. Sorocaba, 155A, Itaquaquecetuba-SP, 08577-760",
             "info": "Sáb–Dom 8h–18h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.489794,
+            "lng": -46.368563,
             "photo": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -911,8 +953,8 @@
             "name": "Lava Rápido Estética ao Ar Livre",
             "address": "Rua Nossa Senhora da Ajuda, 143, Itaquaquecetuba-SP, 08599-030",
             "info": "Horário não informado • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.468004,
+            "lng": -46.345677,
             "photo": "https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -926,8 +968,8 @@
             "name": "Lava Rápido do Dantão",
             "address": "R. Diamantina, 453, Itaquaquecetuba-SP, 08573-080",
             "info": "Horário não informado • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.489912,
+            "lng": -46.350227,
             "photo": "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -941,8 +983,8 @@
             "name": "Lava Jato Expresso Truck",
             "address": "Rua Nossa Senhora D'Ajuda, 310, Itaquaquecetuba-SP, 08599-030",
             "info": "Seg–Sex 8h–17h; Sáb 8h–18h • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.468004,
+            "lng": -46.345677,
             "photo": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -956,8 +998,8 @@
             "name": "Parada Obrigatória – Lava Rápido & Bar",
             "address": "R. Olímpia, 76, Jardim Santa Helena, Itaquaquecetuba-SP",
             "info": "Horário não informado • Ducha carro pequeno R$25; grande R$40; Completa pequeno R$40; grande R$60; Moto R$25",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.481854,
+            "lng": -46.355835,
             "photo": "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -971,8 +1013,8 @@
             "name": "Lava Rápido Automotive",
             "address": "Estr. do Pinheirinho Novo, 3155, Itaquaquecetuba-SP",
             "info": "Horário não informado • Preços a consultar • leva e traz",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.443165,
+            "lng": -46.316855,
             "photo": "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -986,8 +1028,8 @@
             "name": "Lava Rápido do Flavinho",
             "address": "Rua 20 de Novembro, 540, Itaquaquecetuba-SP",
             "info": "Horário não informado • Preços a consultar",
-            "lat": -23.4865,
-            "lng": -46.3484,
+            "lat": -23.458834,
+            "lng": -46.320099,
             "photo": "https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=900&q=80",
             "pix": {
                   "key": "",
@@ -1000,7 +1042,13 @@
     function mergeItaquaUnits() {
       let added = 0;
       ITAQUA_UNITS.forEach(u => {
-        if (!unitsCatalog.some(x => x.id === u.id)) { unitsCatalog.push(JSON.parse(JSON.stringify(u))); added++; }
+        const existing = unitsCatalog.find(x => x.id === u.id);
+        if (!existing) { unitsCatalog.push(JSON.parse(JSON.stringify(u))); added++; }
+        else {
+          // Atualiza coordenada antiga (centro da cidade) para a geocodificada, sem apagar edições do dono.
+          if (Math.abs((existing.lat||0) + 23.4865) < 0.00001 && Math.abs((existing.lng||0) + 46.3484) < 0.00001) { existing.lat = u.lat; existing.lng = u.lng; }
+          if (!existing.info && u.info) existing.info = u.info;
+        }
       });
       return added;
     }
@@ -1065,13 +1113,87 @@
       if (isClientMode) u.searchParams.set('modo', 'cliente');
       return u.toString();
     }
-    function calcDistanceLabel(u) {
-      if (!userCoords || !u.lat || !u.lng) return 'Perto';
+    const ITAQUA_CENTER = { lat: -23.4865, lng: -46.3484 };
+    function calcDistanceKm(u, from) {
+      if (!u || !u.lat || !u.lng || !from) return null;
       const R = 6371;
-      const dLat = (u.lat - userCoords.lat) * Math.PI / 180;
-      const dLng = (u.lng - userCoords.lng) * Math.PI / 180;
-      const a = Math.sin(dLat/2)**2 + Math.cos(userCoords.lat*Math.PI/180)*Math.cos(u.lat*Math.PI/180)*Math.sin(dLng/2)**2;
-      return `${(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1)} km`;
+      const dLat = (u.lat - from.lat) * Math.PI / 180;
+      const dLng = (u.lng - from.lng) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(from.lat*Math.PI/180)*Math.cos(u.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    }
+    function fmtKm(km) { return km == null ? '' : (km < 1 ? Math.round(km*1000) + ' m' : km.toFixed(1).replace('.', ',') + ' km'); }
+    function calcDistanceLabel(u) {
+      if (userCoords) { const km = calcDistanceKm(u, userCoords); return km == null ? 'Perto de você' : 'Perto de você: ' + fmtKm(km); }
+      const km = calcDistanceKm(u, ITAQUA_CENTER);
+      return km == null ? 'Itaquá' : '≈ ' + fmtKm(km) + ' do centro';
+    }
+    function unitPhoneDigits(u) {
+      let d = String((u && u.pix && u.pix.phone) || (u && u.phone) || '').replace(/\D/g, '');
+      if (d && d.length <= 9) d = '5511' + d; // Itaquá é DDD 11
+      else if (d && d.length <= 11) d = '55' + d;
+      return d;
+    }
+    function fmtPhone(u) {
+      const d = unitPhoneDigits(u); if (!d) return '';
+      const local = d.slice(4);
+      return '(11) ' + (local.length === 9 ? local.slice(0,5) + '-' + local.slice(5) : local.slice(0,4) + '-' + local.slice(4));
+    }
+    function renderUnitDetails(u) {
+      const name = document.getElementById('udName'); if (!name) return;
+      name.textContent = u.name || 'Lava-rápido';
+      document.getElementById('udDistance').textContent = '📍 ' + calcDistanceLabel(u) + (userCoords ? '' : ' (aprox. — toque em Minha localização)');
+      document.getElementById('udAddress').textContent = u.address ? '🏠 ' + u.address : '';
+      const info = String(u.info || '').replace(/preço não informado/gi, 'Preços a consultar');
+      document.getElementById('udInfo').textContent = info ? '🕒 ' + info : '🕒 Horário e preços a consultar';
+      const phone = fmtPhone(u);
+      document.getElementById('udPhone').textContent = phone ? '📞 ' + phone : '';
+      const digits = unitPhoneDigits(u);
+      const whats = document.getElementById('udWhatsBtn');
+      const call = document.getElementById('udCallBtn');
+      if (digits) {
+        whats.hidden = false; call.hidden = false;
+        whats.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Olá! Vi o ' + (u.name||'lava-rápido') + ' no aplicativo Megatron Pit Stop e quero saber sobre lavagem.');
+        call.href = 'tel:+' + digits;
+      } else { whats.hidden = true; call.hidden = true; }
+      document.getElementById('udRouteBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((u.lat && u.lng) ? (u.lat + ',' + u.lng) : (u.address || 'Itaquaquecetuba, SP'));
+      document.getElementById('udGeoBtn').hidden = !!userCoords;
+    }
+    let unitMap = null, unitMapMarkers = [], userMapMarker = null;
+    function selectUnitByIndex(idx, scroll) {
+      if (idx < 0 || idx >= unitsCatalog.length) return;
+      activeUnitIdx = idx; applyActiveUnit();
+      if (scroll) { const c = document.getElementById('unitDetailsCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    function initUnitMiniMap() {
+      const el = document.getElementById('unitMiniMap');
+      if (!el || unitMap) return;
+      if (typeof L === 'undefined') { el.innerHTML = '<p style="padding:14px;font-size:12px;color:var(--text-muted);">Mapa indisponível sem internet. Use as setas do carrossel para ver cada lava-rápido.</p>'; return; }
+      unitMap = L.map(el, { scrollWheelZoom: false }).setView([ITAQUA_CENTER.lat, ITAQUA_CENTER.lng], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(unitMap);
+      renderUnitMapMarkers(true);
+      setTimeout(() => unitMap && unitMap.invalidateSize(), 350);
+    }
+    function renderUnitMapMarkers(fit) {
+      if (!unitMap || typeof L === 'undefined') return;
+      unitMapMarkers.forEach(m => unitMap.removeLayer(m)); unitMapMarkers = [];
+      const bounds = [];
+      unitsCatalog.forEach((u, idx) => {
+        if (!u.lat || !u.lng) return;
+        const active = idx === activeUnitIdx;
+        const icon = L.divIcon({ className: '', html: '<div class="lava-pin' + (active ? ' active' : '') + '"><span>💧</span></div>', iconSize: active ? [30,30] : [22,22], iconAnchor: active ? [15,28] : [11,20] });
+        const marker = L.marker([u.lat, u.lng], { icon }).addTo(unitMap)
+          .bindPopup('<strong>' + String(u.name||'').replace(/</g,'&lt;') + '</strong><br>' + String(u.address||'').replace(/</g,'&lt;') + '<br>' + calcDistanceLabel(u));
+        marker.on('click', () => selectUnitByIndex(idx, true));
+        unitMapMarkers.push(marker); bounds.push([u.lat, u.lng]);
+      });
+      if (userCoords) {
+        if (userMapMarker) unitMap.removeLayer(userMapMarker);
+        userMapMarker = L.circleMarker([userCoords.lat, userCoords.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#2979FF', fillOpacity: 1 }).addTo(unitMap).bindPopup('Você está aqui');
+      }
+      if (fit && bounds.length) unitMap.fitBounds(bounds, { padding: [24,24] });
+      const active = unitsCatalog[activeUnitIdx];
+      if (!fit && active && active.lat && active.lng) unitMap.panTo([active.lat, active.lng]);
     }
     function applyActiveUnit() {
       const u = unitsCatalog[activeUnitIdx] || unitsCatalog[0];
@@ -1090,11 +1212,22 @@
       if (u.pix && u.pix.key) ownerPix = { ...ownerPix, ...u.pix };
       applyBrandAndBg(false);
       document.getElementById('brandName').textContent = u.name;
+      renderUnitDetails(u);
+      renderUnitMapMarkers(false);
     }
     function stepUnitCarousel(dir) { activeUnitIdx = (activeUnitIdx + dir + unitsCatalog.length) % unitsCatalog.length; applyActiveUnit(); }
     function requestUserGeo() {
-      if (!navigator.geolocation) return alert('GPS indisponível.');
-      navigator.geolocation.getCurrentPosition(p => { userCoords = { lat: p.coords.latitude, lng: p.coords.longitude }; applyActiveUnit(); }, () => alert('Permita o GPS.'));
+      if (!navigator.geolocation) return alert('GPS indisponível neste aparelho.');
+      navigator.geolocation.getCurrentPosition(
+        p => { userCoords = { lat: p.coords.latitude, lng: p.coords.longitude }; applyActiveUnit(); },
+        () => alert('Permita a localização para ver a distância até você.'),
+        { enableHighAccuracy: true, timeout: 10000 });
+    }
+    function tryGeoIfAlreadyAllowed() {
+      if (!navigator.geolocation || !navigator.permissions || !navigator.permissions.query) return;
+      navigator.permissions.query({ name: 'geolocation' }).then(st => {
+        if (st.state === 'granted') navigator.geolocation.getCurrentPosition(p => { userCoords = { lat: p.coords.latitude, lng: p.coords.longitude }; applyActiveUnit(); }, () => {});
+      }).catch(() => {});
     }
     function copyCurrentUnitQrLink() { navigator.clipboard.writeText(getUnitShareUrl(unitsCatalog[activeUnitIdx].id)); alert('Link copiado!'); }
     function shareCurrentUnitWhatsApp() {
@@ -1408,6 +1541,8 @@
     populateBgSelect();
     attachWaterRippleEffects();
     applyActiveUnit();
+    initUnitMiniMap();
+    tryGeoIfAlreadyAllowed();
     renderWashServicesByKind('Carro');
     renderDashboard();
     syncToFirebase();
@@ -1421,4 +1556,3 @@
   </script>
 </body>
 </html>
-<script>(function(){var r=function(n){if(n.nodeType===3){if(/preço não informado/i.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/preço não informado/gi,'Preços a consultar');}else if(n.childNodes){n.childNodes.forEach(r);}};var f=function(){r(document.body);};f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
