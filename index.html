@@ -34,13 +34,7 @@
       --primary-glow: rgba(255, 107, 0, 0.35);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
@@ -61,11 +55,9 @@
         url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1080&q=80');
     }
 
-    body.client-mode .owner-only {
-      display: none !important;
-    }
+    body.client-mode .owner-only { display: none !important; }
 
-    /* Efeito de poça d'água ao tocar em botões / controles */
+    /* Efeito de poça d'água */
     .water-ripple-host { position: relative; overflow: hidden; }
     .water-puddle-wave {
       position: absolute; border-radius: 50%; pointer-events: none;
@@ -82,16 +74,10 @@
       animation: waterRingOut 0.78s ease-out forwards;
       z-index: 24;
     }
-    @keyframes waterPuddleExpand {
-      0% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.12); }
-      100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); }
-    }
-    @keyframes waterRingOut {
-      0% { opacity: 0.85; transform: translate(-50%,-50%) scale(0.2); }
-      100% { opacity: 0; transform: translate(-50%,-50%) scale(3.5); }
-    }
+    @keyframes waterPuddleExpand { 0% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.12); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); } }
+    @keyframes waterRingOut { 0% { opacity: 0.85; transform: translate(-50%,-50%) scale(0.2); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(3.5); } }
 
-    /* Balde de água no meio da tela */
+    /* Balde de água */
     .bucket-splash-overlay {
       position: fixed; inset: 0; z-index: 400; pointer-events: none;
       display: none; align-items: center; justify-content: center; overflow: hidden;
@@ -101,46 +87,14 @@
     .bucket-splash-overlay.active { display: flex; animation: splashFadeScreen 1.05s ease forwards; }
     @keyframes splashFadeScreen { 0%{opacity:0} 15%{opacity:1} 75%{opacity:1} 100%{opacity:0} }
     .bucket-rig { position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
-    .water-bucket-emoji {
-      position: absolute; top: 24px; right: 36px; font-size: 76px; z-index: 4;
-      animation: bucketDumpAnim 0.98s cubic-bezier(0.22,0.9,0.3,1) forwards;
-    }
-    @keyframes bucketDumpAnim {
-      0% { transform: translate(75px,-95px) rotate(-18deg) scale(0.8); opacity: 0; }
-      25% { transform: translate(12px,-18px) rotate(-52deg) scale(1.08); opacity: 1; }
-      60% { transform: translate(-8px,-6px) rotate(-118deg) scale(1.12); opacity: 1; }
-      100% { transform: translate(-24px,24px) rotate(-135deg) scale(0.95); opacity: 0; }
-    }
-    .water-torrent {
-      position: absolute; left: 38px; top: 86px; width: 145px; height: 155px;
-      border-radius: 36% 64% 58% 42%;
-      background: radial-gradient(circle at 65% 22%, rgba(255,255,255,0.95) 0%, rgba(125,236,255,0.85) 35%, rgba(0,168,255,0.72) 72%, transparent 100%);
-      animation: waterTorrentPour 0.95s ease-out forwards; z-index: 3;
-    }
-    @keyframes waterTorrentPour {
-      0% { opacity: 0; transform: scale(0.15,0.1) rotate(24deg); }
-      35% { opacity: 0.96; transform: scale(1.12,1.12) rotate(6deg); }
-      100% { opacity: 0; transform: scale(1.85,1.45) rotate(-14deg); }
-    }
-    .water-flood-pool {
-      position: absolute; bottom: 24px; left: 50%; width: 240px; height: 92px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(0,212,255,0.65) 45%, transparent 100%);
-      transform: translateX(-50%) scale(0.2); animation: floodPoolWave 0.98s ease-out forwards; z-index: 2;
-    }
-    @keyframes floodPoolWave {
-      0% { opacity: 0; transform: translateX(-50%) scale(0.2); }
-      35% { opacity: 0.95; transform: translateX(-50%) scale(1.05); }
-      100% { opacity: 0; transform: translateX(-50%) scale(2.35); }
-    }
-    .water-droplet {
-      position: absolute; width: 14px; height: 14px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff, #00d4ff);
-      animation: dropletBurst 0.82s ease-out forwards; z-index: 5;
-    }
-    @keyframes dropletBurst {
-      0% { opacity: 1; transform: translate(0,0) scale(0.6); }
-      100% { opacity: 0; transform: translate(var(--dx,0px), var(--dy,90px)) scale(1.25); }
-    }
+    .water-bucket-emoji { position: absolute; top: 24px; right: 36px; font-size: 76px; z-index: 4; animation: bucketDumpAnim 0.98s cubic-bezier(0.22,0.9,0.3,1) forwards; }
+    @keyframes bucketDumpAnim { 0% { transform: translate(75px,-95px) rotate(-18deg) scale(0.8); opacity: 0; } 25% { transform: translate(12px,-18px) rotate(-52deg) scale(1.08); opacity: 1; } 60% { transform: translate(-8px,-6px) rotate(-118deg) scale(1.12); opacity: 1; } 100% { transform: translate(-24px,24px) rotate(-135deg) scale(0.95); opacity: 0; } }
+    .water-torrent { position: absolute; left: 38px; top: 86px; width: 145px; height: 155px; border-radius: 36% 64% 58% 42%; background: radial-gradient(circle at 65% 22%, rgba(255,255,255,0.95) 0%, rgba(125,236,255,0.85) 35%, rgba(0,168,255,0.72) 72%, transparent 100%); animation: waterTorrentPour 0.95s ease-out forwards; z-index: 3; }
+    @keyframes waterTorrentPour { 0% { opacity: 0; transform: scale(0.15,0.1) rotate(24deg); } 35% { opacity: 0.96; transform: scale(1.12,1.12) rotate(6deg); } 100% { opacity: 0; transform: scale(1.85,1.45) rotate(-14deg); } }
+    .water-flood-pool { position: absolute; bottom: 24px; left: 50%; width: 240px; height: 92px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(0,212,255,0.65) 45%, transparent 100%); transform: translateX(-50%) scale(0.2); animation: floodPoolWave 0.98s ease-out forwards; z-index: 2; }
+    @keyframes floodPoolWave { 0% { opacity: 0; transform: translateX(-50%) scale(0.2); } 35% { opacity: 0.95; transform: translateX(-50%) scale(1.05); } 100% { opacity: 0; transform: translateX(-50%) scale(2.35); } }
+    .water-droplet { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #00d4ff); animation: dropletBurst 0.82s ease-out forwards; z-index: 5; }
+    @keyframes dropletBurst { 0% { opacity: 1; transform: translate(0,0) scale(0.6); } 100% { opacity: 0; transform: translate(var(--dx,0px), var(--dy,90px)) scale(1.25); } }
 
     .demo-toolbar {
       background: rgba(20, 25, 36, 0.78); backdrop-filter: blur(12px);
@@ -175,13 +129,13 @@
     .brand-title h1 { font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
     .brand-title p { font-size: 11px; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
 
-    /* Vitrine carrossel (inspirada em 24593.jpg) */
+    /* Vitrine carrossel */
     .showcase-card {
       background: linear-gradient(180deg, rgba(22,26,37,0.88), rgba(14,18,27,0.94));
       border: 1.5px solid rgba(245,183,0,0.55); border-radius: 20px; padding: 12px; margin-bottom: 12px;
     }
     .carousel-stage { position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-    .carousel-side { width: 52px; height: 165px; border-radius: 12px; overflow: hidden; opacity: 0.45; border: 1px solid var(--glass-border); cursor: pointer; flex-shrink: 0; }
+    .carousel-side { width: 52px; height: 165px; border-radius: 12px; overflow: hidden; opacity: 0.45; border: 1px solid var(--glass-border); cursor: pointer; flex-shrink: 0; background: rgba(255,255,255,0.04); }
     .carousel-side img { width: 100%; height: 100%; object-fit: cover; }
     .carousel-center { position: relative; flex: 1; height: 200px; border-radius: 16px; overflow: hidden; border: 2px solid var(--accent); }
     .carousel-center img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -204,7 +158,7 @@
     }
     .qr-unit-bar img { width: 76px; height: 76px; border-radius: 8px; background: #fff; padding: 3px; }
 
-    /* Relógio flutuante arrastável */
+    /* Relógio flutuante */
     .draggable-clock-widget {
       position: fixed; right: 14px; bottom: 72px; z-index: 95; max-width: 175px; padding: 8px 11px;
       border-radius: 14px; cursor: grab; user-select: none; touch-action: none; backdrop-filter: blur(14px);
@@ -219,18 +173,12 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-    .kpi-card {
-      background: var(--glass-card); backdrop-filter: blur(12px); border: 1px solid var(--glass-border);
-      border-radius: 14px; padding: 11px 7px; text-align: center; cursor: pointer;
-    }
+    .kpi-card { background: var(--glass-card); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 14px; padding: 11px 7px; text-align: center; cursor: pointer; }
     .kpi-card strong { display: block; font-family: 'Exo 2', sans-serif; font-size: 19px; font-weight: 800; }
     .kpi-card span { font-size: 11px; color: var(--text-muted); }
 
     .main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .glass-action-btn {
-      border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-      cursor: pointer; text-align: left; backdrop-filter: blur(14px); color: #fff;
-    }
+    .glass-action-btn { border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; cursor: pointer; text-align: left; backdrop-filter: blur(14px); color: #fff; }
     .btn-wash-glass { background: linear-gradient(145deg, rgba(0,212,255,0.24), rgba(22,29,44,0.56)); border: 1px solid rgba(0,212,255,0.5); }
     .btn-tire-glass { background: linear-gradient(145deg, rgba(255,107,0,0.25), rgba(34,25,20,0.56)); border: 1px solid rgba(255,107,0,0.5); }
     .glass-action-btn .badge-icon { font-size: 24px; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; }
@@ -307,7 +255,6 @@
     .detail-photos-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
     .detail-photo-box { position: relative; background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden; text-align: center; }
     .detail-photo-box img { width: 100%; height: 150px; object-fit: cover; display: block; }
-    .btn-del-photo-lock { position: absolute; top: 6px; right: 6px; background: rgba(220,38,38,0.9); color: #fff; border: none; border-radius: 6px; padding: 4px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
 
     .receipt-paper { background: #FFFDF7; color: #111; width: 100%; max-width: 330px; padding: 18px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; max-height: 90vh; overflow-y: auto; }
     .receipt-paper h4 { text-align: center; font-size: 15px; font-weight: 700; }
@@ -391,7 +338,7 @@
       <span style="font-size: 10px; color: var(--success); font-weight: 700;" id="dbSyncBadge">● FIREBASE</span>
     </header>
 
-    <!-- VITRINE EM CARROSSEL (BASE 24593.jpg) -->
+    <!-- VITRINE EM CARROSSEL -->
     <div class="showcase-card">
       <div class="carousel-stage">
         <button class="carousel-side" onclick="stepUnitCarousel(-1)"><img id="sidePrevUnitImg" src="" alt=""></button>
@@ -492,7 +439,7 @@
       </div>
     </section>
 
-    <!-- TELA 3: ENTRADA LAVA RÁPIDO (COM FOTO DA FRENTE/PLACA) -->
+    <!-- TELA 3: ENTRADA LAVA RÁPIDO -->
     <section id="screenWashEntry" class="screen">
       <div class="sub-header">
         <button class="btn-back" onclick="openScreen('screenWashHub')">←</button>
@@ -693,7 +640,7 @@
     <button class="nav-btn owner-only" id="navAdmin" onclick="openScreen('screenAdmin')"><span>🛡️</span><span>Admin</span></button>
   </nav>
 
-  <!-- Modal Cadastrar Novo Lava-Rápido (com 8 fundos) -->
+  <!-- Modal Cadastrar Novo Lava-Rápido -->
   <div class="modal-overlay" id="registerUnitModal">
     <div class="glass-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -751,10 +698,6 @@
       <div class="receipt-line"><span>CLIENTE:</span><strong id="recClient">Cliente</strong></div>
       <div class="receipt-line"><span>TIPO:</span><span id="recModel">Carro</span></div>
       <div class="receipt-line"><span>DESTINO:</span><strong id="recDeliveryMode">RETIRAR</strong></div>
-      <div id="recDeliveryInfoBox" style="display:none; font-size:11px;">
-        <div><strong>END.:</strong> <span id="recDeliveryAddress"></span></div>
-        <div><strong>HORA:</strong> <span id="recDeliveryTime"></span></div>
-      </div>
       <div class="receipt-line"><span>PAGAMENTO:</span><strong id="recPayMethod">PIX</strong></div>
       <div class="receipt-front-photo-box">
         <img id="recFrontPhotoImg" src="" alt="Frente com Placa">
@@ -807,7 +750,7 @@
       pix: { key: '50131307860', name: 'MEGATRON PIT STOP', phone: '' }
     }];
 
-    let unitsCatalog = JSON.parse(localStorage.getItem('univ_units_v1') || 'null') || DEFAULT_UNIT_SEED;
+    let unitsCatalog = JSON.parse(localStorage.getItem('univ_units_v2') || 'null') || DEFAULT_UNIT_SEED;
     let activeUnitIdx = 0;
     let uploadedUnitPhoto = '';
 
@@ -835,7 +778,6 @@
       const target = document.getElementById('newUnitBgSelect');
       target.innerHTML = Array.from(sel.options).map(o => `<option value="${o.value}">${o.textContent}</option>`).join('');
     }
-
     function openRegisterUnitModal() { document.getElementById('registerUnitModal').classList.add('open'); }
     function closeRegisterUnitModal() { document.getElementById('registerUnitModal').classList.remove('open'); }
     function handleNewUnitPhotoFile(inp) {
@@ -844,40 +786,29 @@
       r.onload = e => { uploadedUnitPhoto = e.target.result; };
       r.readAsDataURL(inp.files[0]);
     }
-
     function saveNewUnitToShowcase() {
       const name = document.getElementById('newUnitName').value.trim();
       const address = document.getElementById('newUnitAddress').value.trim();
       if (!name || !address) return alert('Preencha nome e endereço.');
       const bgVal = document.getElementById('newUnitBgSelect').value;
       const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + String(Date.now()).slice(-4);
-      const unit = {
-        id,
-        brandOptionValue: bgVal,
-        name,
-        address,
-        lat: userCoords ? userCoords.lat : -23.4865,
-        lng: userCoords ? userCoords.lng : -46.3484,
+      unitsCatalog.unshift({
+        id, brandOptionValue: bgVal, name, address,
+        lat: userCoords ? userCoords.lat : -23.4865, lng: userCoords ? userCoords.lng : -46.3484,
         photo: uploadedUnitPhoto || document.getElementById('newUnitPhotoUrl').value.trim() || './Logo_512.png',
         pix: { key: sanitizePixKey(document.getElementById('newUnitPix').value || '50131307860'), name: name.toUpperCase(), phone: document.getElementById('newUnitPhone').value.trim() }
-      };
-      unitsCatalog.unshift(unit);
-      activeUnitIdx = 0;
-      uploadedUnitPhoto = '';
-      localStorage.setItem('univ_units_v1', JSON.stringify(unitsCatalog));
-      syncToFirebase();
-      applyActiveUnit();
-      closeRegisterUnitModal();
+      });
+      activeUnitIdx = 0; uploadedUnitPhoto = '';
+      localStorage.setItem('univ_units_v2', JSON.stringify(unitsCatalog));
+      syncToFirebase(); applyActiveUnit(); closeRegisterUnitModal();
       alert(`Lava-rápido "${name}" cadastrado! QR Code próprio gerado.`);
     }
-
     function getUnitShareUrl(id) {
       const u = new URL(window.location.href);
       u.searchParams.set('loja', id);
       if (isClientMode) u.searchParams.set('modo', 'cliente');
       return u.toString();
     }
-
     function calcDistanceLabel(u) {
       if (!userCoords || !u.lat || !u.lng) return 'Perto';
       const R = 6371;
@@ -886,12 +817,10 @@
       const a = Math.sin(dLat/2)**2 + Math.cos(userCoords.lat*Math.PI/180)*Math.cos(u.lat*Math.PI/180)*Math.sin(dLng/2)**2;
       return `${(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1)} km`;
     }
-
     function applyActiveUnit() {
       const u = unitsCatalog[activeUnitIdx] || unitsCatalog[0];
       const prev = unitsCatalog[(activeUnitIdx - 1 + unitsCatalog.length) % unitsCatalog.length];
       const next = unitsCatalog[(activeUnitIdx + 1) % unitsCatalog.length];
-
       document.getElementById('brandSelector').value = u.brandOptionValue;
       document.getElementById('brandName').textContent = u.name;
       document.getElementById('centerUnitFrontImg').src = u.photo;
@@ -904,46 +833,27 @@
       applyBrandAndBg(false);
       document.getElementById('brandName').textContent = u.name;
     }
-
-    function stepUnitCarousel(dir) {
-      activeUnitIdx = (activeUnitIdx + dir + unitsCatalog.length) % unitsCatalog.length;
-      applyActiveUnit();
-    }
-
+    function stepUnitCarousel(dir) { activeUnitIdx = (activeUnitIdx + dir + unitsCatalog.length) % unitsCatalog.length; applyActiveUnit(); }
     function requestUserGeo() {
       if (!navigator.geolocation) return alert('GPS indisponível.');
-      navigator.geolocation.getCurrentPosition(p => {
-        userCoords = { lat: p.coords.latitude, lng: p.coords.longitude };
-        applyActiveUnit();
-      }, () => alert('Permita o GPS para calcular a distância.'));
+      navigator.geolocation.getCurrentPosition(p => { userCoords = { lat: p.coords.latitude, lng: p.coords.longitude }; applyActiveUnit(); }, () => alert('Permita o GPS.'));
     }
-
-    function copyCurrentUnitQrLink() {
-      navigator.clipboard.writeText(getUnitShareUrl(unitsCatalog[activeUnitIdx].id));
-      alert('Link do QR Code da unidade copiado!');
-    }
-
+    function copyCurrentUnitQrLink() { navigator.clipboard.writeText(getUnitShareUrl(unitsCatalog[activeUnitIdx].id)); alert('Link copiado!'); }
     function shareCurrentUnitWhatsApp() {
       const u = unitsCatalog[activeUnitIdx];
-      const msg = `Veja o *${u.name}* (${u.address}) — retirar ou leva-e-traz:\n${getUnitShareUrl(u.id)}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(`Veja o *${u.name}* (${u.address}):\n${getUnitShareUrl(u.id)}`)}`, '_blank');
     }
 
     function attachWaterRippleEffects() {
       const sel = 'button, .kpi-card, .glass-action-btn, .big-gate-btn, .check-item, .queue-card-top, .admin-item-box, .single-photo-banner';
       document.addEventListener('pointerdown', e => {
-        const host = e.target.closest(sel);
-        if (!host) return;
+        const host = e.target.closest(sel); if (!host) return;
         host.classList.add('water-ripple-host');
         const r = host.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
         const size = Math.max(44, Math.min(r.width, r.height) * 0.65);
-        const wave = document.createElement('span');
-        wave.className = 'water-puddle-wave';
-        wave.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;`;
-        const ring = document.createElement('span');
-        ring.className = 'water-puddle-ring';
-        ring.style.cssText = `left:${x}px;top:${y}px;width:${size*0.8}px;height:${size*0.8}px;`;
+        const wave = document.createElement('span'); wave.className = 'water-puddle-wave'; wave.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;`;
+        const ring = document.createElement('span'); ring.className = 'water-puddle-ring'; ring.style.cssText = `left:${x}px;top:${y}px;width:${size*0.8}px;height:${size*0.8}px;`;
         host.append(ring, wave);
         setTimeout(() => { wave.remove(); ring.remove(); }, 820);
       }, { passive: true });
@@ -954,8 +864,7 @@
       const rig = document.getElementById('waterBucketRig');
       rig.querySelectorAll('.water-droplet').forEach(d => d.remove());
       for (let i = 0; i < 18; i++) {
-        const drop = document.createElement('span');
-        drop.className = 'water-droplet';
+        const drop = document.createElement('span'); drop.className = 'water-droplet';
         const ang = (Math.PI * 2 * i) / 18;
         drop.style.left = '120px'; drop.style.top = '120px';
         drop.style.setProperty('--dx', `${(Math.cos(ang)*110).toFixed(0)}px`);
@@ -983,10 +892,7 @@
       if (shouldSync) syncToFirebase();
     }
 
-    function handleWashMainClick() {
-      triggerWaterBucketSplash(() => openScreen(isClientMode ? 'screenClientGallery' : 'screenWashHub'));
-    }
-
+    function handleWashMainClick() { triggerWaterBucketSplash(() => openScreen(isClientMode ? 'screenClientGallery' : 'screenWashHub')); }
     function openScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
@@ -1003,26 +909,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleDeliveryFields() {
-      document.getElementById('washDeliveryDetails').style.display = document.getElementById('washDeliveryMode').value === 'ENTREGAR' ? 'block' : 'none';
-    }
-    function onWashKindChange() {
-      const k = document.getElementById('washVehicleKind').value;
-      document.getElementById('washCustomKindBox').style.display = k === 'OUTRO' ? 'block' : 'none';
-      renderWashServicesByKind(k === 'Moto' ? 'Moto' : 'Carro');
-    }
-    function getEffectiveWashKind() {
-      const k = document.getElementById('washVehicleKind').value;
-      return k === 'OUTRO' ? (document.getElementById('washCustomKindInput').value.trim() || 'Outro Veículo') : k;
-    }
+    function toggleDeliveryFields() { document.getElementById('washDeliveryDetails').style.display = document.getElementById('washDeliveryMode').value === 'ENTREGAR' ? 'block' : 'none'; }
+    function onWashKindChange() { const k = document.getElementById('washVehicleKind').value; document.getElementById('washCustomKindBox').style.display = k === 'OUTRO' ? 'block' : 'none'; renderWashServicesByKind(k === 'Moto' ? 'Moto' : 'Carro'); }
+    function getEffectiveWashKind() { const k = document.getElementById('washVehicleKind').value; return k === 'OUTRO' ? (document.getElementById('washCustomKindInput').value.trim() || 'Outro Veículo') : k; }
     function renderWashServicesByKind(baseKind) {
       const base = baseKind === 'Moto'
         ? [{ name: 'Ducha Simples (Moto)', price: 20, checked: true }, { name: 'Completa (Moto)', price: 30, checked: false }]
         : [{ name: 'Ducha Simples', price: 30, checked: false }, { name: 'Lavagem Completa', price: 60, checked: true }, { name: 'Higienização', price: 130, checked: false }];
       const all = [...base, ...extraWashServices];
-      document.getElementById('washServicesContainer').innerHTML = all.map(it => `
-        <label class="check-item"><div class="check-left"><input type="checkbox" value="${it.price}" data-name="${it.name}" onchange="calcWashTotal()" ${it.checked ? 'checked' : ''}><span>${it.name}</span></div><span class="check-price">R$ ${Number(it.price).toFixed(0)}</span></label>
-      `).join('');
+      document.getElementById('washServicesContainer').innerHTML = all.map(it => `<label class="check-item"><div class="check-left"><input type="checkbox" value="${it.price}" data-name="${it.name}" onchange="calcWashTotal()" ${it.checked ? 'checked' : ''}><span>${it.name}</span></div><span class="check-price">R$ ${Number(it.price).toFixed(0)}</span></label>`).join('');
       calcWashTotal();
     }
     function addCustomWashService() {
@@ -1030,16 +925,10 @@
       const price = parseFloat(document.getElementById('extraWashServicePrice').value);
       if (!name || isNaN(price)) return;
       extraWashServices.push({ name, price, checked: true });
-      document.getElementById('extraWashServiceName').value = '';
-      document.getElementById('extraWashServicePrice').value = '';
+      document.getElementById('extraWashServiceName').value = ''; document.getElementById('extraWashServicePrice').value = '';
       onWashKindChange();
     }
-    function calcWashTotal() {
-      let t = 0;
-      document.querySelectorAll('#washServicesContainer input:checked').forEach(cb => t += parseFloat(cb.value));
-      document.getElementById('washTotalDisplay').textContent = formatBRL(t);
-      return t;
-    }
+    function calcWashTotal() { let t = 0; document.querySelectorAll('#washServicesContainer input:checked').forEach(cb => t += parseFloat(cb.value)); document.getElementById('washTotalDisplay').textContent = formatBRL(t); return t; }
     function previewSingleFrontPhoto(input) {
       if (!input.files || !input.files[0]) return;
       const r = new FileReader();
@@ -1049,8 +938,7 @@
         const img = document.createElement('img'); img.src = e.target.result;
         const badge = document.createElement('span'); badge.className = 'photo-badge-ok'; badge.textContent = 'FOTO OK';
         slot.append(img, badge);
-        currentFrontPhotoUrl = e.target.result;
-        currentWashPhotos.front = e.target.result;
+        currentFrontPhotoUrl = e.target.result; currentWashPhotos.front = e.target.result;
       };
       r.readAsDataURL(input.files[0]);
     }
@@ -1058,8 +946,7 @@
       const typed = document.getElementById('washClientName').value.trim().toLowerCase();
       const hint = document.getElementById('clientSyncedHint');
       const found = clientDirectory.find(c => c.name.toLowerCase().includes(typed));
-      if (typed && found && found.phone) { hint.style.display = 'block'; hint.textContent = `✅ Telefone: ${found.phone}`; }
-      else hint.style.display = 'none';
+      if (typed && found && found.phone) { hint.style.display = 'block'; hint.textContent = `✅ Telefone: ${found.phone}`; } else hint.style.display = 'none';
     }
     function formatBRL(v) { return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`; }
 
@@ -1074,16 +961,10 @@
       const ticket = String(Math.floor(1000 + Math.random() * 9000));
       const checkedNames = Array.from(document.querySelectorAll('#washServicesContainer input:checked')).map(cb => cb.dataset.name);
       const frontPhoto = currentWashPhotos.front || './Logo_512.png';
-      patioVehicles.unshift({
-        id: Date.now(), ticket, kind, clientName, deliveryMode, deliveryAddress, deliveryTime,
-        sector: 'LAVA RÁPIDO', stage: 'FILA', paid: false,
-        services: checkedNames.length ? checkedNames : ['Lavagem'], amount: total, payment: 'PIX',
-        photos: { front: frontPhoto }
-      });
+      patioVehicles.unshift({ id: Date.now(), ticket, kind, clientName, deliveryMode, deliveryAddress, deliveryTime, sector: 'LAVA RÁPIDO', stage: 'FILA', paid: false, services: checkedNames.length ? checkedNames : ['Lavagem'], amount: total, payment: 'PIX', photos: { front: frontPhoto } });
       syncToFirebase(); renderDashboard();
-      if (shouldPrint) {
-        openReceiptModal({ ticket, sector: 'ENTRADA LAVA RÁPIDO', clientName, model: kind, deliveryMode, deliveryAddress, deliveryTime, payMethod: 'AGUARDANDO', items: checkedNames.map(n => ({ name: n, price: '' })), total, frontPhoto, showPixQr: false });
-      } else openScreen('screenHome');
+      if (shouldPrint) openReceiptModal({ ticket, sector: 'ENTRADA LAVA RÁPIDO', clientName, model: kind, deliveryMode, deliveryAddress, deliveryTime, payMethod: 'AGUARDANDO', items: checkedNames.map(n => ({ name: n, price: '' })), total, frontPhoto, showPixQr: false });
+      else openScreen('screenHome');
     }
 
     function setStageFilter(s, btn) { currentStageFilter = s; document.querySelectorAll('.stage-pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderDashboard(); }
@@ -1093,22 +974,16 @@
       document.getElementById('kpiPatioCount').textContent = String(patioVehicles.length).padStart(2, '0');
       document.getElementById('kpiDeliveredCount').textContent = String(deliveredVehicles.length).padStart(2, '0');
       document.getElementById('kpiCashTotal').textContent = `R$ ${deliveredVehicles.reduce((s, x) => s + Number(x.amount || 0), 0).toFixed(0)}`;
-
       let pool = currentStageFilter === 'FILA' ? patioVehicles.filter(v => (v.stage || 'FILA') === 'FILA')
         : currentStageFilter === 'LAVANDO' ? patioVehicles.filter(v => v.stage === 'LAVANDO')
         : [...deliveredVehicles, ...patioVehicles.filter(v => v.stage === 'CONCLUIDO')];
       if (currentDeliveryFilter === 'ENTREGAR') pool = pool.filter(v => v.deliveryMode === 'ENTREGAR');
       if (currentDeliveryFilter === 'RETIRAR') pool = pool.filter(v => v.deliveryMode !== 'ENTREGAR');
-
       const el = document.getElementById('patioQueueList');
       el.innerHTML = pool.length ? pool.map(v => `
         <div class="queue-card ${v.sector === 'BORRACHARIA' ? 'tire' : ''}">
           <div class="queue-card-top" onclick="openVehicleDetailModal(${v.id})">
-            <div>
-              <span class="plate-badge">#${v.ticket} • ${v.kind} • ${v.stage || 'FILA'}</span>
-              <h4>👤 ${v.clientName}</h4>
-              <p style="font-size:12px;color:var(--text-muted);">${v.services.join(', ')} • ${v.deliveryMode === 'ENTREGAR' ? '🔄 Leva/Traz' : '🏢 Retirar'}</p>
-            </div>
+            <div><span class="plate-badge">#${v.ticket} • ${v.kind} • ${v.stage || 'FILA'}</span><h4>👤 ${v.clientName}</h4><p style="font-size:12px;color:var(--text-muted);">${v.services.join(', ')} • ${v.deliveryMode === 'ENTREGAR' ? '🔄 Leva/Traz' : '🏢 Retirar'}</p></div>
             <strong>${formatBRL(v.amount)}</strong>
           </div>
           <div class="queue-card-actions">
@@ -1121,29 +996,20 @@
     }
 
     function moveVehicleStage(id, st) { const v = patioVehicles.find(x => x.id === id); if (v) { v.stage = st; syncToFirebase(); renderDashboard(); } }
-    function toggleVehicleDelivery(id) {
-      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
-      if (!v) return;
-      v.deliveryMode = v.deliveryMode === 'ENTREGAR' ? 'RETIRAR' : 'ENTREGAR';
-      syncToFirebase(); renderDashboard();
-    }
+    function toggleVehicleDelivery(id) { const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id); if (!v) return; v.deliveryMode = v.deliveryMode === 'ENTREGAR' ? 'RETIRAR' : 'ENTREGAR'; syncToFirebase(); renderDashboard(); }
     function quickConcludeWithPix(id) {
       const i = patioVehicles.findIndex(x => x.id === id);
-      let v = i >= 0 ? patioVehicles.splice(i, 1)[0] : deliveredVehicles.find(x => x.id === id);
+      const v = i >= 0 ? patioVehicles.splice(i, 1)[0] : deliveredVehicles.find(x => x.id === id);
       if (!v) return;
       v.stage = 'CONCLUIDO'; v.payment = 'PIX';
       if (i >= 0) deliveredVehicles.unshift(v);
       syncToFirebase(); renderDashboard();
-      openReceiptModal({ ticket: v.ticket, sector: 'CONCLUÍDO', clientName: v.clientName, model: v.kind, deliveryMode: v.deliveryMode, deliveryAddress: v.deliveryAddress, deliveryTime: v.deliveryTime, payMethod: 'PIX', items: v.services.map(s => ({ name: s, price: '' })), total: v.amount, frontPhoto: v.photos?.front || './Logo_512.png', showPixQr: true });
+      openReceiptModal({ ticket: v.ticket, sector: 'CONCLUÍDO', clientName: v.clientName, model: v.kind, deliveryMode: v.deliveryMode, payMethod: 'PIX', items: v.services.map(s => ({ name: s, price: '' })), total: v.amount, frontPhoto: v.photos?.front || './Logo_512.png', showPixQr: true });
     }
     function openVehicleDetailModal(id) {
-      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id);
-      if (!v) return;
+      const v = [...patioVehicles, ...deliveredVehicles].find(x => x.id === id); if (!v) return;
       document.getElementById('detailModalTitle').textContent = `${v.clientName} — ${v.kind}`;
-      document.getElementById('detailModalBody').innerHTML = `
-        <p style="font-size:12.5px;color:var(--text-muted);">Ticket #${v.ticket} • ${v.services.join(', ')} • <strong style="color:var(--success);">${formatBRL(v.amount)}</strong></p>
-        <div class="detail-photos-grid"><div class="detail-photo-box"><img src="${v.photos?.front || './Logo_512.png'}" alt="Frente"></div></div>
-      `;
+      document.getElementById('detailModalBody').innerHTML = `<p style="font-size:12.5px;color:var(--text-muted);">Ticket #${v.ticket} • ${v.services.join(', ')} • <strong style="color:var(--success);">${formatBRL(v.amount)}</strong></p><div class="detail-photos-grid"><div class="detail-photo-box"><img src="${v.photos?.front || './Logo_512.png'}" alt="Frente"></div></div>`;
       document.getElementById('detailModal').classList.add('open');
     }
     function closeDetailModal() { document.getElementById('detailModal').classList.remove('open'); }
@@ -1153,10 +1019,7 @@
       sel.innerHTML = patioVehicles.length ? patioVehicles.map(v => `<option value="${v.id}">#${v.ticket} • ${v.clientName} (${formatBRL(v.amount)})</option>`).join('') : '<option value="">Sem veículos</option>';
       syncExitValueFromVehicle();
     }
-    function syncExitValueFromVehicle() {
-      const v = patioVehicles.find(x => x.id === Number(document.getElementById('exitVehicleSelect').value));
-      if (v) { document.getElementById('exitAmountInput').value = Number(v.amount).toFixed(2); updateExitTotalLabel(); }
-    }
+    function syncExitValueFromVehicle() { const v = patioVehicles.find(x => x.id === Number(document.getElementById('exitVehicleSelect').value)); if (v) { document.getElementById('exitAmountInput').value = Number(v.amount).toFixed(2); updateExitTotalLabel(); } }
     function selectPayMethod(m) { exitPaymentMethod = m; document.getElementById('exitMethodLabel').textContent = m; }
     function updateExitTotalLabel() { document.getElementById('exitTotalDisplay').textContent = formatBRL(document.getElementById('exitAmountInput').value || 0); }
     function finalizeExitOrder() {
@@ -1194,7 +1057,7 @@
       return raw + crc.toString(16).toUpperCase().padStart(4, '0');
     }
 
-    function openReceiptModal({ ticket, sector, clientName, model, deliveryMode, deliveryAddress, deliveryTime, payMethod, items, total, frontPhoto, showPixQr }) {
+    function openReceiptModal({ ticket, sector, clientName, model, deliveryMode, payMethod, items, total, frontPhoto, showPixQr }) {
       document.getElementById('recBrand').textContent = document.getElementById('brandName').textContent.toUpperCase();
       document.getElementById('recTicketNumber').textContent = `#${ticket}`;
       document.getElementById('recDate').textContent = new Date().toLocaleString('pt-BR');
@@ -1250,7 +1113,7 @@
       const rows = type === 'washing_cars' ? patioVehicles : deliveredVehicles;
       document.getElementById('adminListContainer').innerHTML = rows.length ? rows.map(r => `<div class="admin-item-box"><div><strong>#${r.ticket} • ${r.clientName}</strong><br><small style="color:var(--text-muted);">${r.sector}</small></div><strong>${formatBRL(r.amount)}</strong></div>`).join('') : '<p style="font-size:12px;color:var(--text-muted);">Sem registros.</p>';
     }
-    function openKpiModal(t) { alert(`Pátio: ${patioVehicles.length} | Entregues: ${deliveredVehicles.length}`); }
+    function openKpiModal() { alert(`Pátio: ${patioVehicles.length} | Entregues: ${deliveredVehicles.length}`); }
 
     async function connectBluetoothPrinter() {
       if (!navigator.bluetooth) return alert('Use Chrome no Android para Web Bluetooth.');
@@ -1267,7 +1130,7 @@
     }
 
     function syncToFirebase() {
-      localStorage.setItem('univ_units_v1', JSON.stringify(unitsCatalog));
+      localStorage.setItem('univ_units_v2', JSON.stringify(unitsCatalog));
       if (rtdb) rtdb.ref('vitrine_universal_sistema').set({ unitsCatalog, patioVehicles, deliveredVehicles, ownerPix }).catch(() => {});
     }
     function listenFirebase() {
@@ -1292,7 +1155,7 @@
 
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=20270101').catch(() => {});
       });
     }
   </script>
