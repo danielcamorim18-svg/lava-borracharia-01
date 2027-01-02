@@ -162,7 +162,7 @@
 
     /* Relógio flutuante */
     .draggable-clock-widget {
-      position: fixed; right: 14px; bottom: 72px; z-index: 95; max-width: 175px; padding: 8px 11px;
+      position: fixed; right: 14px; bottom: 72px; z-index: 80; max-width: 175px; padding: 8px 11px;
       border-radius: 14px; cursor: grab; user-select: none; touch-action: none; backdrop-filter: blur(14px);
       background: linear-gradient(135deg, rgba(20,26,40,0.72), rgba(0,212,255,0.2));
       border: 1px solid rgba(0,212,255,0.55); color: #fff;
@@ -229,7 +229,7 @@
     .pay-option-btn.selected-pix { background: rgba(0,212,255,0.24); border-color: #00D4FF; color: #67E8FF; }
     .pay-option-btn.selected-cash { background: rgba(0,230,118,0.22); border-color: #00E676; color: #00E676; }
 
-    .checkout-bar { background: rgba(18,23,35,0.82); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-top: 12px; }
+    .checkout-bar { position: relative; z-index: 96; background: rgba(18,23,35,0.82); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-top: 12px; }
     .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .total-row strong { font-family: 'Exo 2', sans-serif; font-size: 24px; font-weight: 900; color: var(--success); }
     .btn-submit-print { width: 100%; background: linear-gradient(135deg, var(--primary), #0077FF); color: #080B10; border: none; border-radius: 12px; padding: 13px; font-family: 'Exo 2', sans-serif; font-size: 14.5px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
@@ -496,7 +496,7 @@
           <input type="file" accept="image/*" capture="environment" onchange="previewSingleFrontPhoto(this)">
           <span style="font-size:30px; margin-bottom:5px;">📷</span>
           <strong style="font-size:13.5px; color:#67E8FF;">TOQUE AQUI PARA TIRAR FOTO DA FRENTE (COM PLACA)</strong>
-          <small style="font-size:11px; color:var(--text-muted);">Obrigatória/recomendada na entrada do pátio</small>
+          <small style="font-size:11px; color:var(--text-muted);">Opcional — pode dar entrada sem foto</small>
         </label>
       </div>
 
@@ -550,7 +550,7 @@
 
       <div class="checkout-bar">
         <div class="total-row"><span>Total do Serviço</span><strong id="washTotalDisplay">R$ 60,00</strong></div>
-        <button class="btn-submit-print" onclick="registerWashEntry(true)">🖨️ Imprimir Ticket BT & Dar Entrada</button>
+        <button class="btn-submit-print" onclick="registerWashEntry(true)">✅ Dar Entrada e Imprimir Cupom</button>
         <button type="button" class="btn-secondary-no-print" onclick="registerWashEntry(false)">⚡ Dar Entrada Sem Imprimir</button>
       </div>
     </section>
@@ -761,7 +761,7 @@
         <button type="button" onclick="copyPixCopyPaste()" style="margin-top:6px; width:100%; padding:6px; background:#0F172A; color:#fff; border:none; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer;">📋 Copiar PIX Copia e Cola</button>
       </div>
       <div class="receipt-actions">
-        <button class="btn-bt-print" onclick="sendToBluetoothPrinter()">🖨️ Imprimir BT</button>
+        <button class="btn-bt-print" onclick="sendToBluetoothPrinter()">🖨️ Imprimir Cupom</button>
         <button class="btn-close-modal" onclick="closeReceiptModal()">Concluir</button>
       </div>
     </div>
@@ -1322,16 +1322,24 @@
     function calcWashTotal() { let t = 0; document.querySelectorAll('#washServicesContainer input:checked').forEach(cb => t += parseFloat(cb.value)); document.getElementById('washTotalDisplay').textContent = formatBRL(t); return t; }
     function previewSingleFrontPhoto(input) {
       if (!input.files || !input.files[0]) return;
-      const r = new FileReader();
-      r.onload = e => {
+      const url = URL.createObjectURL(input.files[0]);
+      const im = new Image();
+      im.onload = () => {
+        const max = 800, sc = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        const data = c.toDataURL('image/jpeg', 0.72);
         const slot = document.getElementById('slot-front');
         slot.querySelectorAll('img, .photo-badge-ok').forEach(el => el.remove());
-        const img = document.createElement('img'); img.src = e.target.result;
+        const img = document.createElement('img'); img.src = data;
         const badge = document.createElement('span'); badge.className = 'photo-badge-ok'; badge.textContent = 'FOTO OK';
         slot.append(img, badge);
-        currentFrontPhotoUrl = e.target.result; currentWashPhotos.front = e.target.result;
+        currentFrontPhotoUrl = data; currentWashPhotos.front = data;
+        URL.revokeObjectURL(url);
       };
-      r.readAsDataURL(input.files[0]);
+      im.onerror = () => alert('Não consegui ler a foto, mas pode dar entrada sem foto.');
+      im.src = url;
     }
     function lookupExistingClientData() {
       const typed = document.getElementById('washClientName').value.trim().toLowerCase();
@@ -1342,20 +1350,26 @@
     function formatBRL(v) { return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`; }
 
     function registerWashEntry(shouldPrint) {
-      const clientName = document.getElementById('washClientName').value.trim() || 'Cliente';
-      const kind = getEffectiveWashKind();
-      const deliveryMode = document.getElementById('washDeliveryMode').value;
-      const deliveryAddress = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryAddress').value.trim() : '';
-      const deliveryTime = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryTime').value.trim() : '';
-      if (deliveryMode === 'ENTREGAR' && (!deliveryAddress || !deliveryTime)) return alert('Informe endereço e horário para Leva e Traz.');
-      const total = calcWashTotal();
-      const ticket = String(Math.floor(1000 + Math.random() * 9000));
-      const checkedNames = Array.from(document.querySelectorAll('#washServicesContainer input:checked')).map(cb => cb.dataset.name);
-      const frontPhoto = currentWashPhotos.front || './Logo_512.png';
-      patioVehicles.unshift({ id: Date.now(), ticket, kind, clientName, deliveryMode, deliveryAddress, deliveryTime, sector: 'LAVA RÁPIDO', stage: 'FILA', paid: false, services: checkedNames.length ? checkedNames : ['Lavagem'], amount: total, payment: 'PIX', photos: { front: frontPhoto } });
-      syncToFirebase(); renderDashboard();
-      if (shouldPrint) openReceiptModal({ ticket, sector: 'ENTRADA LAVA RÁPIDO', clientName, model: kind, deliveryMode, deliveryAddress, deliveryTime, payMethod: 'AGUARDANDO', items: checkedNames.map(n => ({ name: n, price: '' })), total, frontPhoto, showPixQr: false });
-      else openScreen('screenHome');
+      try {
+        const clientName = document.getElementById('washClientName').value.trim() || 'Cliente';
+        const kind = getEffectiveWashKind();
+        const deliveryMode = document.getElementById('washDeliveryMode').value;
+        const deliveryAddress = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryAddress').value.trim() : '';
+        const deliveryTime = deliveryMode === 'ENTREGAR' ? document.getElementById('washDeliveryTime').value.trim() : '';
+        if (deliveryMode === 'ENTREGAR' && (!deliveryAddress || !deliveryTime)) { alert('Para Leva e Traz, informe endereço e horário — ou mude para Cliente vai retirar.'); return; }
+        let checkedNames = Array.from(document.querySelectorAll('#washServicesContainer input:checked')).map(cb => cb.dataset.name);
+        if (!checkedNames.length) checkedNames = [kind === 'Moto' ? 'Ducha Simples (Moto)' : 'Ducha Simples'];
+        const total = calcWashTotal() || (kind === 'Moto' ? 20 : 30);
+        const ticket = String(Math.floor(1000 + Math.random() * 9000));
+        const frontPhoto = currentWashPhotos.front || './Logo_512.png';
+        patioVehicles.unshift({ id: Date.now(), ticket, kind, clientName, deliveryMode, deliveryAddress, deliveryTime, sector: 'LAVA RÁPIDO', stage: 'FILA', paid: false, services: checkedNames, amount: total, payment: 'PIX', photos: { front: frontPhoto } });
+        try { syncToFirebase(); } catch (_) {}
+        renderDashboard();
+        if (shouldPrint) {
+          openReceiptModal({ ticket, sector: 'ENTRADA LAVA RÁPIDO', clientName, model: kind, deliveryMode, deliveryAddress, deliveryTime, payMethod: 'AGUARDANDO', items: checkedNames.map(n => ({ name: n, price: '' })), total, frontPhoto, showPixQr: false });
+          setTimeout(() => sendToBluetoothPrinter(), 450);
+        } else { alert('✅ Entrada registrada! Ticket #' + ticket); openScreen('screenHome'); }
+      } catch (e) { alert('Ops, não deu entrada: ' + e.message); }
     }
 
     function setStageFilter(s, btn) { currentStageFilter = s; document.querySelectorAll('.stage-pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderDashboard(); }
@@ -1507,17 +1521,30 @@
     function openKpiModal() { alert(`Pátio: ${patioVehicles.length} | Entregues: ${deliveredVehicles.length}`); }
 
     async function connectBluetoothPrinter() {
-      if (!navigator.bluetooth) return alert('Use Chrome no Android para Web Bluetooth.');
-      btDevice = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb'] });
-      const server = await btDevice.gatt.connect();
-      const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
-      btCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
-      document.getElementById('btBtn').classList.add('connected'); document.getElementById('btLabel').textContent = 'BT OK';
+      if (!navigator.bluetooth) { alert('Bluetooth direto só no Chrome Android. Vou usar a impressão normal do celular.'); return false; }
+      try {
+        btDevice = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb'] });
+        const server = await btDevice.gatt.connect();
+        for (const svc of await server.getPrimaryServices()) {
+          for (const ch of await svc.getCharacteristics()) {
+            if (ch.properties.write || ch.properties.writeWithoutResponse) { btCharacteristic = ch; break; }
+          }
+          if (btCharacteristic) break;
+        }
+        if (!btCharacteristic) throw new Error('impressora sem escrita Bluetooth');
+        document.getElementById('btBtn').classList.add('connected'); document.getElementById('btLabel').textContent = 'BT OK';
+        return true;
+      } catch (e) { alert('Não conectou na impressora (' + e.message + '). Pode imprimir pela impressão normal.'); return false; }
     }
     async function sendToBluetoothPrinter() {
-      if (!btCharacteristic) return window.print();
-      const txt = `\x1B\x40${document.getElementById('recBrand').textContent}\nTICKET ${document.getElementById('recTicketNumber').textContent}\nCLIENTE: ${document.getElementById('recClient').textContent}\nTOTAL: ${document.getElementById('recTotal').textContent}\n\n\n`;
-      await btCharacteristic.writeValue(new TextEncoder().encode(txt));
+      if (!btCharacteristic) { window.print(); return; }
+      try {
+        const clean = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const items = Array.from(document.querySelectorAll('#recItems .receipt-line span:first-child')).map(el => clean(el.textContent)).join('\n');
+        const txt = `\x1B\x40${clean(document.getElementById('recBrand').textContent)}\nTICKET ${document.getElementById('recTicketNumber').textContent}\n${clean(document.getElementById('recDate').textContent)}\nCLIENTE: ${clean(document.getElementById('recClient').textContent)}\nTIPO: ${clean(document.getElementById('recModel').textContent)}\n${items}\nTOTAL: ${clean(document.getElementById('recTotal').textContent)}\n\n\n`;
+        const data = new TextEncoder().encode(txt);
+        for (let i = 0; i < data.length; i += 100) await btCharacteristic.writeValue(data.slice(i, i + 100));
+      } catch (e) { btCharacteristic = null; alert('Falhou no Bluetooth, abrindo impressão normal.'); window.print(); }
     }
 
     function syncToFirebase() {
