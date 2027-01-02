@@ -258,9 +258,10 @@
     .detail-photo-box { position: relative; background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden; text-align: center; }
     .detail-photo-box img { width: 100%; height: 150px; object-fit: cover; display: block; }
 
-    .receipt-paper { background: #FFFDF7; color: #111; width: 100%; max-width: 330px; padding: 18px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; max-height: 90vh; overflow-y: auto; }
-    .receipt-paper h4 { text-align: center; font-size: 15px; font-weight: 700; }
-    .receipt-center { text-align: center; font-size: 11px; margin-bottom: 8px; }
+    .receipt-paper { background: #FFFDF7; color: #111; width: 100%; max-width: 330px; padding: 18px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; max-height: 90vh; overflow-y: auto; }
+    .receipt-paper h4 { text-align: center; font-size: 21px; font-weight: 900; margin: 0 0 6px; }
+    .receipt-center { text-align: center; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    #recTicketNumber { display: block; font-size: 34px; font-weight: 900; line-height: 1.15; }
     .receipt-divider { border-top: 1px dashed #444; margin: 8px 0; }
     .receipt-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .receipt-front-photo-box { border: 1px solid #222; border-radius: 6px; padding: 6px; text-align: center; margin: 8px 0; background: #fff; }
@@ -750,7 +751,7 @@
       <div class="receipt-divider"></div>
       <div id="recItems"></div>
       <div class="receipt-divider"></div>
-      <div class="receipt-line" style="font-size:14px;"><strong>TOTAL:</strong><strong id="recTotal">R$ 0,00</strong></div>
+      <div class="receipt-line" style="font-size:21px; font-weight:900;"><strong>TOTAL:</strong><strong id="recTotal">R$ 0,00</strong></div>
       <div id="recPixSection" class="qr-box" style="display:none;">
         <div style="font-size:11px; font-weight:700;">COBRANÇA PIX (QR CODE)</div>
         <div style="font-size:10px;">Recebedor: <span id="recPixOwnerName">DONO</span></div>
@@ -1069,7 +1070,7 @@
     let tirePaymentMethod = 'PIX';
     let currentStageFilter = 'FILA';
     let currentDeliveryFilter = 'TODOS';
-    let btDevice = null, btCharacteristic = null, bucketAnimTimer = null;
+    let btDevice = null, btCharacteristic = null, bucketAnimTimer = null, btPrinting = false, lastPrintKey = '', lastPrintAt = 0;
     let userCoords = null;
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1536,15 +1537,65 @@
         return true;
       } catch (e) { alert('Não conectou na impressora (' + e.message + '). Pode imprimir pela impressão normal.'); return false; }
     }
+    function receiptEscpos() {
+      // Mesmo padrao do restaurante: 24 colunas, letra dobrada (largura+altura) = 12 colunas.
+      const E = '\x1B', G = '\x1D';
+      const clean = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+      const wrap = (text, width) => {
+        const words = clean(text).split(' ').filter(Boolean); const lines = []; let line = '';
+        for (const w of words) {
+          if (w.length > width) { if (line) { lines.push(line); line = ''; } for (let i = 0; i < w.length; i += width) lines.push(w.slice(i, i + width)); }
+          else if ((line + ' ' + w).trim().length > width) { lines.push(line); line = w; }
+          else line = (line + ' ' + w).trim();
+        }
+        if (line) lines.push(line);
+        return lines.join('\n');
+      };
+      const center = E + 'a\x01', left = E + 'a\x00', bold = E + 'E\x01', noBold = E + 'E\x00';
+      const big = G + '!\x11', tall = G + '!\x01', normal = G + '!\x00';
+      const divider = '------------------------\n';
+      const brand = clean(document.getElementById('recBrand').textContent).toUpperCase();
+      const ticket = clean(document.getElementById('recTicketNumber').textContent);
+      const date = clean(document.getElementById('recDate').textContent);
+      const sector = clean(document.getElementById('recSector').textContent).toUpperCase();
+      const client = clean(document.getElementById('recClient').textContent).toUpperCase();
+      const model = clean(document.getElementById('recModel').textContent).toUpperCase();
+      const destino = clean(document.getElementById('recDeliveryMode').textContent).toUpperCase();
+      const pay = clean(document.getElementById('recPayMethod').textContent).toUpperCase();
+      const items = Array.from(document.querySelectorAll('#recItems .receipt-line span:first-child'))
+        .map(el => clean(el.textContent).replace(/^-\s*/, '').toUpperCase()).filter(Boolean);
+      const total = clean(document.getElementById('recTotal').textContent).replace('R$ ', 'R$');
+      let t = E + '@';
+      // Nome do lava-rapido bem em cima, um pouco grande (altura dobrada, negrito)
+      t += center + bold + tall + wrap(brand, 24) + '\n' + normal + noBold + divider;
+      // TICKET e numero bem grandes no meio, negrito forte
+      t += center + bold + big + 'TICKET\n' + wrap(ticket, 12) + '\n' + normal + noBold + divider;
+      // Data/hora e setor grandes
+      t += center + bold + tall + wrap(date, 24) + '\n' + wrap(sector, 24) + '\n' + normal + noBold;
+      // Cliente bem grande, tipo/destino/pagamento grandes
+      t += left + bold + tall + 'CLIENTE:\n' + normal + noBold;
+      t += center + bold + big + wrap(client, 12) + '\n' + normal + noBold;
+      t += left + bold + tall + wrap('TIPO: ' + model, 24) + '\n' + wrap('DESTINO: ' + destino, 24) + '\n' + wrap('PAGAMENTO: ' + pay, 24) + '\n' + normal + noBold + divider;
+      // Servico(s) bem grande(s)
+      t += center + bold + big + items.map(n => wrap(n, 12)).join('\n') + '\n' + normal + noBold + divider;
+      // Total bem grande em duas linhas (nao corta o valor)
+      t += center + bold + big + 'TOTAL\n' + wrap(total, 12) + '\n' + normal + noBold;
+      t += center + '\nObrigado!\n\n\n' + G + 'V\x00';
+      return t;
+    }
     async function sendToBluetoothPrinter() {
+      // Trava contra clique repetido / envio automatico + manual: nao sai 3 vias do mesmo ticket.
+      const key = document.getElementById('recTicketNumber').textContent + '|' + document.getElementById('recDate').textContent;
+      const now = Date.now();
+      if (btPrinting || (key === lastPrintKey && now - lastPrintAt < 3000)) return;
+      lastPrintKey = key; lastPrintAt = now;
       if (!btCharacteristic) { window.print(); return; }
+      btPrinting = true;
       try {
-        const clean = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        const items = Array.from(document.querySelectorAll('#recItems .receipt-line span:first-child')).map(el => clean(el.textContent)).join('\n');
-        const txt = `\x1B\x40${clean(document.getElementById('recBrand').textContent)}\nTICKET ${document.getElementById('recTicketNumber').textContent}\n${clean(document.getElementById('recDate').textContent)}\nCLIENTE: ${clean(document.getElementById('recClient').textContent)}\nTIPO: ${clean(document.getElementById('recModel').textContent)}\n${items}\nTOTAL: ${clean(document.getElementById('recTotal').textContent)}\n\n\n`;
-        const data = new TextEncoder().encode(txt);
+        const data = new TextEncoder().encode(receiptEscpos());
         for (let i = 0; i < data.length; i += 100) await btCharacteristic.writeValue(data.slice(i, i + 100));
       } catch (e) { btCharacteristic = null; alert('Falhou no Bluetooth, abrindo impressão normal.'); window.print(); }
+      finally { btPrinting = false; }
     }
 
     function syncToFirebase() {
